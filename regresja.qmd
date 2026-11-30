@@ -1,0 +1,291 @@
+---
+jupyter: python3
+---
+
+# Regresja liniowa {#sec-regresja}
+
+Dane są dwie zmienne losowe $X$ i $Y$. 
+Załóżmy, że są one skorelowane. Możemy myśleć, że $Y$ zależy od $X$
+(np. $(X,Y)$ to (wzrost, waga), (liczba klientów, dochód), (przebieg samochodu, zużycie paliwa), 
+(indeks Dow Jones, indeks Wig 20)). 
+Chcemy na podstawie obserwacji $X(\omega_0)$ wyznaczyć $Y(\omega_0)$. 
+W tym celu szukamy funkcji $f$ takiej, że $Y = f(X)$.
+
+Regresja liniowa polega na tym, że szuka się funkcji liniowej. 
+Innymi słowy pracujemy przy założeniu, że zależność $Y$ od $X$ jest liniowa. 
+
+::: {.example}
+Niech $X(\omega)$ i $Y(\omega)$ będzie budżetem filmu $\omega$. Za zbiór zdarzeń elementarnych 
+przyjmujemy $\Omega$ będące zbiorem filmów (bazą internetową) zawierającą informacje o budżecie. 
+Dla potrzeby tego przykładu posłużymy się bazą [TMDB](CSV/tmdb_5000_movies.csv).
+Poniżej przedstawiamy wstępną analizę naszych zmiennych wykonaną w języku Python.
+
+```{python}
+#| label: regresja1
+#| fig-align: center
+#| echo: true
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Wczytujemy i czyścimy dane.
+movies = pd.read_csv("CSV/tmdb_5000_movies.csv")
+movies_clean = movies.loc[
+    (movies["budget"] > 0) & movies["vote_average"].notna()
+].copy()
+
+# Kolory odpowiadają palecie motywu strony.
+theme = {
+    "text": "#212529",
+    "border": "#dee2e6",
+    "points": "#0d6efd",
+    "regression": "#dc3545",
+}
+
+# Przezroczyste tło pozwala wtopić wykres w otaczającą treść.
+plt.rcParams.update({
+    "figure.facecolor": "none",
+    "axes.facecolor": "none",
+    "savefig.transparent": True,
+    "axes.edgecolor": theme["border"],
+    "axes.labelcolor": theme["text"],
+    "text.color": theme["text"],
+    "xtick.color": theme["text"],
+    "ytick.color": theme["text"],
+    "figure.dpi": 150,
+})
+
+# Zaznaczamy punkty.
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(movies_clean["budget"], movies_clean["vote_average"],
+           s=10, color=theme["points"], alpha=0.7, linewidths=0)
+ax.set(title="Ocena filmu vs budżet",
+       xlabel="Budżet (USD)", ylabel="Średnia ocena")
+fig.tight_layout()
+plt.show()
+```
+
+Na pierwszy rzut oka widzimy, że dane układają się symetrycznie wzdłuż osi budżetu. Sugeruje to
+niezależność bądź bardzo niską korelację.
+:::
+
+::: {.example}
+Rozważmy podobny przykład, lecz tym razem badać będziemy $X$ będące rokiem produkcji i $Y$ będące
+średnią ocen na IMBD. Za $\Omega$ obieramy bazę 
+[1000 najwyżej ocenianych filmów z IMDB](CSV/imdb_top_1000.csv). Należy mieć na względzie, że
+tutaj oceny liczone są z dokładnością do jednego miejsca po przecinku.
+
+```{python}
+#| label: regresja2
+#| fig-align: center
+#| echo: true
+
+imdb = pd.read_csv("CSV/imdb_top_1000.csv",
+                   dtype={"Released_Year": "string"})
+imdb_clean = imdb.loc[
+    imdb["Released_Year"].str.fullmatch(r"[0-9]{4}", na=False)
+    & imdb["IMDB_Rating"].notna()
+].copy()
+imdb_clean["Released_Year"] = pd.to_numeric(imdb_clean["Released_Year"])
+
+# Punkty.
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(imdb_clean["Released_Year"], imdb_clean["IMDB_Rating"],
+           s=10, color=theme["points"], alpha=0.7, linewidths=0)
+ax.set(title="Ocena IMDb względem roku produkcji",
+       xlabel="Rok produkcji", ylabel="Ocena IMDb")
+fig.tight_layout()
+plt.show()
+```
+
+W tym przypadku widzimy tendencję spadkową.
+:::
+
+Zanim dokończymy analizę przedstawionych wyżej przypadków omówimy problem ogólny.
+Będziemy chcieli wyznaczyć liniową zależność między $X$ i $Y$. Pytamy dla jakich
+wartości $a,b \in \mathbb{R}$ zmienna
+\begin{equation*}
+\hat{Y} = aX+b
+\end{equation*}
+najlepiej przybliża $Y$?
+Błąd naszego przybliżenia będziemy liczyli w sensie średniokwadratowym
+Chcemy zminimalizować wartość
+ $$
+ g(a,b) = \mathbb{E} \left[ \left( Y - \hat{Y} \right)^2 \right].
+ $$ 
+ W tym celu liczymy pochodne cząstkowe i szukamy punktu, 
+ w którym zeruje się gradient
+ \begin{align*}
+   \frac{\partial g}{\partial a} & = 2a\mathbb{E}\left[ X^2 \right] - 
+   2\mathbb{E} [XY] + 2 b \mathbb{E}[X] = 0,\\
+   \frac{\partial g}{\partial b} & =  2b - 2\mathbb{E}[ Y] + 2a \mathbb{E}[ X]  = 0.
+ \end{align*}
+ Rozwiązując powyższy układ równań otrzymujemy
+ $$
+ a = \frac{\operatorname{Cov}(X,Y)}{\mathbb{V}ar[ X] }, \qquad 
+ b= -\frac{\operatorname{Cov}(X,Y)}{\mathbb{V}ar[ X]} \mathbb{E}[ X] + \mathbb{E}[ Y].
+ $$
+Oznacza to, że szukana przez nas funkcja $f$ ma postać
+$$
+f(x) = y = \frac{\operatorname{Cov}(X,Y)}{\mathbb{V}ar[ X]}(x-\mathbb{E}[ X]) + \mathbb{E}[Y].
+$$
+Czyli
+$$
+\hat{Y}(\omega) = 
+\frac{\operatorname{Cov}(X,Y)}{\mathbb{V}ar[ X]}(X(\omega)-\mathbb{E}[ X]) + \mathbb{E}[Y].
+$$
+Zauważmy, że do wyznaczenia prostej regresji nie trzeba znać całego rozkładu 
+łącznego $(X,Y)$, ale wystarczy $\mathbb{E}[ X]$, $\mathbb{E}[ Y]$, $\mathbb{V}ar[ X]$,
+Cov$(X,Y)$. Zauważmy też, że jeżeli $X$ i $Y$ są dodatnio skorelowane, czyli $\mathrm{Cov}(X,Y)>0$, 
+to "rosnące wartości $X$ oznaczają rosnące wartości $Y$''
+
+
+::: {.example}
+Wróćmy do przykładu oceny filmu i jego budżetu. Mając 
+nasze dane możemy obliczyć 
+średnie, kowariancję oraz odpowiednią wariancję. Zakładamy, że wylosowanie każdego filmu 
+jest jednakowo prawdopodobne.
+
+
+```{python}
+#| label: regresja3
+#| fig-align: center
+#| echo: true
+
+# Wczytujemy i czyścimy dane.
+movies = pd.read_csv("CSV/tmdb_5000_movies.csv")
+movies_clean = movies.loc[
+    (movies["budget"] > 0) & movies["vote_average"].notna()
+].copy()
+
+# Liczymy wartości oczekiwane.
+Ex = movies_clean["budget"].mean()
+Ey = movies_clean["vote_average"].mean()
+
+# Kowariancja i wariancja dla jednostajnego wyboru filmu.
+CovXY = ((movies_clean["budget"] - Ex)
+         * (movies_clean["vote_average"] - Ey)).mean()
+VarX = ((movies_clean["budget"] - Ex) ** 2).mean()
+
+# Liczymy współczynniki.
+a = CovXY / VarX
+b = Ey - a * Ex
+print(f"Ocena = {b:.4f} + {a:.6g} * budżet")
+
+# Zaznaczamy punkty.
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(movies_clean["budget"], movies_clean["vote_average"],
+           s=10, color=theme["points"], alpha=0.7, linewidths=0)
+ax.set(title="Ocena filmu vs budżet",
+       xlabel="Budżet (USD)", ylabel="Średnia ocena")
+
+# Prosta regresji.
+x_vals = np.array([movies_clean["budget"].min(),
+                   movies_clean["budget"].max()])
+y_vals = b + a * x_vals
+ax.plot(x_vals, y_vals, color=theme["regression"], linewidth=2)
+fig.tight_layout()
+plt.show()
+```
+
+Widzimy, że w tym wypadku współczynnik korelacji jest bardzo mały. 
+Przy tego typu wynikach nie ma statystycznej istotności: 
+nie możemy stwierdzić, że budżet cokolwiek tłumaczy.
+:::
+
+::: {.example}
+Na koniec wróćmy do przykładu oceny filmu i roku produkcji.
+
+```{python}
+#| label: regresja4
+#| fig-align: center
+#| echo: true
+
+imdb = pd.read_csv("CSV/imdb_top_1000.csv",
+                   dtype={"Released_Year": "string"})
+imdb_clean = imdb.loc[
+    imdb["Released_Year"].str.fullmatch(r"[0-9]{4}", na=False)
+    & imdb["IMDB_Rating"].notna()
+].copy()
+imdb_clean["Released_Year"] = pd.to_numeric(imdb_clean["Released_Year"])
+
+# Liczymy wartości oczekiwane.
+Ex = imdb_clean["Released_Year"].mean()
+Ey = imdb_clean["IMDB_Rating"].mean()
+
+# Kowariancja i wariancja dla jednostajnego wyboru filmu.
+CovXY = ((imdb_clean["Released_Year"] - Ex)
+         * (imdb_clean["IMDB_Rating"] - Ey)).mean()
+VarX = ((imdb_clean["Released_Year"] - Ex) ** 2).mean()
+
+# Liczymy współczynniki.
+a = CovXY / VarX
+b = Ey - a * Ex
+print(f"Ocena = {b:.4f} + {a:.6g} * rok")
+
+# Punkty.
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(imdb_clean["Released_Year"], imdb_clean["IMDB_Rating"],
+           s=10, color=theme["points"], alpha=0.7, linewidths=0)
+ax.set(title="Ocena IMDb względem roku produkcji",
+       xlabel="Rok produkcji", ylabel="Ocena IMDb")
+
+# Prosta regresji.
+x_vals = np.array([imdb_clean["Released_Year"].min(),
+                   imdb_clean["Released_Year"].max()])
+y_vals = b + a * x_vals
+ax.plot(x_vals, y_vals, color=theme["regression"], linewidth=2)
+fig.tight_layout()
+plt.show()
+```
+
+W tym przypadku widzimy, że wpływ roku jest mały (ale istotnie większy niż w przypadku budżetu!).
+:::
+
+::: {.example}
+Rozważmy ostatni przykład. Jak budżet filmu ma się do jego dochodów?
+
+```{python}
+#| label: regresja5
+#| fig-align: center
+#| echo: true
+
+# Wczytujemy i czyścimy dane.
+movies = pd.read_csv("CSV/tmdb_5000_movies.csv")
+movies_clean = movies.loc[
+    (movies["budget"] > 0) & movies["vote_average"].notna()
+].copy()
+
+# Liczymy wartości oczekiwane.
+Ex = movies_clean["budget"].mean()
+Ey = movies_clean["revenue"].mean()
+
+# Kowariancja i wariancja dla jednostajnego wyboru filmu.
+CovXY = ((movies_clean["budget"] - Ex)
+         * (movies_clean["revenue"] - Ey)).mean()
+VarX = ((movies_clean["budget"] - Ex) ** 2).mean()
+
+# Liczymy współczynniki.
+a = CovXY / VarX
+b = Ey - a * Ex
+print(f"Dochody = {b:.4f} + {a:.6g} * budżet")
+
+# Zaznaczamy punkty.
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.scatter(movies_clean["budget"], movies_clean["revenue"],
+           s=10, color=theme["points"], alpha=0.7, linewidths=0)
+ax.set(title="Dochody filmu vs budżet",
+       xlabel="Budżet (USD)", ylabel="Dochody (USD)")
+
+# Prosta regresji.
+x_vals = np.array([movies_clean["budget"].min(),
+                   movies_clean["budget"].max()])
+y_vals = b + a * x_vals
+ax.plot(x_vals, y_vals, color=theme["regression"], linewidth=2)
+fig.tight_layout()
+plt.show()
+```
+
+Widzimy, że w tym wypadku współczynnik korelacji jest duży. 
+:::

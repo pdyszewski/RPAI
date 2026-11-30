@@ -26,8 +26,9 @@ book:
         - niezaleznosc.qmd
         - zmienne.qmd
         - wektory.qmd
-        #- niezaleznosc2.qmd
-        #- rozklady-warunkowe.qmd
+        - niezaleznosc2.qmd
+        - rozklady-warunkowe.qmd
+        - regresja.qmd
         #- summary.qmd
         - references.qmd
     - part: "Listy zadań"
@@ -39,6 +40,7 @@ book:
         - lista5.qmd
         - lista6.qmd
         - lista7.qmd
+        - lista8.qmd
 
 bibliography: references.bib
 

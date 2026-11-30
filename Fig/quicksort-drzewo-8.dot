@@ -1,0 +1,49 @@
+// Regeneracja rysunku:
+// dot -Tsvg Fig/quicksort-drzewo-8.dot -o Fig/quicksort-drzewo-8.svg
+// dot -Tpdf Fig/quicksort-drzewo-8.dot -o Fig/quicksort-drzewo-8.pdf
+// Szerokość osadzenia 14.96em = szerokość viewBox / rozmiar czcionki (239.28 / 16).
+digraph Quicksort8 {
+  graph [
+    bgcolor="transparent",
+    ordering="out",
+    ranksep=0.45,
+    nodesep=0.40,
+    margin=0,
+    pad=0.12
+  ];
+  node [
+    shape=circle,
+    color="black",
+    fontcolor="black",
+    fontname="DejaVu Serif",
+    fontsize=16,
+    penwidth=1,
+    margin="0.06,0.05",
+    width=0,
+    height=0
+  ];
+  edge [dir=none, color="black", penwidth=1];
+
+  root [label=<<B>5</B> 2 8<BR/>1 4 7<BR/>3 6>];
+  left [label=<<B>2</B> 1<BR/>4 3>];
+  right [label=<<B>8</B> 7<BR/>6>];
+  one [label="1", fixedsize=true, width=0.30, height=0.30];
+  four_three [label=<<B>4</B> 3>];
+  seven_six [label=<<B>7</B> 6>];
+  three [label="3", fixedsize=true, width=0.30, height=0.30];
+  six [label="6", fixedsize=true, width=0.30, height=0.30];
+  empty_right [label="", fixedsize=true, width=0.14, height=0.14];
+  empty_four [label="", fixedsize=true, width=0.14, height=0.14];
+  empty_seven [label="", fixedsize=true, width=0.14, height=0.14];
+
+  root -> left;
+  root -> right;
+  left -> one;
+  left -> four_three;
+  right -> seven_six;
+  right -> empty_right;
+  four_three -> three;
+  four_three -> empty_four;
+  seven_six -> six;
+  seven_six -> empty_seven;
+}

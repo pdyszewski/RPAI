@@ -1,0 +1,112 @@
+# Lista 8. Rozkłady warunkowe {-}
+
+Na ćwiczenia 3.12.2026
+
+## Zadania na ćwiczenia
+
+1. Rzucamy niezależnie dwiema symetrycznymi sześciennymi kostkami.
+   Niech $X_1$ oznacza liczbę oczek na pierwszej kostce, $X_2$ liczbę oczek
+   na drugiej kostce, a $X=X_1+X_2$ sumę oczek. Oblicz
+
+   a. $\mathbb{E}[X\mid X_1\text{ jest parzyste}]$.
+   b. $\mathbb{E}[X\mid X_1=X_2]$.
+   c. $\mathbb{E}[X_1\mid X=9]$.
+   d. $\mathbb{E}[X_1-X_2\mid X=k]$ dla $k\in\{2,3,\ldots,12\}$.
+
+2. Rzucamy $8$ razy kostką sześcienną. Niech $X$ oznacza sumę wyrzuconych
+   oczek, a $Y$ sumę oczek w pierwszych trzech rzutach.
+   Znajdź $\mathbb{E}[X\mid Y]$.
+
+3. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładzie
+   jednostajnym na zbiorze $\{1,2,\ldots,n\}$. Oblicz
+   $$
+   \mathbb{E}[\min\{X,Y\}\mid Y].
+   $$
+
+4. Niech $a_1,a_2,\ldots,a_n$ będzie listą $n$ różnych liczb.
+   Parę $(i,j)$ nazywamy inwersją, jeśli $i<j$, ale $a_i>a_j$.
+   Algorytm sortowania bąbelkowego (Bubblesort) zamienia miejscami
+   sąsiednie elementy ustawione w niewłaściwej kolejności, aż lista
+   będzie posortowana i nie będzie już żadnych inwersji.
+
+   Załóżmy, że lista wejściowa jest losową permutacją: każde z $n!$
+   ustawień $n$ różnych liczb jest jednakowo prawdopodobne.
+   Wyznacz oczekiwaną liczbę inwersji, które musi usunąć algorytm
+   sortowania bąbelkowego.
+
+5. Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi
+   o rozkładzie geometrycznym z parametrem $p\in(0,1)$.
+   Znajdź rozkład zmiennej
+   $$
+   Y=\min_{1\leq i\leq n}X_i.
+   $$
+   Czy $X_n$ i $Y$ są niezależne?
+
+6. Zmienne losowe $X_1$ i $X_2$ są niezależne i mają rozkłady Poissona
+   z parametrami odpowiednio $\lambda_1>0$ i $\lambda_2>0$.
+   Niech $X=X_1+X_2$.
+
+   a. Wyznacz rozkład zmiennej $X$.
+   b. Wyznacz rozkład warunkowy $X_1$ pod warunkiem $X=n$,
+      gdzie $n\in\{0,1,2,\ldots\}$.
+
+7. Załóżmy, że $\xi_1,\ldots,\xi_n$ są niezależnymi i identycznie
+   rozłożonymi zmiennymi losowymi, dla których
+   $$
+   \mathbb{P}[\xi_j=1]=p,\qquad
+   \mathbb{P}[\xi_j=0]=1-p,
+   $$
+   dla pewnego $0<p<1$. Niech $S_k=\xi_1+\cdots+\xi_k$, gdzie
+   $1\leq k\leq n$. Udowodnij, że dla $1\leq m\leq n$ zachodzi
+   $$
+   \mathbb{P}[S_m=k\mid S_n=\ell]
+   =\frac{\binom{m}{k}\binom{n-m}{\ell-k}}{\binom{n}{\ell}}.
+   $$
+
+8. Elementy pewnego ciągu napływają kolejno, jeden po drugim. Chcemy
+   w każdym kroku przechowywać jeden element, wybrany jednostajnie
+   spośród wszystkich dotychczas otrzymanych. Nie znamy z góry długości
+   ciągu i nie możemy przechowywać wszystkich jego elementów.
+
+   Rozważ następujący algorytm, który przechowuje w pamięci tylko jeden
+   element. Pierwszy otrzymany element zapisujemy w pamięci. Gdy pojawia
+   się $k$-ty element, gdzie $k\geq 2$, zastępujemy nim element zapisany
+   w pamięci z prawdopodobieństwem $1/k$, a w przeciwnym razie pozostawiamy
+   poprzedni. Decyzje w kolejnych krokach podejmujemy niezależnie.
+
+   Wyjaśnij, dlaczego po każdym $k$ krokach element przechowywany
+   w pamięci jest wybrany jednostajnie spośród pierwszych $k$ elementów
+   ciągu.
+
+9. Rzucamy wielokrotnie symetryczną sześcienną kostką. Jaka jest
+   oczekiwana liczba rzutów do chwili, gdy po raz pierwszy otrzymamy
+   dwie szóstki w kolejnych rzutach?
+
+## Zadania kartkówkowe {-}
+
+1. W urnie są $3$ kule czerwone i $2$ kule białe. Losujemy kolejno,
+   bez zwracania, dwie kule. Niech $X$ oznacza liczbę wylosowanych kul
+   czerwonych. Przyjmijmy $Y=1$, jeśli pierwsza wylosowana kula jest
+   czerwona, oraz $Y=0$ w przeciwnym razie. Oblicz
+
+   a. $\mathbb{E}[X\mid X\geq 1]$.
+   b. $\mathbb{E}[X\mid Y]$.
+
+2. Wektor losowy $(X,Y)$ ma rozkład łączny podany w tabeli.
+
+   | $Y\backslash X$ | $0$ | $1$ | $2$ |
+   |:---:|:---:|:---:|:---:|
+   | $0$ | $1/12$ | $2/12$ | $3/12$ |
+   | $1$ | $3/12$ | $2/12$ | $1/12$ |
+
+   Oblicz
+
+   a. $\mathbb{E}[X\mid X+Y=2]$.
+   b. $\mathbb{E}[X\mid Y]$.
+
+3. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładzie
+   jednostajnym na zbiorze $\{1,2,3,4\}$. Niech $Z=|X-Y|$.
+   Oblicz
+
+   a. $\mathbb{E}[Z\mid X+Y=5]$.
+   b. $\mathbb{E}[Z\mid Y]$.

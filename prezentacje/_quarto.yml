@@ -1,0 +1,8 @@
+project:
+  type: default
+  output-dir: ../docs/prezentacje
+  execute-dir: project
+  render:
+    - regresja-liniowa.qmd
+
+lang: pl

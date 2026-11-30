@@ -1,0 +1,2 @@
+# Quarto używa środowiska projektu również bez jego aktywowania w terminalu.
+QUARTO_PYTHON=.venv/bin/python

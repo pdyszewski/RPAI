@@ -1,3 +1,9 @@
+---
+format:
+  html:
+    default-image-extension: svg
+---
+
 # Rozkłady warunkowe
 
 Gdy w trakcie eksperymentu losowego dowiadujemy się, że zaszło zdarzenie
@@ -139,165 +145,6 @@ $\mathbb{P}[Y=1\mid X=1]=(5/16)/(1/2)=5/8$.
 
 :::
 
-## Naiwny klasyfikator Bayesa
-
-Czasem chcemy napisać program komputerowy do zadania tak złożonego,
-że trudno z góry zapisać funkcję, która każdemu wejściu przypisuje
-właściwy wynik. 
-Matematycznie oznacza to, że interesuje nas funkcja 
-określona na pewnym niewyobrażalnie dużym zbiorze $\mathcal{D}_0$.
-
-Możemy nauczyć program wykonywania tego zadania,
-pokazując mu przykłady. Takie podejście nazywamy **uczeniem maszynowym**.
-Jednym z najprostszych przykładów jest **naiwny klasyfikator Bayesa**.
-
-Każdemu obiektowi $D$ przypisujemy wektor cech
-$(X_1(D),\ldots,X_m(D))$. W naiwnym klasyfikatorze Bayesa zakładamy,
-że w każdej ustalonej klasie cechy $X_1,\ldots,X_m$ są łącznie
-niezależne.
-
-Aby nauczyć klasyfikator, pokazujemy programowi obiekty wraz z ich
-prawidłowymi klasami. Takie przykłady nazywamy **danymi uczącymi**.
-Zapiszmy je jako ciąg $n$ par
-$$
-\mathcal D=\bigl((D_1,c(D_1)),(D_2,c(D_2)),\ldots,(D_n,c(D_n))\bigr).
-$$
-Dla obiektu uczącego $D_i$ zapisujemy wektor cech
-$\vec x^{\,i}=(x_1^i,\ldots,x_m^i)$, gdzie $x_k^i=X_k(D_i)$, a $F_k$
-oznacza skończony zbiór wartości cechy $X_k$. Dla dokumentów tekstowych
-możemy ustalić listę słów kluczowych, przyjąć
-$F_k=\{0,1\}$ i zapisać $x_k^i=1$, gdy $k$-te słowo występuje w $D_i$,
-oraz $x_k^i=0$ w przeciwnym razie. Niech $C=\{c_1,\ldots,c_t\}$
-będzie zbiorem możliwych klas. Etykieta $c(D_i)\in C$ wskazuje klasę
-obiektu. W filtrowaniu poczty klasami są na przykład spam i zwykła
-wiadomość.
-
-Zakładamy, że dane uczące są próbą z tego samego nieznanego rozkładu co
-nowy obiekt $D^*$. Obserwujemy jego wektor cech
-$\vec x^{\,*}=(x_1^*,\ldots,x_m^*)$ i chcemy oszacować prawdopodobieństwo
-każdej klasy. Oznaczmy przez $\vec X$ losowy wektor cech tego obiektu,
-a przez $Z=c(D^*)$ jego klasę. Wynikiem może być cały wektor
-$(q_1,\ldots,q_t)$, gdzie $q_j$ szacuje
-$\mathbb{P}[Z=c_j\mid\vec X=\vec x^{\,*}]$.
-
-Przy bardzo dużym zbiorze uczącym moglibyśmy przygotować tablicę
-częstości. Dla każdego wektora cech $\vec y$ występującego w danych
-i każdej klasy $c_j$ obliczalibyśmy
-$$
-p_{\vec y,j}
-=\frac{\bigl|\{i\colon \vec x^{\,i}=\vec y,\ c(D_i)=c_j\}\bigr|}
-       {\bigl|\{i\colon \vec x^{\,i}=\vec y\}\bigr|}.
-$$
-Po odczytaniu cech nowego obiektu zwracalibyśmy wiersz
-$(p_{\vec x^{\,*},1},\ldots,p_{\vec x^{\,*},t})$. Już przy $m$ cechach
-binarnych tablica ma jednak $2^m$ możliwych wierszy po $t$ komórek.
-Żeby każda para wektora cech i klasy wystąpiła choć raz, potrzeba co
-najmniej $t2^m$ przykładów. Przy rzadkich kombinacjach wiersz opiera
-się na małej liczbie obiektów, a dla nieobserwowanych kombinacji
-mianownik wynosi zero.
-
-Dla wektora $\vec x^{\,*}$ o dodatnim prawdopodobieństwie wzór Bayesa
-(@thm-bayes) i niezależność cech pod warunkiem klasy $Z=c_j$ dają
-$$
-\begin{aligned}
-\mathbb{P}[Z=c_j\mid\vec X=\vec x^{\,*}]
-&=\frac{\mathbb{P}[\vec X=\vec x^{\,*}\mid Z=c_j]\,\mathbb{P}[Z=c_j]}
-        {\mathbb{P}[\vec X=\vec x^{\,*}]}\\
-&=\frac{\displaystyle\prod_{k=1}^m\mathbb{P}[X_k=x_k^*\mid Z=c_j]\,
-                       \mathbb{P}[Z=c_j]}
-        {\mathbb{P}[\vec X=\vec x^{\,*}]}.
-\end{aligned}
-$$
-Mianownik jest wspólny dla wszystkich klas. W liczniku potrzebujemy
-rozkładu klas oraz rozkładu każdej cechy w każdej klasie. Jeśli liczba
-wartości cechy jest ograniczona stałą, wystarcza $O(mt)$ oszacowań.
-Dla cech binarnych w każdej klasie wystarczy znać prawdopodobieństwo
-wartości $1$ dla każdej cechy.
-[Materiały Stanford CS229](https://cs229.stanford.edu/notes2021fall/lecture5-live-notes.pdf)
-
-::: {.callout-note title="Algorytm naiwnego klasyfikatora Bayesa" icon=false}
-
-Dany jest zbiór klas $C$, zbiory wartości cech $F_1,\ldots,F_m$
-i zbiór uczący $\mathcal D$. Zakładamy, że każda klasa występuje w danych.
-
-**Faza uczenia**
-
-1. Dla klasy $z\in C$, cechy $k\in\{1,\ldots,m\}$ i wartości $a\in F_k$
-   oszacuj prawdopodobieństwo tej wartości w klasie
-   $$
-   \widehat p_{k,z}(a)
-   =\frac{\bigl|\{i\colon c(D_i)=z,\ x_k^i=a\}\bigr|}
-          {\bigl|\{i\colon c(D_i)=z\}\bigr|}.
-   $$
-2. Dla każdej klasy $z\in C$ oszacuj jej prawdopodobieństwo a priori
-   $$
-   \widehat\pi_z=\frac{\bigl|\{i\colon c(D_i)=z\}\bigr|}{n}.
-   $$
-
-**Klasyfikacja nowego obiektu**
-
-1. Dla zaobserwowanego wektora $\vec x^{\,*}$ oblicz dla każdej klasy
-   $$
-   s_z(\vec x^{\,*})=\widehat\pi_z\prod_{k=1}^m\widehat p_{k,z}(x_k^*).
-   $$
-   Jako $\widehat c(D^*)$ wybierz jedną z klas o największym wyniku $s_z$.
-2. Aby zwrócić rozkład klas, podziel każdy wynik przez sumę wszystkich
-   wyników. Dla dodatniej sumy otrzymujemy
-   $$
-   q_j=\widehat{\mathbb{P}}[Z=c_j\mid\vec X=\vec x^{\,*}]
-      =\frac{s_{c_j}(\vec x^{\,*})}
-             {\sum_{\ell=1}^t s_{c_\ell}(\vec x^{\,*})}.
-   $$
-
-:::
-
-Suma wyników klas jest oszacowaniem $\mathbb{P}[\vec X=\vec x^{\,*}]$
-uzyskanym ze wzoru na prawdopodobieństwo całkowite. Warunkujemy przy
-tym względem klasy. Po uśrednieniu po klasach cechy mogą być zależne,
-jak wyniki rzutów po wylosowaniu jednej z dwóch monet
-(@exm-niezaleznosc-warunkowa-dwie-monety).
-
-W fazie uczenia można zastosować **wygładzanie addytywne**. Jeśli $n_z$
-oznacza liczebność klasy $z$, a $n_{k,z}(a)$ liczebność wartości $a$
-w tej klasie, przyjmujemy dla $\alpha>0$
-$$
-\widehat p_{k,z}(a)=\frac{n_{k,z}(a)+\alpha}{n_z+\alpha|F_k|}.
-$$
-Na przykład $\alpha=1/2$ oznacza dodanie wagi $1/2$ do liczności każdej
-możliwej wartości cechy. Mianownik uwzględnia wszystkie te dodatki.
-Dzięki temu wartość cechy o zerowej częstości w danych nie zeruje
-wiarygodności całej klasy.
-
-Iloczyny wielu małych prawdopodobieństw mogą zostać zaokrąglone do zera.
-Przy dodatnich oszacowaniach obliczamy więc bezpośrednio
-$$
-\log s_z(\vec x^{\,*})
-=\log\widehat\pi_z+\sum_{k=1}^m\log\widehat p_{k,z}(x_k^*).
-$$
-Największy logarytm daje ten sam wybór klasy. Aby odzyskać rozkład klas,
-można odjąć od wszystkich logarytmów największy z nich, zastosować
-funkcję wykładniczą i znormalizować otrzymane wartości.
-
-::: {#exm-naiwny-bayes-kombinacja-cech}
-
-Każdy obiekt ma dwie cechy binarne $X_1$ i $X_2$. Etykieta klasy to $A$,
-gdy $X_1=X_2$, i $B$, gdy $X_1\ne X_2$. Załóżmy, że każda z czterech
-par cech występuje w zbiorze uczącym tyle samo razy. Klasa $A$ obejmuje
-pary $(0,0)$ i $(1,1)$, a klasa $B$ pary $(0,1)$ i $(1,0)$.
-Otrzymujemy więc $\widehat\pi_A=\widehat\pi_B=1/2$ oraz
-$$
-\widehat p_{k,A}(a)=\widehat p_{k,B}(a)=\frac12,
-\qquad k\in\{1,2\},\quad a\in\{0,1\}.
-$$
-Dla dowolnej pary cech naiwny klasyfikator obliczy
-$s_A=s_B=(1/2)^3=1/8$, więc po normalizacji da obu klasom
-prawdopodobieństwo $1/2$. Jeśli nowe obiekty również mają cztery pary
-cech z jednakowym prawdopodobieństwem, stałe rozstrzyganie remisu na
-korzyść jednej klasy daje trafność $1/2$. Tymczasem znajomość pary
-$(X_1,X_2)$ wyznacza klasę jednoznacznie. W klasie $A$ druga cecha
-jest równa pierwszej, a w klasie $B$ jest jej dopełnieniem.
-
-:::
 
 ## Wartość oczekiwana pod warunkiem zdarzenia
 
@@ -529,117 +376,313 @@ $$
 
 Koszt sortowania możemy mierzyć liczbą porównań elementów. W algorytmie
 Quicksort liczba ta zależy od wyboru elementu dzielącego, zwanego pivotem.
-Załóżmy, że lista wejściowa $S=(x_1,\ldots,x_n)$ składa się z różnych liczb.
+Załóżmy, że lista wejściowa $\sigma=(x_1,\ldots,x_n)$ składa się z różnych liczb.
 
-1. Jeśli $S$ ma co najwyżej jeden element, zwróć $S$.
-2. Wybierz z $S$ element dzielący $x$.
+1. Jeśli $\sigma$ ma co najwyżej jeden element, zwróć $S$.
+2. Wybierz z $\sigma$ element dzielący $x$.
 3. Porównaj każdy pozostały element z $x$. Zachowując kolejność z listy $S$,
-   umieść liczby mniejsze od $x$ w podliście $S_1$, a większe w podliście $S_2$.
-4. Posortuj rekurencyjnie $S_1$ i $S_2$.
-5. Zwróć kolejno posortowaną listę $S_1$, element $x$ i posortowaną listę $S_2$.
+   umieść liczby mniejsze od $x$ w podliście $\sigma_1$, a większe w podliście $\sigma_2$.
+4. Posortuj rekurencyjnie $\sigma_1$ i $\sigma_2$.
+5. Zwróć kolejno posortowaną listę $\sigma_1$, element $x$ i posortowaną listę $\sigma_2$.
 
-Załóżmy, że jako pivot wybieramy pierwszy element listy. Dla wejścia
-$(n,n-1,\ldots,1)$ pierwszym pivotem jest $n$. Wykonujemy $n-1$
-porównań i otrzymujemy pustą podlistę oraz podlistę $(n-1,\ldots,1)$.
-W kolejnym wywołaniu pivotem jest $n-1$ i wykonujemy $n-2$ porównań.
-Ponieważ w każdym kroku pivot jest największym elementem aktualnej listy,
-łączna liczba porównań wynosi
+Działanie algorytmu ilustruje
+[film zespołu AlgoRythmics](https://www.youtube.com/watch?v=ywWBy6J5gz8).
+Role sortowanych elementów odgrywają w nim węgierscy tancerze ludowi.
+
+::: {.content-visible unless-format="pdf"}
+
+{{< video https://www.youtube.com/watch?v=ywWBy6J5gz8 >}}
+
+:::
+
+Ustalmy, że w każdym wywołaniu pivotem jest pierwszy element aktualnej
+listy. Załóżmy, że każde początkowe ustawienie listy jest jednakowo
+prawdopodobne. Opisujemy je permutacją $\sigma$ zbioru $n$-elementowego.
+Niech $X_n(\sigma)$ będzie liczbą porównań, jakie musi wykonać algorytm,
+aby posortować listę $\sigma$.
+
+Przebieg algorytmu przedstawimy jako **drzewo wywołań**. Każdy wierzchołek
+odpowiada liście przekazanej do jednego wywołania. Korzeniem jest lista
+wejściowa, a lewym i prawym potomkiem wierzchołka są podlisty $\sigma_1$ i $\sigma_2$
+otrzymane po podziale względem pivota. Listy puste i jednoelementowe
+odpowiadają liściom drzewa, ponieważ dla nich kończymy rekursję.
+
+::: {#exm-quicksort-liczba-porownan}
+
+Niech $n=4$ i $\sigma=(3,1,4,2)$. Elementy każdej listy zapisujemy
+wewnątrz koła, kolejno wierszami. Pivot wyróżniamy pogrubieniem.
+Lewa gałąź prowadzi do podlisty elementów mniejszych od pivota,
+a prawa do podlisty elementów większych. Pustą listę przedstawiamy
+jako puste kółko.
+
+![Drzewo wywołań Quicksort dla listy $(3,1,4,2)$.](Fig/quicksort-drzewo){#fig-quicksort-drzewo width=7.52em fig-alt="Korzeń zawiera listę (3, 1, 4, 2) z pogrubionym pivotem 3. Jego lewy potomek zawiera (1, 2) z pogrubionym pivotem 1, a prawy zawiera (4). Potomkowie listy (1, 2) to puste kółko po lewej oraz lista (2) po prawej."}
+
+W korzeniu porównujemy z pivotem $3$ kolejno elementy $1$, $4$ i $2$.
+Otrzymujemy lewą podlistę $(1,2)$ i prawą $(4)$. W lewym poddrzewie
+wystarcza jeszcze porównać $2$ z pivotem $1$. Listy odpowiadające liściom
+nie wymagają porównań. Sumując koszty kolejnych wywołań, dostajemy
 $$
-(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2}.
+X_4\bigl((3,1,4,2)\bigr)=3+1+0+0+0=4.
 $$
-Jest to koszt najgorszego przypadku. Każdą parę można porównać co najwyżej
-raz, ponieważ po porównaniu pivot wypada z dalszej rekursji.
+Wynik sortowania składamy od liści w kierunku korzenia: pusta lista,
+pivot $1$ i lista $(2)$ dają $(1,2)$, a następnie lista $(1,2)$,
+pivot $3$ i lista $(4)$ dają $(1,2,3,4)$.
 
-Jeśli natomiast w każdym wywołaniu dla listy długości $m$ obie podlisty
-mają co najwyżej $\lceil m/2\rceil$ elementów, koszt maleje do $O(n\log n)$.
-Dla maksymalnej liczby porównań $C(n)$ na listach długości co najwyżej
-$n$ przy takich podziałach mamy
+Dla porównania, przy wejściu $\sigma=(1,2,3,4)$ kolejnymi pivotami są
+$1$, $2$ i $3$. Za każdym razem lewa podlista jest pusta, a prawa zawiera
+wszystkie pozostałe elementy. Wtedy
 $$
-C(n)\leq 2C(\lceil n/2\rceil)+(n-1),\qquad n\geq 2.
+X_4\bigl((1,2,3,4)\bigr)=3+2+1=6.
 $$
-Na każdym poziomie rekursji podlisty są rozłączne, więc łącznie wykonujemy
-co najwyżej $n$ porównań. Po $k$ podziałach na jednej ścieżce rekursji
-lista ma co najwyżej $\lceil n/2^k\rceil$ elementów, więc wystarcza
-$O(\log n)$ poziomów. Ten sam rząd kosztu otrzymamy, gdy większa z dwóch
-podlist ma w każdym kroku co najwyżej ustaloną część $q<1$ elementów
-dzielonej listy.
+W tym drzewie każde rozgałęzienie ma pustą lewą podlistę, a dalsze
+podziały odbywają się tylko w prawym poddrzewie. Liczba porównań zależy
+więc od początkowej kolejności elementów.
 
-W losowej wersji algorytmu ustalamy listę wejściową $S$. W każdym wywołaniu
-wybieramy pivot jednostajnie spośród elementów aktualnej listy, korzystając
-z nowego, niezależnego losowania. Możemy w ten sposób losować samą rangę
-pivota. Wylosowane rangi wyznaczają rozmiary kolejnych podlist oraz liczbę
-porównań w każdym wywołaniu. Rozkład całkowitej liczby porównań $T_n$ zależy
-więc tylko od długości $n$ listy. Niech $a_n=\mathbb{E}[T_n]$.
-Mamy $a_0=a_1=0$.
+:::
 
-Dla $n\geq 2$ niech $K$ oznacza rangę pierwszego pivota, czyli jego
-pozycję w porządku rosnącym. Niech $L_n$ i $R_n$ oznaczają liczby
-porównań przy sortowaniu lewej podlisty $S_1$ i prawej podlisty $S_2$.
-Pierwszy podział kosztuje $n-1$ porównań, więc $T_n=n-1+L_n+R_n$.
+::: {#exm-quicksort-osiem-liczb}
 
-Pod warunkiem $K=k$ rozkład pary $(S_1,S_2)$ jest skupiony na jednej
-parze list. Lewą tworzy $k-1$ elementów mniejszych od pivota, a prawą
-$n-k$ większych, w kolejności odziedziczonej z $S$. Koszty sortowania
-tych podlist mają odpowiednio rozkłady $T_{k-1}$ i $T_{n-k}$.
-Dalsze losowania w obu podlistach są niezależne. Koszty $L_n$ i $R_n$
-są zatem warunkowo niezależne względem $K$ (@def-niezaleznosc-warunkowa)
-i mamy
+Rozważmy teraz osiem liczb w kolejności
+$$
+\sigma=(5,2,8,1,4,7,3,6).
+$$
+Ponownie w każdym wywołaniu wybieramy pierwszy element listy jako pivot.
+Otrzymujemy następujące drzewo.
+
+![Drzewo wywołań Quicksort dla ośmiu liczb.](Fig/quicksort-drzewo-8){#fig-quicksort-drzewo-8 width=14.96em fig-alt="Korzeń zawiera (5, 2, 8, 1, 4, 7, 3, 6) z pivotem 5. Jego potomkowie to (2, 1, 4, 3) oraz (8, 7, 6). Lista (2, 1, 4, 3) dzieli się na (1) i (4, 3), a lista (8, 7, 6) na (7, 6) i pustą listę. Lista (4, 3) dzieli się na (3) i pustą listę, a lista (7, 6) na (6) i pustą listę. Pivoty są pogrubione."}
+
+Liczbę porównań odczytujemy z drzewa. W korzeniu wykonujemy $8-1=7$
+porównań, w jego potomkach odpowiednio $4-1=3$ i $3-1=2$, a w dwóch
+wierzchołkach zawierających po dwie liczby jeszcze po jednym porównaniu.
+Listy jednoelementowe i puste nie wymagają porównań. Zatem
 $$
 \begin{aligned}
-\mathbb{P}[L_n=u,\,R_n=v\mid K=k]
-&=\mathbb{P}[L_n=u\mid K=k]\,\mathbb{P}[R_n=v\mid K=k]\\
-&=\mathbb{P}[T_{k-1}=u]\,\mathbb{P}[T_{n-k}=v].
+X_8(\sigma)
+&=(8-1)+(4-1)+(3-1)+(2-1)+(2-1)\\
+&=7+3+2+1+1=14.
 \end{aligned}
 $$
 
-Dla $n=4$ koszt lewej podlisty jest dodatni, gdy $K\in\{3,4\}$, a koszt
-prawej, gdy $K\in\{1,2\}$. Każde z tych zdarzeń ma prawdopodobieństwo
-$1/2$, a ich część wspólna jest pusta. Zatem $L_4$ i $R_4$ są zależne
-w rozkładzie bezwarunkowym.
+:::
 
-Z liniowości wartości oczekiwanej pod warunkiem $K=k$ dostajemy
+::: {#rem-quicksort-porownania-z-drzewa}
+
+Liczbę porównań można odczytać bezpośrednio z drzewa: od liczby elementów
+w każdym niepustym wierzchołku odejmujemy jeden i sumujemy otrzymane
+wartości po całym drzewie. Puste wierzchołki wnoszą zero.
+
+Jeśli $T_\sigma$ oznacza zbiór wierzchołków drzewa dla wejścia $\sigma$,
+a $k(v)$ liczbę elementów listy w wierzchołku $v$, to
 $$
-\begin{aligned}
-m(k)=\mathbb{E}[T_n\mid K=k]
-&=n-1+\mathbb{E}[L_n\mid K=k]+\mathbb{E}[R_n\mid K=k]\\
-&=n-1+a_{k-1}+a_{n-k}.
-\end{aligned}
-$$
-Liczba $m(k)$ jest średnią dla ustalonego pierwszego podziału.
-Po podstawieniu losowej rangi $K$ otrzymujemy warunkową wartość
-oczekiwaną jako zmienną losową
-$$
-\mathbb{E}[T_n\mid K]=m(K)=n-1+a_{K-1}+a_{n-K}.
-$$
-Teraz uśredniamy po wszystkich możliwych rangach pierwszego pivota.
-Prawo całkowitej wartości oczekiwanej (@prp-calkowita-wartosc-oczekiwana)
-i jednostajny rozkład $K$ na $\{1,\ldots,n\}$ dają
-$$
-\begin{aligned}
-a_n
-&=\mathbb{E}\bigl[\mathbb{E}[T_n\mid K]\bigr]\\
-&=\frac{1}{n}\sum_{k=1}^n (n-1+a_{k-1}+a_{n-k})\\
-&=n-1+\frac{2}{n}\sum_{j=0}^{n-1}a_j.
-\end{aligned}
+X_n(\sigma)=\sum_{v\in T_\sigma}\max\{k(v)-1,0\}.
 $$
 
-Rekurencja zachodzi również dla $n=1$, bo $a_0=a_1=0$. Mnożymy ją przez $n$
-i odejmujemy rekurencję dla $n-1$ pomnożoną przez $n-1$. Otrzymujemy
-$n a_n=(n+1)a_{n-1}+2(n-1)$, a stąd
+:::
+
+Dla $n\geq 0$ interesować nas będzie średnia liczba porównań
 $$
-\frac{a_n}{n+1}-\frac{a_{n-1}}{n}
+m_n=\mathbb{E}[X_n].
+$$
+Przyjmujemy $X_0=X_1=0$, a więc $m_0=m_1=0$, ponieważ listy puste
+i jednoelementowe nie wymagają porównań. Zastępując liczby ich rangami,
+możemy zakładać, że sortujemy jednostajnie wylosowaną permutację
+zbioru $\{1,\ldots,n\}$.
+
+Dla $n\geq 2$ oznaczmy wartość pierwszego pivota przez
+$Z(\sigma)=\sigma(1)$. Niech $L_n$ i $P_n$ będą liczbami porównań
+wykonanych przy sortowaniu odpowiednio lewej i prawej podlisty.
+Pierwszy podział wymaga $n-1$ porównań, zatem
+$$
+X_n=n-1+L_n+P_n.
+$$
+
+Jeżeli $Z=k$, lewa podlista zawiera $k-1$ liczb mniejszych od pivota,
+a prawa $n-k$ liczb większych. Pod warunkiem $Z=k$ każda z $(n-1)!$
+kolejności pozostałych elementów jest jednakowo prawdopodobna.
+Każda ustalona kolejność $k-1$ mniejszych liczb występuje w
+$\binom{n-1}{k-1}(n-k)!$ takich ustawieniach: wybieramy ich miejsca,
+a następnie ustawiamy większe liczby. Prawdopodobieństwo tej kolejności
+wynosi więc $1/(k-1)!$. Analogicznie każda kolejność większych liczb
+ma prawdopodobieństwo $1/(n-k)!$. Po zastąpieniu elementów podlist
+ich rangami otrzymujemy zatem ten sam model losowej permutacji,
+odpowiednio $k-1$ i $n-k$ elementów. Stąd
+$$
+\mathbb{E}[L_n\mid Z=k]=m_{k-1},
+\qquad
+\mathbb{E}[P_n\mid Z=k]=m_{n-k}.
+$$
+W zapisie warunkowych wartości oczekiwanych jako zmiennych losowych
+otrzymujemy
+$$
+\mathbb{E}[L_n\mid Z]=m_{Z-1},
+\qquad
+\mathbb{E}[P_n\mid Z]=m_{n-Z},
+$$
+a więc
+$$
+\mathbb{E}[X_n\mid Z]=n-1+m_{Z-1}+m_{n-Z}.
+$$
+
+Zmienna $Z$ ma rozkład jednostajny na $\{1,\ldots,n\}$. Korzystając
+ze wzoru na całkowitą wartość oczekiwaną
+(@prp-calkowita-wartosc-oczekiwana), dostajemy
+$$
+\begin{aligned}
+m_n
+&=\mathbb{E}\bigl[\mathbb{E}[X_n\mid Z]\bigr]\\
+&=n-1+\frac1n\sum_{k=1}^n\bigl(m_{k-1}+m_{n-k}\bigr)\\
+&=n-1+\frac2n\sum_{j=0}^{n-1}m_j.
+\end{aligned}
+$$
+W ostatniej równości obie sumy zawierają te same wyrazy
+$m_0,\ldots,m_{n-1}$. Otrzymaliśmy rekurencję
+$$
+m_0=0,\qquad
+m_n=n-1+\frac2n\sum_{j=0}^{n-1}m_j,\quad n\geq 1.
+$$
+Dla $n=1$ również jest ona prawdziwa i daje $m_1=0$.
+
+Aby rozwiązać rekurencję, mnożymy ją przez $n$. Dla $n\geq 2$
+zapisujemy również analogiczne równanie z indeksem $n-1$:
+$$
+\begin{aligned}
+n m_n&=n(n-1)+2\sum_{j=0}^{n-1}m_j,\\
+(n-1)m_{n-1}&=(n-1)(n-2)+2\sum_{j=0}^{n-2}m_j.
+\end{aligned}
+$$
+Odejmując stronami, pozbywamy się sumy:
+$$
+n m_n-(n-1)m_{n-1}=2(n-1)+2m_{n-1}.
+$$
+Po uporządkowaniu i podzieleniu przez $n(n+1)$ otrzymujemy
+$$
+\frac{m_n}{n+1}-\frac{m_{n-1}}n
 =\frac{2(n-1)}{n(n+1)}
-=\frac2n-4\left(\frac1n-\frac1{n+1}\right).
+=-\frac2n+\frac4{n+1}.
 $$
-Oznaczmy przez $H_n=\sum_{k=1}^n 1/k$ $n$-tą liczbę harmoniczną.
-Sumując powyższe równości dla indeksów od $2$ do $n$ i używając $a_1=0$,
+Sumujemy te równości dla indeksów od $2$ do $n$. Lewa strona jest
+sumą teleskopową, a $m_1=0$. Wprowadzając liczby harmoniczne
+$$
+H_n=\sum_{j=1}^n\frac1j,\qquad H_0=0,
+$$
 dostajemy
 $$
-\frac{a_n}{n+1}=2(H_n-1)-4\left(\frac12-\frac1{n+1}\right).
+\begin{aligned}
+\frac{m_n}{n+1}
+&=\sum_{j=2}^n\left(-\frac2j+\frac4{j+1}\right)\\
+&=-2(H_n-1)+4\left(H_{n+1}-\frac32\right)\\
+&=2H_n-4+\frac4{n+1}.
+\end{aligned}
 $$
+Ostatecznie
+$$
+m_n=2(n+1)H_n-4n,\qquad n\geq 0.
+$$
+Wzór zgadza się również z warunkami początkowymi $m_0=m_1=0$.
+Na przykład $m_4=29/6$: jest to średnia po wszystkich $4!=24$
+możliwych permutacjach.
+
+Z oszacowań $\log(n+1)\leq H_n\leq 1+\log n$ dla $n\geq 1$
+wynika $H_n=\log n+O(1)$, gdzie $\log$ oznacza logarytm naturalny.
 Zatem
 $$
-a_n=2(n+1)H_n-4n.
+m_n=2n\log n+O(n).
 $$
-Ponieważ $H_n=\log n+O(1)$, dla dowolnej listy $n$ różnych liczb losowy
-Quicksort wykonuje średnio $\Theta(n\log n)$ porównań.
+Jest to oczekiwana liczba porównań dla jednostajnie losowej permutacji
+wejściowej i wyboru pierwszego elementu jako pivota. Ten sam wzór
+otrzymamy dla dowolnej ustalonej listy $n$ różnych liczb, jeżeli
+w każdym wywołaniu pivot losujemy jednostajnie z aktualnej listy.
+
+## Warunkowa wartość oczekiwana jako najlepsze przewidywanie {#sec-wwo-aproksymacja}
+
+Obserwujemy zmienną $X$ i na tej podstawie chcemy przewidzieć wartość
+zmiennej $Y$. Wybieramy więc funkcję $g$: jeżeli zaobserwujemy $X=x$,
+naszą prognozą będzie liczba $g(x)$. Jak wybrać tę funkcję?
+
+Pomyłkę mierzymy kwadratem różnicy między rzeczywistą wartością
+a prognozą. Chcemy, aby **średni błąd kwadratowy**
+$$
+\mathbb{E}[(Y-g(X))^2]
+$$
+był jak najmniejszy. 
+
+Po zaobserwowaniu $X=x$ znamy rozkład warunkowy $Y$.
+Najlepszą prognozą okazuje się średnia tego rozkładu, czyli
+$$
+m(x)=\mathbb{E}[Y\mid X=x].
+$$
+Innymi słowy, dla każdej możliwej wartości $x$ obliczamy odpowiednią
+średnią, a po obserwacji $X$ podajemy prognozę
+$m(X)=\mathbb{E}[Y\mid X]$.
+
+::: {#prp-warunkowa-najlepsza-aproksymacja}
+
+Niech $X$ i $Y$ będą dyskretnymi zmiennymi losowymi, a
+$\mathbb{E}[Y^2]<\infty$. Oznaczmy $m(X)=\mathbb{E}[Y\mid X]$.
+Dla każdej funkcji $g$ takiej, że $\mathbb{E}[g(X)^2]<\infty$, zachodzi
+$$
+\mathbb{E}[(Y-g(X))^2]
+=\mathbb{E}[(Y-m(X))^2]
+ +\mathbb{E}[(m(X)-g(X))^2].
+$$ {#eq-rozklad-bledu-kwadratowego}
+Drugi składnik po prawej stronie jest nieujemny. Zatem najmniejszy
+średni błąd kwadratowy otrzymujemy dla $g(X)=m(X)$.
+
+:::
+
+::: {.proof}
+
+Ustalmy wartość $x$ taką, że $\mathbb{P}[X=x]>0$. Niech
+$a=m(x)=\mathbb{E}[Y\mid X=x]$, a $c$ będzie dowolną liczbą,
+którą chcielibyśmy podać jako prognozę. Dodajemy i odejmujemy $a$
+pod kwadratem, a następnie rozwijamy:
+$$
+\begin{aligned}
+\mathbb{E}[(Y-c)^2\mid X=x]
+&=\mathbb{E}[((Y-a)+(a-c))^2\mid X=x]\\
+&=\mathbb{E}[(Y-a)^2\mid X=x]+(a-c)^2\\
+&\quad+2(a-c)\mathbb{E}[Y-a\mid X=x]\\
+&=\mathbb{E}[(Y-a)^2\mid X=x]+(a-c)^2.
+\end{aligned}
+$$
+Składnik mieszany znika, ponieważ
+$$
+\mathbb{E}[Y-a\mid X=x]
+=\mathbb{E}[Y\mid X=x]-a=a-a=0.
+$$
+Średni błąd dla prognozy $c$ jest więc równy średniemu błędowi
+dla prognozy $a$, powiększonemu o $(a-c)^2$.
+Ten dodatkowy składnik jest nieujemny i znika dla $c=a$.
+
+Podstawiamy teraz $c=g(x)$ i $a=m(x)$. Oznaczmy przez
+$S_X=\{x\colon\mathbb{P}[X=x]>0\}$ zbiór możliwych wartości $X$.
+Mnożymy otrzymaną równość przez $\mathbb{P}[X=x]$ i sumujemy po
+$x\in S_X$. Ze wzoru na całkowitą wartość oczekiwaną dostajemy
+$$
+\begin{aligned}
+&\mathbb{E}[(Y-g(X))^2]\\
+&\quad=\sum_{x\in S_X}\mathbb{P}[X=x]\,
+\mathbb{E}[(Y-g(x))^2\mid X=x]\\
+&\quad=\sum_{x\in S_X}\mathbb{P}[X=x]\,
+\mathbb{E}[(Y-m(x))^2\mid X=x]\\
+&\qquad+\sum_{x\in S_X}\mathbb{P}[X=x]\,(m(x)-g(x))^2\\
+&\quad=\mathbb{E}[(Y-m(X))^2]
++\mathbb{E}[(m(X)-g(X))^2].
+\end{aligned}
+$$
+
+Dla $g=0$ otrzymana równość pokazuje także, że
+$\mathbb{E}[m(X)^2]\leq\mathbb{E}[Y^2]<\infty$.
+Sama prognoza $g=m$ spełnia więc założenia. Dodatkowy składnik
+błędu znika dokładnie wtedy, gdy $g(X)=m(X)$ z prawdopodobieństwem $1$.
+
+:::
+
+Wyprowadzony wzór mówi więc, że na błąd dowolnej
+prognozy składają się dwie części: błąd najlepszej prognozy $m(X)$
+oraz dodatkowy błąd wynikający z użycia wybranej funkcji $g$.
+
+W regresji liniowej (@sec-regresja) ograniczymy się do prognoz postaci
+$g(x)=ax+b$. Dobierzemy współczynniki $a$ i $b$ tak, aby średni błąd
+kwadratowy był najmniejszy wśród takich funkcji. Warunkowa wartość
+oczekiwana $m(x)$ może mieć bardziej złożoną postać.

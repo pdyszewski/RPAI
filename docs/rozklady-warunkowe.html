@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Rozkłady warunkowe – Rachunek prawdopodobieństwa (AI)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./regresja.html" rel="next">
+<link href="./niezaleznosc2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4d174a927e64a7b5d77cac81bb67e0a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Brak wyników",
+    "search-matching-documents-text": "dopasowane dokumenty",
+    "search-copy-link-title": "Kopiuj link do wyszukiwania",
+    "search-hide-matches-text": "Ukryj dodatkowe dopasowania",
+    "search-more-match-text": "więcej dopasowań w tym dokumencie",
+    "search-more-matches-text": "więcej dopasowań w tym dokumencie",
+    "search-clear-button-title": "Wyczyść",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Anuluj",
+    "search-submit-button-title": "Zatwierdź",
+    "search-label": "Szukaj"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Notatki</a></li><li class="breadcrumb-item"><a href="./rozklady-warunkowe.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Rozkłady warunkowe</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Rachunek prawdopodobieństwa (AI)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/pdyszewski/RPAI/" title="Kod źródłowy" class="quarto-navigation-tool px-1" aria-label="Kod źródłowy"><i class="bi bi-github"></i></a>
+    <a href="./Rachunek-prawdopodobieństwa--AI-.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Szukaj"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Słowo wstępne</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sylabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sylabus</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Notatki</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Wstęp</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aksjomaty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Aksjomatyka rachunku prawdopodobieństwa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./klasyczne.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Prawdopodobieństwo klasyczne</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./warunkowe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Prawdopodobieństwo warunkowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./niezaleznosc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Niezależność zdarzeń</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./zmienne.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Zmienne losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wektory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Wektory losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./niezaleznosc2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Niezależne zmienne losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rozklady-warunkowe.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Rozkłady warunkowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regresja.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regresja liniowa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Listy zadań</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 1. Przestrzenie zdarzeń elementarnych</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 2. Prawdopodobieństwo klasyczne</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 3. Prawdopodobieństwo warunkowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 4. Niezależność zdarzeń</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 5. Zmienne losowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 6. Wektory losowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 7. Powtórka przed kolokwium</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Spis treści</h2>
+   
+  <ul>
+  <li><a href="#warunkowa-niezależność" id="toc-warunkowa-niezależność" class="nav-link active" data-scroll-target="#warunkowa-niezależność"><span class="header-section-number">9.1</span> Warunkowa niezależność</a></li>
+  <li><a href="#wartość-oczekiwana-pod-warunkiem-zdarzenia" id="toc-wartość-oczekiwana-pod-warunkiem-zdarzenia" class="nav-link" data-scroll-target="#wartość-oczekiwana-pod-warunkiem-zdarzenia"><span class="header-section-number">9.2</span> Wartość oczekiwana pod warunkiem zdarzenia</a></li>
+  <li><a href="#warunkowa-wartość-oczekiwana" id="toc-warunkowa-wartość-oczekiwana" class="nav-link" data-scroll-target="#warunkowa-wartość-oczekiwana"><span class="header-section-number">9.3</span> Warunkowa wartość oczekiwana</a></li>
+  <li><a href="#oczekiwana-liczba-porównań-w-algorytmie-quicksort" id="toc-oczekiwana-liczba-porównań-w-algorytmie-quicksort" class="nav-link" data-scroll-target="#oczekiwana-liczba-porównań-w-algorytmie-quicksort"><span class="header-section-number">9.4</span> Oczekiwana liczba porównań w algorytmie Quicksort</a></li>
+  <li><a href="#sec-wwo-aproksymacja" id="toc-sec-wwo-aproksymacja" class="nav-link" data-scroll-target="#sec-wwo-aproksymacja"><span class="header-section-number">9.5</span> Warunkowa wartość oczekiwana jako najlepsze przewidywanie</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Notatki</a></li><li class="breadcrumb-item"><a href="./rozklady-warunkowe.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Rozkłady warunkowe</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Rozkłady warunkowe</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Gdy w trakcie eksperymentu losowego dowiadujemy się, że zaszło zdarzenie <span class="math inline">\(B\)</span> o dodatnim prawdopodobieństwie, uwzględniamy tę informację za pomocą prawdopodobieństwa warunkowego <span class="math inline">\(\mathbb{P}[\cdot\mid B]\)</span> (<a href="warunkowe.html#def-prawdopodobienstwo-warunkowe" class="quarto-xref">Definicja&nbsp;<span>4.1</span></a>). Jeżeli w ten sposób zmieniają się prawdopodobieństwa zdarzeń <span class="math inline">\(\{X=x\}\)</span>, zmienia się też rozkład zmiennej <span class="math inline">\(X\)</span>.</p>
+<div id="def-rozklad-warunkowy-zdarzenie" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 9.1</strong></span> Niech <span class="math inline">\(X\)</span> będzie dyskretną zmienną losową na przestrzeni probabilistycznej <span class="math inline">\((\Omega,\mathbb{P})\)</span>, a <span class="math inline">\(B\subseteq\Omega\)</span> zdarzeniem takim, że <span class="math inline">\(\mathbb{P}[B]&gt;0\)</span>. <strong>Rozkładem warunkowym</strong> <span class="math inline">\(X\)</span> pod warunkiem <span class="math inline">\(B\)</span> nazywamy rozkład <span class="math inline">\(X\)</span> względem prawdopodobieństwa warunkowego <span class="math inline">\(\mathbb{P}[\cdot\mid B]\)</span>. Dla każdej wartości <span class="math inline">\(x\)</span> mamy <span class="math display">\[
+\mu_{X\mid B}(x)
+=\mathbb{P}[X=x\mid B]
+=\frac{\mathbb{P}[\{X=x\}\cap B]}{\mathbb{P}[B]}.
+\]</span></p>
+</div>
+<p>Jeśli informacją jest zaobserwowana wartość <span class="math inline">\(Z=z\)</span> innej zmiennej losowej, bierzemy <span class="math inline">\(B=\{Z=z\}\)</span>, o ile <span class="math inline">\(\mathbb{P}[Z=z]&gt;0\)</span>. W ten sam sposób otrzymujemy warunkowy rozkład łączny wektora <span class="math inline">\(\vec X=(X_1,\ldots,X_d)\)</span>, obliczając <span class="math inline">\(\mathbb{P}[\vec X=\vec x\mid Z=z]\)</span> dla jego kolejnych wartości <span class="math inline">\(\vec x\)</span>.</p>
+<div id="exm-rozklad-warunkowy-co-najmniej-jeden-orzel" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.1</strong></span> Rzucamy niezależnie symetryczną monetą. Niech <span class="math inline">\(X\)</span> oznacza liczbę rzutów potrzebnych do otrzymania pierwszego orła. Dla ustalonego <span class="math inline">\(n\geq 1\)</span> niech <span class="math inline">\(A\)</span> będzie zdarzeniem, że w pierwszych <span class="math inline">\(n\)</span> rzutach wypadł co najmniej jeden orzeł. Mamy <span class="math inline">\(A=\{X\leq n\}\)</span>. Zdarzenie przeciwne oznacza, że pierwsze <span class="math inline">\(n\)</span> rzutów dało same reszki, więc <span class="math inline">\(\mathbb{P}[A]=1-2^{-n}\)</span>.</p>
+<p>Dla <span class="math inline">\(1\leq k\leq n\)</span> zdarzenie <span class="math inline">\(\{X=k\}\)</span> zawiera się w <span class="math inline">\(A\)</span>. Aby pierwszy orzeł wypadł w <span class="math inline">\(k\)</span>-tym rzucie, potrzeba <span class="math inline">\(k-1\)</span> reszek, a po nich orła. Stąd <span class="math inline">\(\mathbb{P}[\{X=k\}\cap A]=2^{-k}\)</span>. Pod warunkiem <span class="math inline">\(A\)</span> otrzymujemy <span class="math display">\[
+\mathbb{P}[X=k\mid A]
+=
+\begin{cases}
+\dfrac{2^{-k}}{1-2^{-n}}, &amp; k\in\{1,\ldots,n\},\\[6pt]
+0, &amp; \text{w pozostałych przypadkach}.
+\end{cases}
+\]</span></p>
+</div>
+<div id="exm-rozklad-warunkowy-dokladnie-jeden-orzel" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.2</strong></span> Ponownie niech <span class="math inline">\(X\)</span> oznacza numer rzutu, w którym wypada pierwszy orzeł. Tym razem niech <span class="math inline">\(A\)</span> będzie zdarzeniem, że w pierwszych <span class="math inline">\(n\)</span> rzutach wypadł dokładnie jeden orzeł. Jest <span class="math inline">\(n\)</span> takich ciągów wyników, po jednym dla każdego możliwego położenia orła. Każdy ma prawdopodobieństwo <span class="math inline">\(2^{-n}\)</span>, więc <span class="math inline">\(\mathbb{P}[A]=n2^{-n}\)</span>.</p>
+<p>Dla <span class="math inline">\(1\leq k\leq n\)</span> zdarzeniu <span class="math inline">\(\{X=k\}\cap A\)</span> odpowiada jeden z tych ciągów. W <span class="math inline">\(k\)</span>-tym rzucie wypada orzeł, a w pozostałych spośród pierwszych <span class="math inline">\(n\)</span> rzutów wypadają reszki. Zatem <span class="math display">\[
+\mathbb{P}[X=k\mid A]=\frac{2^{-n}}{n2^{-n}}=\frac{1}{n}.
+\]</span> Pod warunkiem <span class="math inline">\(A\)</span> zmienna <span class="math inline">\(X\)</span> ma więc rozkład jednostajny na <span class="math inline">\(\{1,\ldots,n\}\)</span>.</p>
+</div>
+<section id="warunkowa-niezależność" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="warunkowa-niezależność"><span class="header-section-number">9.1</span> Warunkowa niezależność</h2>
+<div id="def-niezaleznosc-warunkowa" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 9.2</strong></span> Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą dyskretnymi zmiennymi losowymi, a <span class="math inline">\(B\)</span> zdarzeniem o dodatnim prawdopodobieństwie. Zmienne <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są <strong>niezależne pod warunkiem <span class="math inline">\(B\)</span></strong>, jeśli dla wszystkich wartości <span class="math inline">\(x\)</span> i <span class="math inline">\(y\)</span> zachodzi <span class="math display">\[
+\mathbb{P}[X=x,\,Y=y\mid B]
+=\mathbb{P}[X=x\mid B]\,\mathbb{P}[Y=y\mid B].
+\]</span> Jeśli <span class="math inline">\(Z\)</span> jest dyskretną zmienną losową, to <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są <strong>warunkowo niezależne względem <span class="math inline">\(Z\)</span></strong>, gdy są niezależne pod warunkiem <span class="math inline">\(\{Z=z\}\)</span> dla każdej wartości <span class="math inline">\(z\)</span> o <span class="math inline">\(\mathbb{P}[Z=z]&gt;0\)</span>.</p>
+</div>
+<div id="exm-niezaleznosc-warunkowa-dwie-monety" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.3</strong></span> Losujemy z jednakowym prawdopodobieństwem jedną z dwóch monet. Dla pierwszej prawdopodobieństwo orła wynosi <span class="math inline">\(1/4\)</span>, a dla drugiej <span class="math inline">\(3/4\)</span>. Wylosowaną monetą rzucamy dwa razy, niezależnie przy ustalonym wyborze. Przyjmijmy <span class="math display">\[
+\Omega=\left\{\tfrac14,\tfrac34\right\}\times\{0,1\}\times\{0,1\}.
+\]</span> Wynik elementarny <span class="math inline">\(\omega=(z,x,y)\)</span> zapisuje prawdopodobieństwo orła <span class="math inline">\(z\)</span> dla wybranej monety i wyniki obu rzutów, gdzie <span class="math inline">\(1\)</span> oznacza orła, a <span class="math inline">\(0\)</span> reszkę. Zmienne losowe odczytują współrzędne tej trójki <span class="math display">\[
+Z(\omega)=z,\qquad X(\omega)=x,\qquad Y(\omega)=y.
+\]</span> Zdarzeniami są wszystkie podzbiory <span class="math inline">\(\Omega\)</span>. Prawdopodobieństwo wyniku elementarnego jest iloczynem prawdopodobieństwa wyboru monety i prawdopodobieństw obu rzutów przy tym wyborze <span class="math display">\[
+\mathbb{P}[\{(z,x,y)\}]
+=\frac12\,z^x(1-z)^{1-x}\,z^y(1-z)^{1-y}.
+\]</span></p>
+<p>Dzieląc przez <span class="math inline">\(\mathbb{P}[Z=z]=1/2\)</span>, dostajemy <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[X=x,\,Y=y\mid Z=z]
+&amp;=z^x(1-z)^{1-x}\,z^y(1-z)^{1-y}\\
+&amp;=\mathbb{P}[X=x\mid Z=z]\,\mathbb{P}[Y=y\mid Z=z].
+\end{aligned}
+\]</span> Zatem <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są warunkowo niezależne względem <span class="math inline">\(Z\)</span>.</p>
+<p>Ze wzoru na prawdopodobieństwo całkowite otrzymujemy <span class="math display">\[
+\mathbb{P}[X=1]=\mathbb{P}[Y=1]
+=\frac12\cdot\frac14+\frac12\cdot\frac34=\frac12.
+\]</span> Zdarzenie dwóch orłów składa się z dwóch wyników elementarnych <span class="math inline">\((\tfrac14,1,1)\)</span> oraz <span class="math inline">\((\tfrac34,1,1)\)</span>. W obu przypadkach obserwujemy <span class="math inline">\(X=Y=1\)</span>. Pierwsza trójka odpowiada monecie rzadziej dającej orła i ma prawdopodobieństwo <span class="math inline">\(1/32\)</span>, druga odpowiada monecie częściej dającej orła i ma prawdopodobieństwo <span class="math inline">\(9/32\)</span>. Zatem <span class="math display">\[
+\mathbb{P}[X=1,\,Y=1]=\frac{1}{32}+\frac{9}{32}=\frac{5}{16}.
+\]</span> Ponieważ <span class="math inline">\(5/16\ne (1/2)(1/2)\)</span>, zmienne <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są zależne. Orzeł w pierwszym rzucie przemawia za tym, że wybraliśmy monetę częściej dającą orła. Po tej obserwacji prawdopodobieństwo orła w drugim rzucie wzrasta z <span class="math inline">\(1/2\)</span> do <span class="math inline">\(\mathbb{P}[Y=1\mid X=1]=(5/16)/(1/2)=5/8\)</span>.</p>
+</div>
+</section>
+<section id="wartość-oczekiwana-pod-warunkiem-zdarzenia" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="wartość-oczekiwana-pod-warunkiem-zdarzenia"><span class="header-section-number">9.2</span> Wartość oczekiwana pod warunkiem zdarzenia</h2>
+<div id="def-wartosc-oczekiwana-warunkowa-zdarzenie" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 9.3</strong></span> Niech <span class="math inline">\(X\)</span> będzie dyskretną zmienną losową o zbiorze wartości <span class="math inline">\(S\)</span>, a <span class="math inline">\(B\)</span> zdarzeniem o dodatnim prawdopodobieństwie. Jeśli <span class="math inline">\(\sum_{x\in S}|x|\,\mathbb{P}[X=x\mid B]&lt;\infty\)</span>, to <strong>wartością oczekiwaną <span class="math inline">\(X\)</span> pod warunkiem <span class="math inline">\(B\)</span></strong> nazywamy wartość oczekiwaną względem rozkładu warunkowego <span class="math display">\[
+\mathbb{E}[X\mid B]=\sum_{x\in S} x\,\mathbb{P}[X=x\mid B].
+\]</span></p>
+</div>
+<div id="exm-wartosc-oczekiwana-warunkowa-dwie-kostki" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.4</strong></span> Rzucamy niezależnie dwiema symetrycznymi sześciennymi kostkami. Niech <span class="math inline">\(X_1\)</span> i <span class="math inline">\(X_2\)</span> oznaczają liczby oczek na pierwszej i drugiej kostce, a <span class="math inline">\(X=X_1+X_2\)</span> ich sumę.</p>
+<p>Pod warunkiem <span class="math inline">\(X_1=2\)</span> mamy <span class="math inline">\(X=2+X_2\)</span>. Z niezależności rzutów wynika, że każda z wartości <span class="math inline">\(3,\ldots,8\)</span> ma wtedy prawdopodobieństwo <span class="math inline">\(1/6\)</span>. Stąd <span class="math display">\[
+\mathbb{E}[X\mid X_1=2]
+=\sum_{x=3}^8 x\,\mathbb{P}[X=x\mid X_1=2]
+=\sum_{x=3}^8 x\cdot\frac{1}{6}
+=\frac{11}{2}.
+\]</span></p>
+<p>Rozważmy teraz wartość oczekiwaną <span class="math inline">\(X_1\)</span> pod warunkiem <span class="math inline">\(X=5\)</span>. Sumę <span class="math inline">\(5\)</span> dają cztery pary wyników <span class="math inline">\((1,4)\)</span>, <span class="math inline">\((2,3)\)</span>, <span class="math inline">\((3,2)\)</span> i <span class="math inline">\((4,1)\)</span>, każda z prawdopodobieństwem <span class="math inline">\(1/36\)</span>. Dla każdego <span class="math inline">\(x\in\{1,2,3,4\}\)</span> zdarzenie <span class="math inline">\(\{X_1=x\}\cap\{X=5\}\)</span> odpowiada parze <span class="math inline">\((x,5-x)\)</span>. Zatem <span class="math display">\[
+\mathbb{P}[X_1=x\mid X=5]
+=\frac{\mathbb{P}[\{X_1=x\}\cap\{X=5\}]}{\mathbb{P}[X=5]}
+=\frac{1/36}{4/36}
+=\frac{1}{4}.
+\]</span> Otrzymujemy <span class="math display">\[
+\mathbb{E}[X_1\mid X=5]
+=\sum_{x=1}^4 x\,\mathbb{P}[X_1=x\mid X=5]
+=\sum_{x=1}^4 x\cdot\frac{1}{4}
+=\frac{5}{2}.
+\]</span></p>
+</div>
+<div id="lem-calkowita-wartosc-oczekiwana" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemat 9.1</strong></span> Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą dyskretnymi zmiennymi losowymi i załóżmy, że <span class="math inline">\(X\)</span> jest całkowalna. Oznaczmy przez <span class="math inline">\(S_Y=\{y\colon\mathbb{P}[Y=y]&gt;0\}\)</span> zbiór wartości <span class="math inline">\(Y\)</span> o dodatnim prawdopodobieństwie. Wówczas <span class="math display">\[
+\mathbb{E}[X]
+=\sum_{y\in S_Y}\mathbb{P}[Y=y]\,\mathbb{E}[X\mid Y=y].
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Niech <span class="math inline">\(S_X\)</span> będzie zbiorem wartości <span class="math inline">\(X\)</span> o dodatnim prawdopodobieństwie. Najpierw rozpatrzmy sumę o nieujemnych wyrazach. Mamy <span class="math display">\[
+\begin{aligned}
+\sum_{y\in S_Y}\mathbb{P}[Y=y]\sum_{x\in S_X}|x|\,\mathbb{P}[X=x\mid Y=y]
+&amp;=\sum_{y\in S_Y}\sum_{x\in S_X}|x|\,\mathbb{P}[X=x,\,Y=y]\\
+&amp;=\sum_{x\in S_X}|x|\,\mathbb{P}[X=x]
+=\mathbb{E}[|X|]&lt;\infty.
+\end{aligned}
+\]</span> Ponieważ każda waga <span class="math inline">\(\mathbb{P}[Y=y]\)</span> jest dodatnia, każda z wewnętrznych sum jest skończona. Istnieją więc wartości oczekiwane <span class="math inline">\(\mathbb{E}[X\mid Y=y]\)</span> dla <span class="math inline">\(y\in S_Y\)</span>. Bezwzględna zbieżność pozwala zamienić kolejność sumowania w następującym rachunku <span class="math display">\[
+\begin{aligned}
+\sum_{y\in S_Y}\mathbb{P}[Y=y]\,\mathbb{E}[X\mid Y=y]
+&amp;=\sum_{y\in S_Y}\sum_{x\in S_X}
+   x\,\mathbb{P}[X=x\mid Y=y]\,\mathbb{P}[Y=y]\\
+&amp;=\sum_{y\in S_Y}\sum_{x\in S_X} x\,\mathbb{P}[X=x,\,Y=y]\\
+&amp;=\sum_{x\in S_X} x\sum_{y\in S_Y}\mathbb{P}[X=x,\,Y=y]\\
+&amp;=\sum_{x\in S_X}x\,\mathbb{P}[X=x]
+=\mathbb{E}[X].
+\end{aligned}
+\]</span></p>
+</div>
+</section>
+<section id="warunkowa-wartość-oczekiwana" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="warunkowa-wartość-oczekiwana"><span class="header-section-number">9.3</span> Warunkowa wartość oczekiwana</h2>
+<p>Gdy zmienne losowe <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są zależne, informacja o tym, jaką wartość przyjęła <span class="math inline">\(Y\)</span>, może zmienić rozkład <span class="math inline">\(X\)</span>. Po przyjęciu warunku <span class="math inline">\(Y=y\)</span> prawdopodobieństwa poszczególnych wartości <span class="math inline">\(X\)</span> to <span class="math inline">\(\mathbb{P}[X=x\mid Y=y]\)</span>. Wartość oczekiwana <span class="math inline">\(X\)</span> jest średnią ważoną tymi prawdopodobieństwami, więc również może się zmienić.</p>
+<p>Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą dyskretne, a <span class="math inline">\(X\)</span> niech będzie całkowalna. Dla każdej wartości <span class="math inline">\(y\)</span> takiej, że <span class="math inline">\(\mathbb{P}[Y=y]&gt;0\)</span>, określamy <span class="math display">\[
+m(y)=\mathbb{E}[X\mid Y=y].
+\]</span> Liczba <span class="math inline">\(m(y)\)</span> mówi, ile będzie wynosić wartość oczekiwana <span class="math inline">\(X\)</span> po uwzględnieniu informacji, że <span class="math inline">\(Y=y\)</span>. Na razie rozważamy <span class="math inline">\(y\)</span> jako możliwy wynik obserwacji, zanim poznamy wartość <span class="math inline">\(Y\)</span>.</p>
+<p>Gdy sprawdzimy, jaką wartość przyjęła <span class="math inline">\(Y\)</span>, podstawiamy ją do funkcji <span class="math inline">\(m\)</span>.</p>
+<div id="def-wartosc-oczekiwana-warunkowa-zmienna" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 9.4</strong></span> <strong>Warunkową wartością oczekiwaną <span class="math inline">\(X\)</span> względem <span class="math inline">\(Y\)</span></strong> nazywamy zmienną losową <span class="math display">\[
+\mathbb{E}[X\mid Y]=m(Y).
+\]</span> Każdemu wynikowi <span class="math inline">\(\omega\in\Omega\)</span> zmienna ta przypisuje liczbę <span class="math inline">\(m(Y(\omega))\)</span>. Dla wartości <span class="math inline">\(y\)</span> o zerowym prawdopodobieństwie możemy przyjąć <span class="math inline">\(m(y)=0\)</span>.</p>
+</div>
+<div id="exm-wartosc-oczekiwana-warunkowa-pierwsza-kostka" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.5</strong></span> Wróćmy do sumy oczek <span class="math inline">\(X=X_1+X_2\)</span> w rzucie dwiema kostkami (<a href="#exm-wartosc-oczekiwana-warunkowa-dwie-kostki" class="quarto-xref">Przykład&nbsp;<span>9.4</span></a>). Dla ustalonego <span class="math inline">\(y\in\{1,\ldots,6\}\)</span> i pod warunkiem <span class="math inline">\(X_1=y\)</span> suma <span class="math inline">\(X\)</span> przyjmuje wartości <span class="math inline">\(y+1,\ldots,y+6\)</span>, każdą z prawdopodobieństwem <span class="math inline">\(1/6\)</span>. Stąd <span class="math display">\[
+m(y)=\mathbb{E}[X\mid X_1=y]
+=\sum_{x=y+1}^{y+6}x\cdot\frac16
+=y+\frac72.
+\]</span> Podstawiając <span class="math inline">\(X_1\)</span> w miejsce <span class="math inline">\(y\)</span>, dostajemy <span class="math display">\[
+\mathbb{E}[X\mid X_1]=m(X_1)=X_1+\frac72.
+\]</span> Jeśli na pierwszej kostce wypadnie <span class="math inline">\(2\)</span>, ta zmienna losowa przyjmie obliczoną wcześniej wartość <span class="math inline">\(11/2\)</span>.</p>
+</div>
+<p>W kontekście ostatniego przykładu próba rozpisania <span class="math inline">\(m(Y)\)</span> wprost z definicji funkcji <span class="math inline">\(m\)</span> może przyprawić o zawrót głowy. Dla ustalonego <span class="math inline">\(\omega\in\Omega\)</span>, dla którego <span class="math inline">\(\mathbb{P}[Y=Y(\omega)]&gt;0\)</span>, otrzymujemy bowiem <span class="math display">\[
+\begin{aligned}
+m(Y(\omega))
+&amp;=\mathbb{E}\bigl[X\mid\{\omega'\in\Omega\colon
+                          Y(\omega')=Y(\omega)\}\bigr]\\
+&amp;=\mathbb{E}\bigl[X\mid Y^{-1}[\{Y(\omega)\}]\bigr].
+\end{aligned}
+\]</span> Zapis skrótowy stosowany w rachunku prawdopodobieństwa jest tutaj mylący, bo prowadzi do <span class="math display">\[
+m(Y)=\mathbb{E}[X\mid Y=Y].
+\]</span> Źródłem nieporozumienia są dwie role <span class="math inline">\(Y\)</span>. W zapisie <span class="math inline">\(m(y)=\mathbb{E}[X\mid Y=y]\)</span> rozważamy hipotetycznie ustaloną wartość <span class="math inline">\(y\)</span>. Przy obliczaniu <span class="math inline">\(m(Y)\)</span> dla konkretnego wyniku <span class="math inline">\(\omega\)</span> argumentem funkcji <span class="math inline">\(m\)</span> jest zaobserwowana wartość <span class="math inline">\(Y(\omega)\)</span>. Dosłownie odczytane zdarzenie</p>
+<div id="prp-calkowita-wartosc-oczekiwana" class="theorem proposition">
+<p><span class="theorem-title"><strong>Fakt 9.1</strong></span> Jeśli <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> są dyskretnymi zmiennymi losowymi, a <span class="math inline">\(X\)</span> jest całkowalna, to <span class="math inline">\(\mathbb{E}[X\mid Y]\)</span> jest całkowalna i zachodzi <span class="math display">\[
+\mathbb{E}\bigl[\mathbb{E}[X\mid Y]\bigr]=\mathbb{E}[X].
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Niech <span class="math inline">\(m(y)=\mathbb{E}[X\mid Y=y]\)</span> dla <span class="math inline">\(y\in S_Y\)</span>, gdzie <span class="math inline">\(S_Y=\{y\colon\mathbb{P}[Y=y]&gt;0\}\)</span>. Z nierówności trójkąta mamy <span class="math inline">\(|m(y)|\leq\mathbb{E}[|X|\mid Y=y]\)</span>. Stosując <a href="#lem-calkowita-wartosc-oczekiwana" class="quarto-xref">Lemat&nbsp;<span>9.1</span></a> do <span class="math inline">\(|X|\)</span>, otrzymujemy <span class="math display">\[
+\begin{aligned}
+\mathbb{E}[|m(Y)|]
+&amp;=\sum_{y\in S_Y}\mathbb{P}[Y=y]\,|m(y)|\\
+&amp;\leq\sum_{y\in S_Y}\mathbb{P}[Y=y]\,\mathbb{E}[|X|\mid Y=y]
+=\mathbb{E}[|X|]&lt;\infty.
+\end{aligned}
+\]</span> Z definicji <span class="math inline">\(\mathbb{E}[X\mid Y]=m(Y)\)</span> i z tego samego lematu zastosowanego do <span class="math inline">\(X\)</span> dostajemy <span class="math display">\[
+\begin{aligned}
+\mathbb{E}\bigl[\mathbb{E}[X\mid Y]\bigr]
+&amp;=\sum_{y\in S_Y}\mathbb{P}[Y=y]\,\mathbb{E}[X\mid Y=y]\\
+&amp;=\mathbb{E}[X].
+\end{aligned}
+\]</span></p>
+</div>
+<div id="exm-calkowita-wartosc-oczekiwana-dwa-losowania" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.6</strong></span> Losujemy jednostajnie liczbę <span class="math inline">\(N\)</span> ze zbioru <span class="math inline">\(\{1,\ldots,10\}\)</span>. Po wylosowaniu <span class="math inline">\(N=n\)</span> losujemy jednostajnie liczbę <span class="math inline">\(M\)</span> ze zbioru <span class="math inline">\(\{1,\ldots,n\}\)</span>. Jaka jest wartość oczekiwana <span class="math inline">\(M\)</span>?</p>
+<p>Dla ustalonego <span class="math inline">\(n\in\{1,\ldots,10\}\)</span> mamy <span class="math display">\[
+m(n)=\mathbb{E}[M\mid N=n]=\frac{1}{n}\sum_{k=1}^n k=\frac{n+1}{2}.
+\]</span> Stąd <span class="math inline">\(\mathbb{E}[M\mid N]=m(N)=(N+1)/2\)</span>. Ponieważ <span class="math inline">\(\mathbb{E}[N]=(1+10)/2=11/2\)</span>, wzór na całkowitą wartość oczekiwaną (<a href="#prp-calkowita-wartosc-oczekiwana" class="quarto-xref">Fakt&nbsp;<span>9.1</span></a>) daje <span class="math display">\[
+\mathbb{E}[M]
+=\mathbb{E}\bigl[\mathbb{E}[M\mid N]\bigr]
+=\mathbb{E}\left[\frac{N+1}{2}\right]
+=\frac{\mathbb{E}[N]+1}{2}
+=\frac{13}{4}.
+\]</span></p>
+</div>
+</section>
+<section id="oczekiwana-liczba-porównań-w-algorytmie-quicksort" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="oczekiwana-liczba-porównań-w-algorytmie-quicksort"><span class="header-section-number">9.4</span> Oczekiwana liczba porównań w algorytmie Quicksort</h2>
+<p>Koszt sortowania możemy mierzyć liczbą porównań elementów. W algorytmie Quicksort liczba ta zależy od wyboru elementu dzielącego, zwanego pivotem. Załóżmy, że lista wejściowa <span class="math inline">\(\sigma=(x_1,\ldots,x_n)\)</span> składa się z różnych liczb.</p>
+<ol type="1">
+<li>Jeśli <span class="math inline">\(\sigma\)</span> ma co najwyżej jeden element, zwróć <span class="math inline">\(S\)</span>.</li>
+<li>Wybierz z <span class="math inline">\(\sigma\)</span> element dzielący <span class="math inline">\(x\)</span>.</li>
+<li>Porównaj każdy pozostały element z <span class="math inline">\(x\)</span>. Zachowując kolejność z listy <span class="math inline">\(S\)</span>, umieść liczby mniejsze od <span class="math inline">\(x\)</span> w podliście <span class="math inline">\(\sigma_1\)</span>, a większe w podliście <span class="math inline">\(\sigma_2\)</span>.</li>
+<li>Posortuj rekurencyjnie <span class="math inline">\(\sigma_1\)</span> i <span class="math inline">\(\sigma_2\)</span>.</li>
+<li>Zwróć kolejno posortowaną listę <span class="math inline">\(\sigma_1\)</span>, element <span class="math inline">\(x\)</span> i posortowaną listę <span class="math inline">\(\sigma_2\)</span>.</li>
+</ol>
+<p>Działanie algorytmu ilustruje <a href="https://www.youtube.com/watch?v=ywWBy6J5gz8">film zespołu AlgoRythmics</a>. Role sortowanych elementów odgrywają w nim węgierscy tancerze ludowi.</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/ywWBy6J5gz8" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p>Ustalmy, że w każdym wywołaniu pivotem jest pierwszy element aktualnej listy. Załóżmy, że każde początkowe ustawienie listy jest jednakowo prawdopodobne. Opisujemy je permutacją <span class="math inline">\(\sigma\)</span> zbioru <span class="math inline">\(n\)</span>-elementowego. Niech <span class="math inline">\(X_n(\sigma)\)</span> będzie liczbą porównań, jakie musi wykonać algorytm, aby posortować listę <span class="math inline">\(\sigma\)</span>.</p>
+<p>Przebieg algorytmu przedstawimy jako <strong>drzewo wywołań</strong>. Każdy wierzchołek odpowiada liście przekazanej do jednego wywołania. Korzeniem jest lista wejściowa, a lewym i prawym potomkiem wierzchołka są podlisty <span class="math inline">\(\sigma_1\)</span> i <span class="math inline">\(\sigma_2\)</span> otrzymane po podziale względem pivota. Listy puste i jednoelementowe odpowiadają liściom drzewa, ponieważ dla nich kończymy rekursję.</p>
+<div id="exm-quicksort-liczba-porownan" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.7</strong></span> Niech <span class="math inline">\(n=4\)</span> i <span class="math inline">\(\sigma=(3,1,4,2)\)</span>. Elementy każdej listy zapisujemy wewnątrz koła, kolejno wierszami. Pivot wyróżniamy pogrubieniem. Lewa gałąź prowadzi do podlisty elementów mniejszych od pivota, a prawa do podlisty elementów większych. Pustą listę przedstawiamy jako puste kółko.</p>
+<div id="fig-quicksort-drzewo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Korzeń zawiera listę (3, 1, 4, 2) z pogrubionym pivotem 3. Jego lewy potomek zawiera (1, 2) z pogrubionym pivotem 1, a prawy zawiera (4). Potomkowie listy (1, 2) to puste kółko po lewej oraz lista (2) po prawej.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quicksort-drzewo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/quicksort-drzewo.svg" class="img-fluid figure-img" style="width:7.52em" alt="Korzeń zawiera listę (3, 1, 4, 2) z pogrubionym pivotem 3. Jego lewy potomek zawiera (1, 2) z pogrubionym pivotem 1, a prawy zawiera (4). Potomkowie listy (1, 2) to puste kółko po lewej oraz lista (2) po prawej.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quicksort-drzewo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;9.1: Drzewo wywołań Quicksort dla listy <span class="math inline">\((3,1,4,2)\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>W korzeniu porównujemy z pivotem <span class="math inline">\(3\)</span> kolejno elementy <span class="math inline">\(1\)</span>, <span class="math inline">\(4\)</span> i <span class="math inline">\(2\)</span>. Otrzymujemy lewą podlistę <span class="math inline">\((1,2)\)</span> i prawą <span class="math inline">\((4)\)</span>. W lewym poddrzewie wystarcza jeszcze porównać <span class="math inline">\(2\)</span> z pivotem <span class="math inline">\(1\)</span>. Listy odpowiadające liściom nie wymagają porównań. Sumując koszty kolejnych wywołań, dostajemy <span class="math display">\[
+X_4\bigl((3,1,4,2)\bigr)=3+1+0+0+0=4.
+\]</span> Wynik sortowania składamy od liści w kierunku korzenia: pusta lista, pivot <span class="math inline">\(1\)</span> i lista <span class="math inline">\((2)\)</span> dają <span class="math inline">\((1,2)\)</span>, a następnie lista <span class="math inline">\((1,2)\)</span>, pivot <span class="math inline">\(3\)</span> i lista <span class="math inline">\((4)\)</span> dają <span class="math inline">\((1,2,3,4)\)</span>.</p>
+<p>Dla porównania, przy wejściu <span class="math inline">\(\sigma=(1,2,3,4)\)</span> kolejnymi pivotami są <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> i <span class="math inline">\(3\)</span>. Za każdym razem lewa podlista jest pusta, a prawa zawiera wszystkie pozostałe elementy. Wtedy <span class="math display">\[
+X_4\bigl((1,2,3,4)\bigr)=3+2+1=6.
+\]</span> W tym drzewie każde rozgałęzienie ma pustą lewą podlistę, a dalsze podziały odbywają się tylko w prawym poddrzewie. Liczba porównań zależy więc od początkowej kolejności elementów.</p>
+</div>
+<div id="exm-quicksort-osiem-liczb" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 9.8</strong></span> Rozważmy teraz osiem liczb w kolejności <span class="math display">\[
+\sigma=(5,2,8,1,4,7,3,6).
+\]</span> Ponownie w każdym wywołaniu wybieramy pierwszy element listy jako pivot. Otrzymujemy następujące drzewo.</p>
+<div id="fig-quicksort-drzewo-8" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Korzeń zawiera (5, 2, 8, 1, 4, 7, 3, 6) z pivotem 5. Jego potomkowie to (2, 1, 4, 3) oraz (8, 7, 6). Lista (2, 1, 4, 3) dzieli się na (1) i (4, 3), a lista (8, 7, 6) na (7, 6) i pustą listę. Lista (4, 3) dzieli się na (3) i pustą listę, a lista (7, 6) na (6) i pustą listę. Pivoty są pogrubione.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quicksort-drzewo-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/quicksort-drzewo-8.svg" class="img-fluid figure-img" style="width:14.96em" alt="Korzeń zawiera (5, 2, 8, 1, 4, 7, 3, 6) z pivotem 5. Jego potomkowie to (2, 1, 4, 3) oraz (8, 7, 6). Lista (2, 1, 4, 3) dzieli się na (1) i (4, 3), a lista (8, 7, 6) na (7, 6) i pustą listę. Lista (4, 3) dzieli się na (3) i pustą listę, a lista (7, 6) na (6) i pustą listę. Pivoty są pogrubione.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quicksort-drzewo-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;9.2: Drzewo wywołań Quicksort dla ośmiu liczb.
+</figcaption>
+</figure>
+</div>
+<p>Liczbę porównań odczytujemy z drzewa. W korzeniu wykonujemy <span class="math inline">\(8-1=7\)</span> porównań, w jego potomkach odpowiednio <span class="math inline">\(4-1=3\)</span> i <span class="math inline">\(3-1=2\)</span>, a w dwóch wierzchołkach zawierających po dwie liczby jeszcze po jednym porównaniu. Listy jednoelementowe i puste nie wymagają porównań. Zatem <span class="math display">\[
+\begin{aligned}
+X_8(\sigma)
+&amp;=(8-1)+(4-1)+(3-1)+(2-1)+(2-1)\\
+&amp;=7+3+2+1+1=14.
+\end{aligned}
+\]</span></p>
+</div>
+<div id="rem-quicksort-porownania-z-drzewa" class="proof remark">
+<p><span class="proof-title"><em>Komentarz 9.1</em>. </span>Liczbę porównań można odczytać bezpośrednio z drzewa: od liczby elementów w każdym niepustym wierzchołku odejmujemy jeden i sumujemy otrzymane wartości po całym drzewie. Puste wierzchołki wnoszą zero.</p>
+<p>Jeśli <span class="math inline">\(T_\sigma\)</span> oznacza zbiór wierzchołków drzewa dla wejścia <span class="math inline">\(\sigma\)</span>, a <span class="math inline">\(k(v)\)</span> liczbę elementów listy w wierzchołku <span class="math inline">\(v\)</span>, to <span class="math display">\[
+X_n(\sigma)=\sum_{v\in T_\sigma}\max\{k(v)-1,0\}.
+\]</span></p>
+</div>
+<p>Dla <span class="math inline">\(n\geq 0\)</span> interesować nas będzie średnia liczba porównań <span class="math display">\[
+m_n=\mathbb{E}[X_n].
+\]</span> Przyjmujemy <span class="math inline">\(X_0=X_1=0\)</span>, a więc <span class="math inline">\(m_0=m_1=0\)</span>, ponieważ listy puste i jednoelementowe nie wymagają porównań. Zastępując liczby ich rangami, możemy zakładać, że sortujemy jednostajnie wylosowaną permutację zbioru <span class="math inline">\(\{1,\ldots,n\}\)</span>.</p>
+<p>Dla <span class="math inline">\(n\geq 2\)</span> oznaczmy wartość pierwszego pivota przez <span class="math inline">\(Z(\sigma)=\sigma(1)\)</span>. Niech <span class="math inline">\(L_n\)</span> i <span class="math inline">\(P_n\)</span> będą liczbami porównań wykonanych przy sortowaniu odpowiednio lewej i prawej podlisty. Pierwszy podział wymaga <span class="math inline">\(n-1\)</span> porównań, zatem <span class="math display">\[
+X_n=n-1+L_n+P_n.
+\]</span></p>
+<p>Jeżeli <span class="math inline">\(Z=k\)</span>, lewa podlista zawiera <span class="math inline">\(k-1\)</span> liczb mniejszych od pivota, a prawa <span class="math inline">\(n-k\)</span> liczb większych. Pod warunkiem <span class="math inline">\(Z=k\)</span> każda z <span class="math inline">\((n-1)!\)</span> kolejności pozostałych elementów jest jednakowo prawdopodobna. Każda ustalona kolejność <span class="math inline">\(k-1\)</span> mniejszych liczb występuje w <span class="math inline">\(\binom{n-1}{k-1}(n-k)!\)</span> takich ustawieniach: wybieramy ich miejsca, a następnie ustawiamy większe liczby. Prawdopodobieństwo tej kolejności wynosi więc <span class="math inline">\(1/(k-1)!\)</span>. Analogicznie każda kolejność większych liczb ma prawdopodobieństwo <span class="math inline">\(1/(n-k)!\)</span>. Po zastąpieniu elementów podlist ich rangami otrzymujemy zatem ten sam model losowej permutacji, odpowiednio <span class="math inline">\(k-1\)</span> i <span class="math inline">\(n-k\)</span> elementów. Stąd <span class="math display">\[
+\mathbb{E}[L_n\mid Z=k]=m_{k-1},
+\qquad
+\mathbb{E}[P_n\mid Z=k]=m_{n-k}.
+\]</span> W zapisie warunkowych wartości oczekiwanych jako zmiennych losowych otrzymujemy <span class="math display">\[
+\mathbb{E}[L_n\mid Z]=m_{Z-1},
+\qquad
+\mathbb{E}[P_n\mid Z]=m_{n-Z},
+\]</span> a więc <span class="math display">\[
+\mathbb{E}[X_n\mid Z]=n-1+m_{Z-1}+m_{n-Z}.
+\]</span></p>
+<p>Zmienna <span class="math inline">\(Z\)</span> ma rozkład jednostajny na <span class="math inline">\(\{1,\ldots,n\}\)</span>. Korzystając ze wzoru na całkowitą wartość oczekiwaną (<a href="#prp-calkowita-wartosc-oczekiwana" class="quarto-xref">Fakt&nbsp;<span>9.1</span></a>), dostajemy <span class="math display">\[
+\begin{aligned}
+m_n
+&amp;=\mathbb{E}\bigl[\mathbb{E}[X_n\mid Z]\bigr]\\
+&amp;=n-1+\frac1n\sum_{k=1}^n\bigl(m_{k-1}+m_{n-k}\bigr)\\
+&amp;=n-1+\frac2n\sum_{j=0}^{n-1}m_j.
+\end{aligned}
+\]</span> W ostatniej równości obie sumy zawierają te same wyrazy <span class="math inline">\(m_0,\ldots,m_{n-1}\)</span>. Otrzymaliśmy rekurencję <span class="math display">\[
+m_0=0,\qquad
+m_n=n-1+\frac2n\sum_{j=0}^{n-1}m_j,\quad n\geq 1.
+\]</span> Dla <span class="math inline">\(n=1\)</span> również jest ona prawdziwa i daje <span class="math inline">\(m_1=0\)</span>.</p>
+<p>Aby rozwiązać rekurencję, mnożymy ją przez <span class="math inline">\(n\)</span>. Dla <span class="math inline">\(n\geq 2\)</span> zapisujemy również analogiczne równanie z indeksem <span class="math inline">\(n-1\)</span>: <span class="math display">\[
+\begin{aligned}
+n m_n&amp;=n(n-1)+2\sum_{j=0}^{n-1}m_j,\\
+(n-1)m_{n-1}&amp;=(n-1)(n-2)+2\sum_{j=0}^{n-2}m_j.
+\end{aligned}
+\]</span> Odejmując stronami, pozbywamy się sumy: <span class="math display">\[
+n m_n-(n-1)m_{n-1}=2(n-1)+2m_{n-1}.
+\]</span> Po uporządkowaniu i podzieleniu przez <span class="math inline">\(n(n+1)\)</span> otrzymujemy <span class="math display">\[
+\frac{m_n}{n+1}-\frac{m_{n-1}}n
+=\frac{2(n-1)}{n(n+1)}
+=-\frac2n+\frac4{n+1}.
+\]</span> Sumujemy te równości dla indeksów od <span class="math inline">\(2\)</span> do <span class="math inline">\(n\)</span>. Lewa strona jest sumą teleskopową, a <span class="math inline">\(m_1=0\)</span>. Wprowadzając liczby harmoniczne <span class="math display">\[
+H_n=\sum_{j=1}^n\frac1j,\qquad H_0=0,
+\]</span> dostajemy <span class="math display">\[
+\begin{aligned}
+\frac{m_n}{n+1}
+&amp;=\sum_{j=2}^n\left(-\frac2j+\frac4{j+1}\right)\\
+&amp;=-2(H_n-1)+4\left(H_{n+1}-\frac32\right)\\
+&amp;=2H_n-4+\frac4{n+1}.
+\end{aligned}
+\]</span> Ostatecznie <span class="math display">\[
+m_n=2(n+1)H_n-4n,\qquad n\geq 0.
+\]</span> Wzór zgadza się również z warunkami początkowymi <span class="math inline">\(m_0=m_1=0\)</span>. Na przykład <span class="math inline">\(m_4=29/6\)</span>: jest to średnia po wszystkich <span class="math inline">\(4!=24\)</span> możliwych permutacjach.</p>
+<p>Z oszacowań <span class="math inline">\(\log(n+1)\leq H_n\leq 1+\log n\)</span> dla <span class="math inline">\(n\geq 1\)</span> wynika <span class="math inline">\(H_n=\log n+O(1)\)</span>, gdzie <span class="math inline">\(\log\)</span> oznacza logarytm naturalny. Zatem <span class="math display">\[
+m_n=2n\log n+O(n).
+\]</span> Jest to oczekiwana liczba porównań dla jednostajnie losowej permutacji wejściowej i wyboru pierwszego elementu jako pivota. Ten sam wzór otrzymamy dla dowolnej ustalonej listy <span class="math inline">\(n\)</span> różnych liczb, jeżeli w każdym wywołaniu pivot losujemy jednostajnie z aktualnej listy.</p>
+</section>
+<section id="sec-wwo-aproksymacja" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-wwo-aproksymacja"><span class="header-section-number">9.5</span> Warunkowa wartość oczekiwana jako najlepsze przewidywanie</h2>
+<p>Obserwujemy zmienną <span class="math inline">\(X\)</span> i na tej podstawie chcemy przewidzieć wartość zmiennej <span class="math inline">\(Y\)</span>. Wybieramy więc funkcję <span class="math inline">\(g\)</span>: jeżeli zaobserwujemy <span class="math inline">\(X=x\)</span>, naszą prognozą będzie liczba <span class="math inline">\(g(x)\)</span>. Jak wybrać tę funkcję?</p>
+<p>Pomyłkę mierzymy kwadratem różnicy między rzeczywistą wartością a prognozą. Chcemy, aby <strong>średni błąd kwadratowy</strong> <span class="math display">\[
+\mathbb{E}[(Y-g(X))^2]
+\]</span> był jak najmniejszy.</p>
+<p>Po zaobserwowaniu <span class="math inline">\(X=x\)</span> znamy rozkład warunkowy <span class="math inline">\(Y\)</span>. Najlepszą prognozą okazuje się średnia tego rozkładu, czyli <span class="math display">\[
+m(x)=\mathbb{E}[Y\mid X=x].
+\]</span> Innymi słowy, dla każdej możliwej wartości <span class="math inline">\(x\)</span> obliczamy odpowiednią średnią, a po obserwacji <span class="math inline">\(X\)</span> podajemy prognozę <span class="math inline">\(m(X)=\mathbb{E}[Y\mid X]\)</span>.</p>
+<div id="prp-warunkowa-najlepsza-aproksymacja" class="theorem proposition">
+<p><span class="theorem-title"><strong>Fakt 9.2</strong></span> Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą dyskretnymi zmiennymi losowymi, a <span class="math inline">\(\mathbb{E}[Y^2]&lt;\infty\)</span>. Oznaczmy <span class="math inline">\(m(X)=\mathbb{E}[Y\mid X]\)</span>. Dla każdej funkcji <span class="math inline">\(g\)</span> takiej, że <span class="math inline">\(\mathbb{E}[g(X)^2]&lt;\infty\)</span>, zachodzi <span id="eq-rozklad-bledu-kwadratowego"><span class="math display">\[
+\mathbb{E}[(Y-g(X))^2]
+=\mathbb{E}[(Y-m(X))^2]
++\mathbb{E}[(m(X)-g(X))^2].
+\tag{9.1}\]</span></span> Drugi składnik po prawej stronie jest nieujemny. Zatem najmniejszy średni błąd kwadratowy otrzymujemy dla <span class="math inline">\(g(X)=m(X)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Ustalmy wartość <span class="math inline">\(x\)</span> taką, że <span class="math inline">\(\mathbb{P}[X=x]&gt;0\)</span>. Niech <span class="math inline">\(a=m(x)=\mathbb{E}[Y\mid X=x]\)</span>, a <span class="math inline">\(c\)</span> będzie dowolną liczbą, którą chcielibyśmy podać jako prognozę. Dodajemy i odejmujemy <span class="math inline">\(a\)</span> pod kwadratem, a następnie rozwijamy: <span class="math display">\[
+\begin{aligned}
+\mathbb{E}[(Y-c)^2\mid X=x]
+&amp;=\mathbb{E}[((Y-a)+(a-c))^2\mid X=x]\\
+&amp;=\mathbb{E}[(Y-a)^2\mid X=x]+(a-c)^2\\
+&amp;\quad+2(a-c)\mathbb{E}[Y-a\mid X=x]\\
+&amp;=\mathbb{E}[(Y-a)^2\mid X=x]+(a-c)^2.
+\end{aligned}
+\]</span> Składnik mieszany znika, ponieważ <span class="math display">\[
+\mathbb{E}[Y-a\mid X=x]
+=\mathbb{E}[Y\mid X=x]-a=a-a=0.
+\]</span> Średni błąd dla prognozy <span class="math inline">\(c\)</span> jest więc równy średniemu błędowi dla prognozy <span class="math inline">\(a\)</span>, powiększonemu o <span class="math inline">\((a-c)^2\)</span>. Ten dodatkowy składnik jest nieujemny i znika dla <span class="math inline">\(c=a\)</span>.</p>
+<p>Podstawiamy teraz <span class="math inline">\(c=g(x)\)</span> i <span class="math inline">\(a=m(x)\)</span>. Oznaczmy przez <span class="math inline">\(S_X=\{x\colon\mathbb{P}[X=x]&gt;0\}\)</span> zbiór możliwych wartości <span class="math inline">\(X\)</span>. Mnożymy otrzymaną równość przez <span class="math inline">\(\mathbb{P}[X=x]\)</span> i sumujemy po <span class="math inline">\(x\in S_X\)</span>. Ze wzoru na całkowitą wartość oczekiwaną dostajemy <span class="math display">\[
+\begin{aligned}
+&amp;\mathbb{E}[(Y-g(X))^2]\\
+&amp;\quad=\sum_{x\in S_X}\mathbb{P}[X=x]\,
+\mathbb{E}[(Y-g(x))^2\mid X=x]\\
+&amp;\quad=\sum_{x\in S_X}\mathbb{P}[X=x]\,
+\mathbb{E}[(Y-m(x))^2\mid X=x]\\
+&amp;\qquad+\sum_{x\in S_X}\mathbb{P}[X=x]\,(m(x)-g(x))^2\\
+&amp;\quad=\mathbb{E}[(Y-m(X))^2]
++\mathbb{E}[(m(X)-g(X))^2].
+\end{aligned}
+\]</span></p>
+<p>Dla <span class="math inline">\(g=0\)</span> otrzymana równość pokazuje także, że <span class="math inline">\(\mathbb{E}[m(X)^2]\leq\mathbb{E}[Y^2]&lt;\infty\)</span>. Sama prognoza <span class="math inline">\(g=m\)</span> spełnia więc założenia. Dodatkowy składnik błędu znika dokładnie wtedy, gdy <span class="math inline">\(g(X)=m(X)\)</span> z prawdopodobieństwem <span class="math inline">\(1\)</span>.</p>
+</div>
+<p>Wyprowadzony wzór mówi więc, że na błąd dowolnej prognozy składają się dwie części: błąd najlepszej prognozy <span class="math inline">\(m(X)\)</span> oraz dodatkowy błąd wynikający z użycia wybranej funkcji <span class="math inline">\(g\)</span>.</p>
+<p>W regresji liniowej (<a href="regresja.html" class="quarto-xref"><span>Rozdział 10</span></a>) ograniczymy się do prognoz postaci <span class="math inline">\(g(x)=ax+b\)</span>. Dobierzemy współczynniki <span class="math inline">\(a\)</span> i <span class="math inline">\(b\)</span> tak, aby średni błąd kwadratowy był najmniejszy wśród takich funkcji. Warunkowa wartość oczekiwana <span class="math inline">\(m(x)\)</span> może mieć bardziej złożoną postać.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Skopiowano!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Skopiowano!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./niezaleznosc2.html" class="pagination-link" aria-label="Niezależne zmienne losowe">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Niezależne zmienne losowe</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./regresja.html" class="pagination-link" aria-label="Regresja liniowa">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regresja liniowa</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Piotr Dyszewski</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

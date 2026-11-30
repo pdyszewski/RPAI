@@ -1,0 +1,37 @@
+// Regeneracja rysunku:
+// dot -Tsvg Fig/quicksort-drzewo.dot -o Fig/quicksort-drzewo.svg
+// dot -Tpdf Fig/quicksort-drzewo.dot -o Fig/quicksort-drzewo.pdf
+// Szerokość osadzenia 7.52em = szerokość viewBox / rozmiar czcionki (120.28 / 16).
+digraph Quicksort {
+  graph [
+    bgcolor="transparent",
+    ordering="out",
+    ranksep=0.45,
+    nodesep=0.40,
+    margin=0,
+    pad=0.12
+  ];
+  node [
+    shape=circle,
+    color="black",
+    fontcolor="black",
+    fontname="DejaVu Serif",
+    fontsize=16,
+    penwidth=1,
+    margin="0.06,0.05",
+    width=0,
+    height=0
+  ];
+  edge [dir=none, color="black", penwidth=1];
+
+  root [label=<<B>3</B> 1<BR/>4 2>];
+  left [label=<<B>1</B> 2>];
+  right [label="4", fixedsize=true, width=0.30, height=0.30];
+  empty [label="", fixedsize=true, width=0.14, height=0.14];
+  two [label="2", fixedsize=true, width=0.30, height=0.30];
+
+  root -> left;
+  root -> right;
+  left -> empty;
+  left -> two;
+}

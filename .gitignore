@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+/.venv/
+/_environment.local
+**/__pycache__/

@@ -43,12 +43,13 @@ Wstępny plan tematów poruszanych na poszczególnych wykładach:
 6. Wariancja. Wektory losowe (4.11.2026)
 1. Niezależność zmiennych losowych. Macierz kowariancji (18.11.2026)
 1. Rozkłady warunkowe, warunkowa wartość oczekiwana i niezależność warunkowa.
-1. Regresja liniowa, ilorazy wiarygodności
+1. Warunkowa wartość oczekiwana jako najlepsza aproksymacja w $L^2$. Regresja liniowa
+1. Porównywanie modeli: ilorazy wiarygodności. Metoda największej wiarygodności dla prostych rozkładów dyskretnych; związek z funkcjami straty w uczeniu maszynowym
 8. Nierówności związane z momentami, nierówności koncentracyjne, słabe prawo wielkich liczb
 11. Twierdzenie de Moivre'a-Laplace'a
-11. Zmienne losowe o ciągłych rozkładach
+11. Zmienne losowe o ciągłych rozkładach. Metoda największej wiarygodności dla $N(\mu,\sigma^2)$ i regresja z błędem normalnym
 14. Centralne twierdzenie graniczne
-11. Wielowymiarowy rozkład normalny
+11. Wielowymiarowy rozkład normalny. Estymacja wektora średnich i macierzy kowariancji metodą największej wiarygodności
 11. Łańcuchy Markowa
 11. Zbieżność do rozkładu stacjonarnego, MCMC
 

@@ -1,0 +1,421 @@
+---
+title: "Regresja liniowa"
+subtitle: "Dane filmowe i obliczanie prostej regresji"
+author: "Piotr Dyszewski"
+lang: pl
+jupyter: python3
+format:
+  revealjs:
+    theme: [simple, regresja-liniowa.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    transition: none
+    controls: true
+    progress: true
+    navigation-mode: linear
+    hash: true
+    history: false
+    slide-level: 2
+    title-slide-attributes:
+      data-background-color: "#f4f7fa"
+    embed-resources: true
+    html-math-method: mathml
+    code-fold: false
+    code-copy: false
+    code-overflow: wrap
+    pdf-separate-fragments: false
+    toc: false
+execute:
+  echo: false
+  warning: false
+  error: false
+  cache: false
+fig-format: svg
+fig-align: center
+---
+
+```{python}
+#| label: przygotowanie
+#| include: false
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator, StrMethodFormatter
+from IPython.display import Markdown, display
+
+data_dir = Path("../CSV")
+movies = pd.read_csv(data_dir / "tmdb_5000_movies.csv")
+# Te same filtry co w rozdziale regresja.qmd.
+movies_clean = movies.loc[
+    (movies["budget"] > 0) & movies["vote_average"].notna()
+].copy()
+
+imdb = pd.read_csv(data_dir / "imdb_top_1000.csv",
+                   dtype={"Released_Year": "string"})
+imdb_clean = imdb.loc[
+    imdb["Released_Year"].str.fullmatch(r"[0-9]{4}", na=False)
+    & imdb["IMDB_Rating"].notna()
+].copy()
+imdb_clean["Released_Year"] = pd.to_numeric(imdb_clean["Released_Year"])
+
+examples = {
+    "budget_rating": {
+        "x": movies_clean["budget"].to_numpy(dtype=float) / 1e6,
+        "y": movies_clean["vote_average"].to_numpy(dtype=float),
+        "xlabel": "Budżet (mln USD)", "ylabel": "Ocena TMDB",
+        "xlim": (-8, 390), "ylim": (-0.2, 10.3),
+    },
+    "year_rating": {
+        "x": imdb_clean["Released_Year"].to_numpy(dtype=float),
+        "y": imdb_clean["IMDB_Rating"].to_numpy(dtype=float),
+        "xlabel": "Rok produkcji", "ylabel": "Ocena IMDb",
+        "xlim": (1915, 2025), "ylim": (7.5, 9.45),
+    },
+    "budget_revenue": {
+        "x": movies_clean["budget"].to_numpy(dtype=float) / 1e6,
+        "y": movies_clean["revenue"].to_numpy(dtype=float) / 1e6,
+        "xlabel": "Budżet (mln USD)", "ylabel": "Wpływy (mln USD)",
+        "xlim": (-8, 390), "ylim": (-80, 2900),
+    },
+}
+
+
+def fit_line(x, y):
+    """Jawny algorytm odpowiadający pseudokodowi na slajdach."""
+    if len(x) != len(y) or len(x) < 2:
+        raise ValueError("Potrzebujemy co najmniej dwóch par danych.")
+    if not (np.isfinite(x).all() and np.isfinite(y).all()):
+        raise ValueError("Dane muszą być skończone i bez braków.")
+    n = len(x)
+    x_bar = sum(x) / n
+    y_bar = sum(y) / n
+    Sxx, Sxy = 0.0, 0.0
+    for xi, yi in zip(x, y):
+        dx = xi - x_bar
+        dy = yi - y_bar
+        Sxx += dx * dx
+        Sxy += dx * dy
+    if Sxx == 0:
+        raise ValueError("Wszystkie wartości x są jednakowe.")
+    a = Sxy / Sxx
+    b = y_bar - a * x_bar
+    return a, b
+
+
+fits = {}
+for name, data in examples.items():
+    x, y = data["x"], data["y"]
+    a, b = fit_line(x, y)
+    prediction = a * x + b
+    mse = np.mean((y - prediction) ** 2)
+    r2 = 1 - mse / np.mean((y - y.mean()) ** 2)
+    fits[name] = {"a": a, "b": b, "mse": mse, "r2": r2}
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 16,
+    "axes.labelsize": 18,
+    "axes.edgecolor": "#c3cbd3",
+    "axes.labelcolor": "#212529",
+    "xtick.color": "#212529",
+    "ytick.color": "#212529",
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+    "svg.fonttype": "none",
+})
+
+
+def draw_example(name, with_line=False):
+    data = examples[name]
+    x, y = data["x"], data["y"]
+    fig, ax = plt.subplots(figsize=(12.4, 4.7))
+    ax.scatter(x, y, s=19, alpha=0.48,
+               color="#0d6efd", linewidths=0, zorder=2)
+    if with_line:
+        fit = fits[name]
+        x_line = np.array([x.min(), x.max()])
+        ax.plot(x_line, fit["a"] * x_line + fit["b"],
+                color="#dc3545", linewidth=3.0, zorder=3)
+    ax.set(xlabel=data["xlabel"], ylabel=data["ylabel"],
+           xlim=data["xlim"], ylim=data["ylim"])
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#e8edf1", linewidth=0.8)
+    ax.xaxis.set_major_formatter(StrMethodFormatter("{x:.0f}"))
+    if name.startswith("budget"):
+        ax.xaxis.set_major_locator(MultipleLocator(50))
+    fig.tight_layout(pad=0.6)
+    plt.show()
+
+
+def show_result(name):
+    a, b = fits[name]["a"], fits[name]["b"]
+    # Jednostki i liczba cyfr odpowiadają osiom na wykresie.
+    if name == "budget_rating":
+        equation = rf"\widehat y = {b:.4f} + {a:.6f}\,x"
+        note = "Nachylenie jest bliskie zeru."
+    elif name == "year_rating":
+        equation = rf"\widehat y = {b:.4f} - {abs(a):.6f}\,x"
+        note = "Słaby trend spadkowy ocen."
+    else:
+        equation = rf"\widehat y = {b:.4f} + {a:.5f}\,x"
+        note = "Dodatni związek budżetu z wpływami."
+    equation = equation.replace(".", "{,}")
+    percentage = f"{100 * fits[name]['r2']:.2f}".replace(".", ",")
+    display(Markdown(
+        f'::: {{.result-equation}}\n${equation}$\n:::\n\n'
+        f'::: {{.result-note}}\n{note} '
+        f'Wyjaśniona zmienność w próbie: **{percentage}%** '
+        f'($R^2$).\n:::'
+    ))
+
+
+```
+
+## Budżet i ocena filmu {#dane-budzet-ocena}
+
+```{python}
+#| label: dane-budzet-ocena-wykres
+#| fig-alt: "Wykres punktowy ocen TMDB względem budżetów filmów, bez prostej regresji."
+draw_example("budget_rating")
+```
+
+::: {.data-note}
+TMDB, 3766 filmów z podanym dodatnim budżetem. Jeden punkt oznacza jeden film.
+:::
+
+::: {.question}
+Czy droższe filmy mają wyższe oceny?
+:::
+
+::: {.notes}
+Zwróć uwagę na duży rozrzut ocen przy podobnych budżetach.
+Nie odsłaniaj jeszcze współczynników ani wniosków z dopasowania.
+Dane i filtr są takie same jak w rozdziale. W danych pozostaje 11 ocen
+równych zeru, zgodnie z zapisem źródłowej bazy.
+Źródło: [lokalny zbiór TMDB](../CSV/tmdb_5000_movies.csv).
+:::
+
+## Rok produkcji i ocena filmu {#dane-rok-ocena}
+
+```{python}
+#| label: dane-rok-ocena-wykres
+#| fig-alt: "Wykres punktowy ocen IMDb względem roku produkcji, bez prostej regresji."
+draw_example("year_rating")
+```
+
+::: {.data-note}
+IMDb Top 1000, 999 rekordów z poprawnym rokiem produkcji i podaną oceną.
+:::
+
+::: {.question}
+Czy w tej próbie widać zmianę ocen wraz z rokiem produkcji?
+:::
+
+::: {.notes}
+Zbiór obejmuje wyłącznie filmy z listy Top 1000. Nie reprezentuje wszystkich
+filmów z kolejnych lat. Oceny są zaokrąglone do jednego miejsca po przecinku,
+stąd poziome pasy punktów. Jeden rekord nie ma poprawnego czterocyfrowego roku.
+Źródło: [lokalny zbiór IMDb](../CSV/imdb_top_1000.csv).
+:::
+
+## Budżet i wpływy filmu {#dane-budzet-wplywy}
+
+```{python}
+#| label: dane-budzet-wplywy-wykres
+#| fig-alt: "Wykres punktowy wpływów względem budżetów filmów, bez prostej regresji."
+draw_example("budget_revenue")
+```
+
+::: {.data-note}
+TMDB, te same 3766 filmów. Kwoty w mln USD. Zachowujemy zera zapisane w bazie.
+:::
+
+::: {.question}
+Jakiej prostej spodziewamy się na tym wykresie?
+:::
+
+::: {.notes}
+W kolumnie revenue 537 rekordów z tej próby ma wartość zero. Taki zapis
+nie dowodzi braku wpływów, może oznaczać niepełne dane. Zachowujemy filtr
+rozdziału, aby pokazać to samo dopasowanie. Zwróć uwagę studentów na wpływ
+kompletności danych na wynik. Wpływy nie oznaczają zysku filmu.
+Źródło: [lokalny zbiór TMDB](../CSV/tmdb_5000_movies.csv).
+:::
+
+## Kryterium wyboru prostej
+
+Dane to pary $(x_1,y_1),\ldots,(x_n,y_n)$.
+Przewidywanie dla obserwacji $i$ ma postać
+
+$$
+\widehat y_i=ax_i+b.
+$$
+
+Wybieramy $a,b$, które minimalizują średni kwadrat błędu
+
+$$
+g(a,b)=\frac1n\sum_{i=1}^n\left(y_i-(ax_i+b)\right)^2.
+$$
+
+Każdy film ma jednakową wagę $1/n$.
+
+::: {.notes}
+Przy jednostajnym losowaniu filmu X=x_i, Y=y_i z prawdopodobieństwem 1/n.
+Powyższa średnia jest więc wartością oczekiwaną kwadratu błędu.
+Przypomnij, że a jest nachyleniem prostej, a b jej wyrazem wolnym.
+:::
+
+## Pseudokod: średnie
+
+**Wejście:** $n\geq2$ kompletnych par $(x[i],y[i])$.
+
+```text
+suma_x = 0
+suma_y = 0
+dla i = 1, ..., n:
+    suma_x = suma_x + x[i]
+    suma_y = suma_y + y[i]
+x_bar = suma_x / n
+y_bar = suma_y / n
+```
+
+$$
+\overline x=\frac1n\sum_{i=1}^n x_i,
+\qquad
+\overline y=\frac1n\sum_{i=1}^n y_i.
+$$
+
+::: {.notes}
+Najpierw wybieramy x i y, na przykład budżet i ocenę. Braki usuwamy parami,
+aby nie zmienić przyporządkowania filmów. Na slajdach budżety i wpływy
+wyrażamy w milionach USD. Średnie wskazują punkt, przez który przejdzie
+dopasowana prosta.
+:::
+
+## Pseudokod: odchylenia od średnich
+
+```text
+Sxx = 0
+Sxy = 0
+dla i = 1, ..., n:
+    dx = x[i] - x_bar
+    dy = y[i] - y_bar
+    Sxx = Sxx + dx * dx
+    Sxy = Sxy + dx * dy
+```
+
+$$
+S_{xx}=\sum_{i=1}^n(x_i-\overline x)^2,
+\qquad
+S_{xy}=\sum_{i=1}^n(x_i-\overline x)(y_i-\overline y).
+$$
+
+Znaki iloczynów $dx\cdot dy$ opisują zgodność kierunków odchyleń.
+
+::: {.notes}
+Jeśli duże x idą w parze z dużymi y, oba odchylenia są dodatnie.
+Jeśli małe x idą w parze z małymi y, oba są ujemne. W obu przypadkach
+iloczyn jest dodatni. Odchylenia o przeciwnych znakach dają iloczyn ujemny.
+Sxx mierzy rozrzut x. Dla jednostajnego losowania filmu Sxx/n jest wariancją,
+a Sxy/n jest kowariancją.
+:::
+
+## Pseudokod: współczynniki i prognoza
+
+```text
+jeżeli Sxx == 0:
+    zakończ: wszystkie x są jednakowe
+a = Sxy / Sxx
+b = y_bar - a * x_bar
+dla każdej nowej wartości x:
+    y_hat = a * x + b
+```
+
+$$
+a=\frac{S_{xy}}{S_{xx}}
+=\frac{S_{xy}/n}{S_{xx}/n},
+\qquad b=\overline y-a\overline x.
+$$
+
+W ilorazie kowariancji i wariancji czynnik $1/n$ się skraca.
+
+::: {.notes}
+Sxx=0 oznacza, że nie można wyznaczyć jednoznacznego nachylenia.
+Najlepsza stała prognoza to wtedy średnia y. W naszych trzech przykładach
+wariancja x jest dodatnia. Do narysowania prostej wystarczą jej wartości
+na obu końcach obserwowanego zakresu x.
+:::
+
+## Budżet i ocena: prosta regresji {#wynik-budzet-ocena}
+
+```{python}
+#| label: wynik-budzet-ocena-wykres
+#| fig-alt: "Te same punkty ocen TMDB i budżetów z niemal poziomą czerwoną prostą regresji."
+draw_example("budget_rating", with_line=True)
+```
+
+```{python}
+#| label: wynik-budzet-ocena-wspolczynniki
+show_result("budget_rating")
+```
+
+::: {.notes}
+Zakresy osi i punkty są takie same jak na pierwszym wykresie.
+x jest budżetem w milionach USD. Zwiększenie x o 100, czyli o 100 mln USD,
+odpowiada zmianie prognozy o około 0.044 punktu oceny. R² wynosi około
+0.00038. To opis słabego związku w tej próbie, bez testu istotności
+i bez wniosku o przyczynowości.
+Źródło: [rozdział Regresja liniowa](../regresja.html).
+:::
+
+## Rok produkcji i ocena: prosta regresji {#wynik-rok-ocena}
+
+```{python}
+#| label: wynik-rok-ocena-wykres
+#| fig-alt: "Te same punkty ocen IMDb względem roku i czerwona prosta regresji o niewielkim ujemnym nachyleniu."
+draw_example("year_rating", with_line=True)
+```
+
+```{python}
+#| label: wynik-rok-ocena-wspolczynniki
+show_result("year_rating")
+```
+
+::: {.notes}
+x oznacza rok kalendarzowy. Nachylenie -0.001549 odpowiada spadkowi
+prognozy o około 0.155 punktu w ciągu stu lat. Związek jest słaby,
+R² wynosi około 0.0172. Nadal analizujemy jedynie filmy z IMDb Top 1000.
+Nie interpretujemy trendu jako ogólnego pogorszenia jakości filmów.
+Źródło: [rozdział Regresja liniowa](../regresja.html).
+:::
+
+## Budżet i wpływy: prosta regresji {#wynik-budzet-wplywy}
+
+```{python}
+#| label: wynik-budzet-wplywy-wykres
+#| fig-alt: "Te same punkty wpływów i budżetów filmów oraz wyraźnie rosnąca czerwona prosta regresji."
+draw_example("budget_revenue", with_line=True)
+```
+
+```{python}
+#| label: wynik-budzet-wplywy-wspolczynniki
+show_result("budget_revenue")
+```
+
+::: {.notes}
+Obie osie są w milionach USD. Nachylenie około 2.96 opisuje związek
+budżetu z wpływami w tej próbie. Nie oznacza gwarantowanego zwrotu
+z dodatkowej inwestycji. R² wynosi około 0.504.
+Wartość b jest ujemna, więc dla małych budżetów model może przewidywać
+ujemne wpływy. Wróć do ograniczeń modelu liniowego i do zer zapisanych
+w źródłowej bazie. Te dane pokazują sposób dopasowania prostej.
+Źródło: [rozdział Regresja liniowa](../regresja.html).
+:::
