@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Nierówności – Rachunek prawdopodobieństwa (AI)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./regresja.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4d174a927e64a7b5d77cac81bb67e0a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Brak wyników",
+    "search-matching-documents-text": "dopasowane dokumenty",
+    "search-copy-link-title": "Kopiuj link do wyszukiwania",
+    "search-hide-matches-text": "Ukryj dodatkowe dopasowania",
+    "search-more-match-text": "więcej dopasowań w tym dokumencie",
+    "search-more-matches-text": "więcej dopasowań w tym dokumencie",
+    "search-clear-button-title": "Wyczyść",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Anuluj",
+    "search-submit-button-title": "Zatwierdź",
+    "search-label": "Szukaj"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="grafy-losowe.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Notatki</a></li><li class="breadcrumb-item"><a href="./nierownosci.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Nierówności</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Przełącz pasek boczny" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Szukaj" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Rachunek prawdopodobieństwa (AI)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/pdyszewski/RPAI/" title="Kod źródłowy" class="quarto-navigation-tool px-1" aria-label="Kod źródłowy"><i class="bi bi-github"></i></a>
+    <a href="./Rachunek-prawdopodobieństwa--AI-.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Szukaj"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Słowo wstępne</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sylabus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sylabus</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Notatki</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Wstęp</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aksjomaty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Aksjomatyka rachunku prawdopodobieństwa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./klasyczne.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Prawdopodobieństwo klasyczne</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./warunkowe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Prawdopodobieństwo warunkowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./niezaleznosc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Niezależność zdarzeń</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./zmienne.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Zmienne losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wektory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Wektory losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./niezaleznosc2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Niezależne zmienne losowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rozklady-warunkowe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Rozkłady warunkowe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regresja.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regresja liniowa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./nierownosci.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Nierówności</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Listy zadań</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Przełącz sekcję">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 1. Przestrzenie zdarzeń elementarnych</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 2. Prawdopodobieństwo klasyczne</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 3. Prawdopodobieństwo warunkowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 4. Niezależność zdarzeń</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 5. Zmienne losowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 6. Wektory losowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 7. Powtórka przed kolokwium</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 8. Rozkłady warunkowe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 9. Nierówności</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Spis treści</h2>
+   
+  <ul>
+  <li><a href="#nierówność-schwarza" id="toc-nierówność-schwarza" class="nav-link active" data-scroll-target="#nierówność-schwarza"><span class="header-section-number">11.1</span> Nierówność Schwarza</a></li>
+  <li><a href="#nierówność-jensena" id="toc-nierówność-jensena" class="nav-link" data-scroll-target="#nierówność-jensena"><span class="header-section-number">11.2</span> Nierówność Jensena</a></li>
+  <li><a href="#nierówność-czebyszewa" id="toc-nierówność-czebyszewa" class="nav-link" data-scroll-target="#nierówność-czebyszewa"><span class="header-section-number">11.3</span> Nierówność Czebyszewa</a></li>
+  <li><a href="#funkcja-generująca-momenty" id="toc-funkcja-generująca-momenty" class="nav-link" data-scroll-target="#funkcja-generująca-momenty"><span class="header-section-number">11.4</span> Funkcja generująca momenty</a></li>
+  <li><a href="#nierówność-chernoffa" id="toc-nierówność-chernoffa" class="nav-link" data-scroll-target="#nierówność-chernoffa"><span class="header-section-number">11.5</span> Nierówność Chernoffa</a></li>
+  <li><a href="#nierówność-hoeffdinga" id="toc-nierówność-hoeffdinga" class="nav-link" data-scroll-target="#nierówność-hoeffdinga"><span class="header-section-number">11.6</span> Nierówność Hoeffdinga</a></li>
+  <li><a href="#zastosowanie-stopnie-grafu-losowego" id="toc-zastosowanie-stopnie-grafu-losowego" class="nav-link" data-scroll-target="#zastosowanie-stopnie-grafu-losowego"><span class="header-section-number">11.7</span> Zastosowanie: stopnie grafu losowego</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Notatki</a></li><li class="breadcrumb-item"><a href="./nierownosci.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Nierówności</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-nierownosci" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Nierówności</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Pokażemy teraz jak wartości średnie i wariancje można wykorzystać do szacowania prawdopodobieństw. Będzie nas interesowało między innymi, jak często zmienna losowa może znacznie odbiegać od swojej średniej. Takie oszacowania można otrzymać nawet wtedy, gdy nie znamy całego rozkładu zmiennej.</p>
+<section id="nierówność-schwarza" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="nierówność-schwarza"><span class="header-section-number">11.1</span> Nierówność Schwarza</h2>
+<div id="thm-nierownosc-schwarza" class="theorem">
+<p><span class="theorem-title"><strong>Twierdzenie 11.1 (Nierówność Cauchy’ego-Schwarza)</strong></span> Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą zmiennymi losowymi takimi, że <span class="math inline">\(\mathbb{E}[X^2]&lt;\infty\)</span> i <span class="math inline">\(\mathbb{E}[Y^2]&lt;\infty\)</span>. Wówczas <span class="math display">\[
+\mathbb{E}[|XY|]
+\leq \sqrt{\mathbb{E}[X^2]\,\mathbb{E}[Y^2]}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Z nierówności <span class="math inline">\(2|XY|\leq X^2+Y^2\)</span> wynika najpierw, że <span class="math inline">\(\mathbb{E}[|XY|]&lt;\infty\)</span>. Jeżeli <span class="math inline">\(\mathbb{E}[Y^2]=0\)</span>, to <span class="math inline">\(Y=0\)</span> z prawdopodobieństwem <span class="math inline">\(1\)</span> i teza jest oczywista. Załóżmy więc, że <span class="math inline">\(\mathbb{E}[Y^2]&gt;0\)</span>. Dla każdej liczby <span class="math inline">\(a\in\mathbb{R}\)</span> mamy <span class="math display">\[
+0\leq\mathbb{E}[(|X|-a|Y|)^2]
+=\mathbb{E}[X^2]-2a\mathbb{E}[|XY|]+a^2\mathbb{E}[Y^2].
+\]</span> Podstawiając <span class="math inline">\(a=\mathbb{E}[|XY|]/\mathbb{E}[Y^2]\)</span>, otrzymujemy <span class="math display">\[
+0\leq\mathbb{E}[X^2]
+-\frac{\mathbb{E}[|XY|]^2}{\mathbb{E}[Y^2]}.
+\]</span> Po pomnożeniu przez <span class="math inline">\(\mathbb{E}[Y^2]\)</span> i wyciągnięciu pierwiastka dostajemy pierwszą nierówność.</p>
+</div>
+<div id="fig-schwarz-portret" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Fotograficzny portret Hermanna Amandusa Schwarza z brodą, autorstwa Louisa Zipfela." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-schwarz-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/Hermann_Schwarz.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%" data-fig-pos="H" alt="Fotograficzny portret Hermanna Amandusa Schwarza z brodą, autorstwa Louisa Zipfela.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schwarz-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.1: Hermann Amandus Schwarz (ur. 25 stycznia 1843, zm. 30 listopada 1921). Fot. Louis Zipfel; renowacja: Adam Cuerden. Domena publiczna. Źródło: <a href="https://pl.wikipedia.org/wiki/Hermann_Schwarz">Wikipedia</a>, <a href="https://commons.wikimedia.org/wiki/File:Hermann_Amand_Schwarz_%281843-1921%29_by_Louis_Zipfel.jpg">Wikimedia Commons</a>.
+</figcaption>
+</figure>
+</div>
+<p>Dla <span class="math inline">\(Y=1\)</span> otrzymujemy <span class="math display">\[
+\mathbb{E}[|X|]\leq\sqrt{\mathbb{E}[X^2]}.
+\]</span> Skończoność drugiego momentu pociąga więc za sobą całkowalność. Stosując nierówność Schwarza do zmiennych wycentrowanych czyli do <span class="math inline">\(X = \mathbb{E}[X]\)</span> zamiast <span class="math inline">\(X\)</span> oraz <span class="math inline">\(Y-\mathbb{E}[Y]\)</span> zamiast <span class="math inline">\(Y\)</span>, dostajemy także <span class="math display">\[
+|\operatorname{Cov}[X,Y]|
+\leq\sqrt{\mathbb{V}ar[X]\,\mathbb{V}ar[Y]}.
+\]</span></p>
+</section>
+<section id="nierówność-jensena" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="nierówność-jensena"><span class="header-section-number">11.2</span> Nierówność Jensena</h2>
+<div id="def-funkcja-wypukla" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 11.1</strong></span> Funkcja <span class="math inline">\(\varphi\colon I\to\mathbb{R}\)</span> określona na przedziale <span class="math inline">\(I\)</span> jest <strong>wypukła</strong>, jeżeli dla dowolnych <span class="math inline">\(x,y\in I\)</span> oraz <span class="math inline">\(t\in[0,1]\)</span> zachodzi <span class="math display">\[
+\varphi(tx+(1-t)y)
+\leq t\varphi(x)+(1-t)\varphi(y).
+\]</span></p>
+</div>
+<div id="cell-fig-wypuklosc-odcinek" class="cell" data-fig-height="4.2" data-fig-width="7.5" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-wypuklosc-odcinek" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Niebieski wykres funkcji wypukłej i czerwony odcinek łączący dwa jego punkty. Odcinek znajduje się nad wykresem. Dla pośredniego argumentu z zaznaczono niższą wartość funkcji i wyższą średnią ważoną wartości na końcach odcinka." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wypuklosc-odcinek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nierownosci_files/figure-html/fig-wypuklosc-odcinek-output-1.png" class="quarto-figure quarto-figure-center figure-img" data-fig-pos="H" alt="Niebieski wykres funkcji wypukłej i czerwony odcinek łączący dwa jego punkty. Odcinek znajduje się nad wykresem. Dla pośredniego argumentu z zaznaczono niższą wartość funkcji i wyższą średnią ważoną wartości na końcach odcinka." width="705" height="387">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wypuklosc-odcinek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.2: Wypukłość: odcinek łączący punkty <span class="math inline">\((x,\varphi(x))\)</span> i <span class="math inline">\((y,\varphi(y))\)</span> leży nad wykresem funkcji. Dla <span class="math inline">\(z=tx+(1-t)y\)</span> mamy <span class="math inline">\(\varphi(z)\leq t\varphi(x)+(1-t)\varphi(y)\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Wykres funkcji wypukłej leży zatem poniżej odcinka łączącego dowolne dwa jego punkty. Przykładami funkcji wypukłych są <span class="math inline">\(x\mapsto x^2\)</span>, <span class="math inline">\(x\mapsto |x|\)</span> i <span class="math inline">\(x\mapsto e^x\)</span>.</p>
+<p>Jeżeli <span class="math inline">\(\varphi\colon I\to\mathbb{R}\)</span> jest dwukrotnie różniczkowalna na otwartym przedziale <span class="math inline">\(I\)</span>, to jest wypukła wtedy i tylko wtedy, gdy jej druga pochodna jest wszędzie nieujemna: <span class="math display">\[
+\varphi\text{ jest wypukła na }I
+\quad\Longleftrightarrow\quad
+\varphi''(x)\geq0\quad\text{dla każdego }x\in I.
+\]</span></p>
+<p>Nierówność Jensena pozwala zastąpić średnią dwóch argumentów przez wartość oczekiwaną zmiennej losowej.</p>
+<div id="thm-nierownosc-jensena" class="theorem">
+<p><span class="theorem-title"><strong>Twierdzenie 11.2 (Nierówność Jensena)</strong></span> Niech <span class="math inline">\((\Omega,\mathbb{P})\)</span> będzie dyskretną przestrzenią probabilistyczną, a <span class="math inline">\(X\)</span> całkowalną zmienną losową o wartościach w otwartym przedziale <span class="math inline">\(I\)</span>. Jeśli <span class="math inline">\(\varphi\colon I\to\mathbb{R}\)</span> jest wypukła i <span class="math inline">\(\mathbb{E}[|\varphi(X)|]&lt;\infty\)</span>, to <span id="eq-jensen"><span class="math display">\[
+\varphi(\mathbb{E}[X])\leq\mathbb{E}[\varphi(X)].
+\tag{11.1}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Najpierw pokażemy, że dla dowolnych <span class="math inline">\(x_1,\ldots,x_m\in I\)</span> oraz wag <span class="math inline">\(p_1,\ldots,p_m&gt;0\)</span> o sumie <span class="math inline">\(1\)</span> zachodzi <span id="eq-jensen-skonczone-wagi"><span class="math display">\[
+\varphi\left(\sum_{k=1}^m p_kx_k\right)
+\leq\sum_{k=1}^m p_k\varphi(x_k).
+\tag{11.2}\]</span></span> Dla <span class="math inline">\(m=1\)</span> mamy równość, a dla <span class="math inline">\(m=2\)</span> jest to definicja wypukłości. Załóżmy, że nierówność jest prawdziwa dla <span class="math inline">\(m-1\)</span> argumentów. Oznaczmy <span class="math inline">\(q=p_1+\cdots+p_{m-1}=1-p_m\)</span>. Wtedy <span class="math inline">\(0&lt;q&lt;1\)</span> i <span class="math display">\[
+\begin{aligned}
+\varphi\left(\sum_{k=1}^m p_kx_k\right)
+&amp;=\varphi\left(q\sum_{k=1}^{m-1}\frac{p_k}{q}x_k+p_mx_m\right)\\
+&amp;\leq q\varphi\left(\sum_{k=1}^{m-1}\frac{p_k}{q}x_k\right)
+  +p_m\varphi(x_m)\\
+&amp;\leq q\sum_{k=1}^{m-1}\frac{p_k}{q}\varphi(x_k)
+  +p_m\varphi(x_m)
+=\sum_{k=1}^m p_k\varphi(x_k).
+\end{aligned}
+\]</span> Pierwsza nierówność wynika z wypukłości, a druga z założenia indukcyjnego. To kończy dowód nierówności (<a href="#eq-jensen-skonczone-wagi" class="quarto-xref">Równanie&nbsp;<span>11.2</span></a>).</p>
+<p>Pomijamy wyniki elementarne o prawdopodobieństwie <span class="math inline">\(0\)</span>. Jeżeli pozostało ich skończenie wiele, podstawiamy <span class="math inline">\(p_k=\mathbb{P}[\{\omega_k\}]\)</span> oraz <span class="math inline">\(x_k=X(\omega_k)\)</span>. Obie strony nierówności (<a href="#eq-jensen-skonczone-wagi" class="quarto-xref">Równanie&nbsp;<span>11.2</span></a>) są wtedy odpowiednimi wartościami oczekiwanymi.</p>
+<p>Jeżeli wyników o dodatnim prawdopodobieństwie jest nieskończenie wiele, zapiszmy <span class="math inline">\(\Omega=\{\omega_1,\omega_2,\ldots\}\)</span> i ponownie oznaczmy <span class="math inline">\(p_k=\mathbb{P}[\{\omega_k\}]\)</span>, <span class="math inline">\(x_k=X(\omega_k)\)</span>. Niech <span class="math inline">\(s_N=\sum_{k=1}^N p_k\)</span>. Wagi <span class="math inline">\(p_1/s_N,\ldots,p_N/s_N\)</span> sumują się do <span class="math inline">\(1\)</span>, więc z udowodnionej części skończonej <span class="math display">\[
+\varphi\left(\frac{1}{s_N}\sum_{k=1}^N p_kx_k\right)
+\leq\frac{1}{s_N}\sum_{k=1}^N p_k\varphi(x_k).
+\]</span> Mamy <span class="math inline">\(s_N\to1\)</span>. Dzięki założeniom o całkowalności szeregi <span class="math inline">\(\sum_k p_kx_k\)</span> i <span class="math inline">\(\sum_k p_k\varphi(x_k)\)</span> są bezwzględnie zbieżne. Ponadto <span class="math inline">\(\mathbb{E}[X]\in I\)</span>, a funkcja wypukła jest ciągła we wnętrzu swojego przedziału określenia. Przechodząc do granicy przy <span class="math inline">\(N\to\infty\)</span>, otrzymujemy <span class="math inline">\(\varphi(\mathbb{E}[X])\leq\mathbb{E}[\varphi(X)]\)</span>.</p>
+</div>
+<div id="fig-jensen-portret" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Fotograficzny portret Johana Jensena z wąsami, autorstwa Theodora Vilhelma Riegera." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-jensen-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/Johan_Jensen.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%" data-fig-pos="H" alt="Fotograficzny portret Johana Jensena z wąsami, autorstwa Theodora Vilhelma Riegera.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jensen-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.3: Johan Jensen (ur. 8 maja 1859, zm. 5 marca 1925). Fot. Theodor Vilhelm Rieger, domena publiczna. Źródło: <a href="https://en.wikipedia.org/wiki/Johan_Jensen_%28mathematician%29">Wikipedia</a>, <a href="https://commons.wikimedia.org/wiki/File:Johan_Ludvig_William_Valdemar_Jensen_by_Vilhelm_Rieger.jpg">Wikimedia Commons</a>.
+</figcaption>
+</figure>
+</div>
+<div id="exm-jensen-momenty" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.1</strong></span> Dla <span class="math inline">\(\varphi(x)=x^2\)</span> nierówność Jensena daje <span class="math display">\[
+(\mathbb{E}[X])^2\leq\mathbb{E}[X^2].
+\]</span> Znamy już tę zależność z nieujemności wariancji. Ogólniej, stosując nierówność do nieujemnej zmiennej <span class="math inline">\(|X|^r\)</span> i wypukłej funkcji <span class="math inline">\(\varphi(u)=|u|^{s/r}\)</span> na <span class="math inline">\(\mathbb{R}\)</span>, otrzymujemy dla <span class="math inline">\(0&lt;r&lt;s\)</span> i <span class="math inline">\(\mathbb{E}[|X|^s]&lt;\infty\)</span> <span class="math display">\[
+\left(\mathbb{E}[|X|^r]\right)^{1/r}
+\leq\left(\mathbb{E}[|X|^s]\right)^{1/s}.
+\]</span> Potrzebna do tego całkowalność <span class="math inline">\(|X|^r\)</span> wynika z nierówności <span class="math inline">\(|X|^r\leq1+|X|^s\)</span>.</p>
+</div>
+</section>
+<section id="nierówność-czebyszewa" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="nierówność-czebyszewa"><span class="header-section-number">11.3</span> Nierówność Czebyszewa</h2>
+<p>Nierówności dotyczące momentów pozwalają także kontrolować ogony rozkładu, czyli prawdopodobieństwa przyjmowania dużych wartości. Zaczniemy od ogólnej postaci nierówności Czebyszewa.</p>
+<div id="thm-czebyszew-ogolna" class="theorem">
+<p><span class="theorem-title"><strong>Twierdzenie 11.3 (Ogólna nierówność Czebyszewa)</strong></span> Niech <span class="math inline">\(X\)</span> będzie zmienną losową, a <span class="math inline">\(f\colon[0,\infty)\to[0,\infty)\)</span> niemalejącą funkcją taką, że <span class="math inline">\(f(x)&gt;0\)</span> dla każdego <span class="math inline">\(x&gt;0\)</span>. Wówczas dla każdej <span class="math inline">\(\lambda&gt;0\)</span> <span class="math display">\[
+\mathbb{P}[|X|\geq\lambda]
+\leq\frac{\mathbb{E}[f(|X|)]}{f(\lambda)}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Na zdarzeniu <span class="math inline">\(\{|X|\geq\lambda\}\)</span> mamy <span class="math inline">\(f(|X|)\geq f(\lambda)\)</span>. Poza tym zdarzeniem funkcja <span class="math inline">\(f(|X|)\)</span> pozostaje nieujemna. Zatem <span class="math display">\[
+f(\lambda)\mathbf{1}_{\{|X|\geq\lambda\}}\leq f(|X|).
+\]</span> Biorąc wartości oczekiwane i dzieląc przez <span class="math inline">\(f(\lambda)&gt;0\)</span>, dostajemy tezę.</p>
+</div>
+<div id="fig-czebyszew-portret" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Fotograficzny portret Pafnutija Czebyszewa w ciemnym garniturze, autorstwa Atelier Nadar." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-czebyszew-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/Pafnutij_Czebyszew.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%" data-fig-pos="H" alt="Fotograficzny portret Pafnutija Czebyszewa w ciemnym garniturze, autorstwa Atelier Nadar.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-czebyszew-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.4: Pafnutij Czebyszew (ur. 16 maja 1821, zm. 8 grudnia 1894). Fot. Atelier Nadar, domena publiczna. Źródło: <a href="https://pl.wikipedia.org/wiki/Pafnutij_Czebyszew">Wikipedia</a>, <a href="https://commons.wikimedia.org/wiki/File:M._Tchebycheef_-_btv1b53181332k_%28cropped%29.jpg">Wikimedia Commons</a>.
+</figcaption>
+</figure>
+</div>
+<p>Gdy wartość oczekiwana w liczniku jest nieskończona, nierówność pozostaje prawdziwa, ale nie daje użytecznego oszacowania. Najczęściej będziemy korzystać z dwóch szczególnych przypadków.</p>
+<div id="cor-nierownosc-markowa" class="theorem corollary">
+<p><span class="theorem-title"><strong>Wniosek 11.1</strong></span> Jeżeli <span class="math inline">\(X\geq0\)</span>, to dla każdej <span class="math inline">\(\lambda&gt;0\)</span> <span id="eq-nierownosc-markowa"><span class="math display">\[
+\mathbb{P}[X\geq\lambda]\leq\frac{\mathbb{E}[X]}{\lambda}.
+\tag{11.3}\]</span></span></p>
+</div>
+<p>Wystarczy przyjąć <span class="math inline">\(f(x)=x\)</span>. Dla dowolnej zmiennej <span class="math inline">\(X\)</span> i <span class="math inline">\(r&gt;0\)</span> możemy także zastosować <span class="math inline">\(f(x)=x^r\)</span>, co daje <span class="math display">\[
+\mathbb{P}[|X|\geq\lambda]
+\leq\frac{\mathbb{E}[|X|^r]}{\lambda^r}.
+\]</span></p>
+<div id="cor-nierownosc-czebyszewa" class="theorem corollary">
+<p><span class="theorem-title"><strong>Wniosek 11.2</strong></span> Jeżeli <span class="math inline">\(\mathbb{E}[X^2]&lt;\infty\)</span>, to dla każdej <span class="math inline">\(\lambda&gt;0\)</span> <span id="eq-nierownosc-czebyszewa"><span class="math display">\[
+\mathbb{P}[|X-\mathbb{E}[X]|\geq\lambda]
+\leq\frac{\mathbb{V}ar[X]}{\lambda^2}.
+\tag{11.4}\]</span></span></p>
+</div>
+<p>Tym razem zastępujemy <span class="math inline">\(X\)</span> przez <span class="math inline">\(X-\mathbb{E}[X]\)</span> i przyjmujemy <span class="math inline">\(f(x)=x^2\)</span>. Jeśli <span class="math inline">\(\sigma^2=\mathbb{V}ar[X]&gt;0\)</span>, to dla <span class="math inline">\(k&gt;0\)</span> otrzymujemy w szczególności <span class="math display">\[
+\mathbb{P}[|X-\mathbb{E}[X]|\geq k\sigma]\leq\frac{1}{k^2}.
+\]</span> Na przykład prawdopodobieństwo odchylenia od średniej o co najmniej trzy odchylenia standardowe jest nie większe niż <span class="math inline">\(1/9\)</span>. Nie wymaga to żadnego założenia o kształcie rozkładu <span class="math inline">\(X\)</span>.</p>
+<div id="exm-nierownosci-liczba-orlow" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.2</strong></span> Rzucamy <span class="math inline">\(n\)</span> razy symetryczną monetą, niezależnie w kolejnych rzutach. Niech <span class="math inline">\(X\)</span> oznacza liczbę orłów. Chcemy oszacować <span class="math inline">\(\mathbb{P}[X\geq3n/4]\)</span>.</p>
+<p>Zapisujemy <span class="math inline">\(X=X_1+\cdots+X_n\)</span>, gdzie <span class="math inline">\(X_j=1\)</span>, gdy w <span class="math inline">\(j\)</span>-tym rzucie wypada orzeł, i <span class="math inline">\(X_j=0\)</span> w przeciwnym razie. Ponieważ <span class="math display">\[
+\mathbb{P}[X_j=0]=\mathbb{P}[X_j=1]=\frac12,
+\]</span> mamy <span class="math display">\[
+\mathbb{E}[X_j]=\frac12,\qquad
+\mathbb{V}ar[X_j]=\mathbb{E}[X_j^2]-(\mathbb{E}[X_j])^2
+=\frac12-\frac14=\frac14.
+\]</span> Z liniowości wartości oczekiwanej i niezależności rzutów (<a href="niezaleznosc2.html#cor-niezaleznosc-wariancja-sumy" class="quarto-xref">Wniosek&nbsp;<span>8.2</span></a>) wynika <span class="math display">\[
+\mathbb{E}[X]=\frac n2,\qquad \mathbb{V}ar[X]=\frac n4.
+\]</span></p>
+<p>Nierówność Markowa (<a href="#eq-nierownosc-markowa" class="quarto-xref">Równanie&nbsp;<span>11.3</span></a>) daje <span class="math display">\[
+\mathbb{P}[X\geq3n/4]
+\leq\frac{4}{3n}\mathbb{E}[X]=\frac23.
+\]</span> Natomiast z nierówności Czebyszewa (<a href="#eq-nierownosc-czebyszewa" class="quarto-xref">Równanie&nbsp;<span>11.4</span></a>) otrzymujemy <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[X\geq3n/4]
+&amp;=\mathbb{P}[X-n/2\geq n/4]\\
+&amp;\leq\mathbb{P}[|X-n/2|\geq n/4]
+\leq\frac{n/4}{(n/4)^2}=\frac4n.
+\end{aligned}
+\]</span> Pierwsze oszacowanie jest stałe. Drugie dąży do zera wraz ze wzrostem <span class="math inline">\(n\)</span> i jest lepsze od pierwszego dla <span class="math inline">\(n&gt;6\)</span>. Czy można otrzymać oszacowanie, które maleje jeszcze szybciej?</p>
+</div>
+</section>
+<section id="funkcja-generująca-momenty" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="funkcja-generująca-momenty"><span class="header-section-number">11.4</span> Funkcja generująca momenty</h2>
+<div id="def-funkcja-generujaca-momenty" class="theorem definition">
+<p><span class="theorem-title"><strong>Definicja 11.2</strong></span> <strong>Funkcją generującą momenty</strong> zmiennej losowej <span class="math inline">\(X\)</span> nazywamy funkcję <span class="math inline">\(M_X\colon\mathbb{R}\to(0,\infty]\)</span> zadaną przez <span class="math display">\[
+M_X(\beta)=\mathbb{E}[e^{\beta X}].
+\]</span></p>
+</div>
+<p>Zawsze <span class="math inline">\(M_X(0)=1\)</span>. Dla innych argumentów wartość może być nieskończona. Wyjaśnijmy nazwę tej funkcji w rozpatrywanym przez nas przypadku dyskretnym.</p>
+<p>Załóżmy, że dla pewnego <span class="math inline">\(\beta_0&gt;0\)</span> obie liczby <span class="math inline">\(M_X(\beta_0)\)</span> i <span class="math inline">\(M_X(-\beta_0)\)</span> są skończone. Wtedy <span class="math display">\[
+\mathbb{E}[e^{\beta_0|X|}]
+\leq M_X(\beta_0)+M_X(-\beta_0)&lt;\infty.
+\]</span> W szczególności wszystkie momenty bezwzględne są skończone, bo <span class="math inline">\(|x|^j\leq j!\,\beta_0^{-j}e^{\beta_0|x|}\)</span>. Ponadto dla <span class="math inline">\(|\beta|&lt;\beta_0\)</span> <span class="math display">\[
+\sum_{j=0}^{\infty}\frac{|\beta|^j}{j!}\mathbb{E}[|X|^j]
+=\mathbb{E}[e^{|\beta||X|}]&lt;\infty.
+\]</span> Pierwsza równość wynika z zamiany kolejności sumowania szeregów o nieujemnych wyrazach: po wartościach zmiennej <span class="math inline">\(X\)</span> oraz po <span class="math inline">\(j\)</span>. Bezwzględna zbieżność pozwala teraz zamienić kolejność sumowania także w rozwinięciu <span class="math inline">\(e^{\beta X}\)</span> i otrzymać <span class="math display">\[
+M_X(\beta)=\sum_{j=0}^{\infty}\frac{\beta^j}{j!}\mathbb{E}[X^j].
+\]</span> Różniczkując szereg potęgowy we wnętrzu jego przedziału zbieżności, dostajemy <span class="math display">\[
+M_X^{(j)}(0)=\mathbb{E}[X^j],\qquad j\geq1.
+\]</span> Kolejne pochodne w zerze wyznaczają więc kolejne momenty zmiennej.</p>
+<div id="exm-mgf-poisson" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.3 (Rozkład Poissona)</strong></span> Niech <span class="math inline">\(X\)</span> ma rozkład Poissona z parametrem <span class="math inline">\(\lambda&gt;0\)</span>, czyli <span class="math display">\[
+\mathbb{P}[X=k]=e^{-\lambda}\frac{\lambda^k}{k!},
+\qquad k=0,1,2,\ldots.
+\]</span> Korzystając z rozwinięcia funkcji wykładniczej w szereg, otrzymujemy <span class="math display">\[
+\begin{aligned}
+M_X(\beta)
+&amp;=\sum_{k=0}^{\infty}e^{\beta k}e^{-\lambda}\frac{\lambda^k}{k!}\\
+&amp;=e^{-\lambda}\sum_{k=0}^{\infty}\frac{(\lambda e^\beta)^k}{k!}
+=e^{-\lambda}e^{\lambda e^\beta}
+=\exp\bigl(\lambda(e^\beta-1)\bigr).
+\end{aligned}
+\]</span> Funkcja generująca momenty jest więc skończona dla każdego <span class="math inline">\(\beta\in\mathbb{R}\)</span>. Jej dwie pierwsze pochodne to <span class="math display">\[
+\begin{aligned}
+M_X'(\beta)&amp;=\lambda e^\beta M_X(\beta),\\
+M_X''(\beta)&amp;=(\lambda e^\beta+\lambda^2e^{2\beta})M_X(\beta).
+\end{aligned}
+\]</span> Ponieważ <span class="math inline">\(M_X(0)=1\)</span>, dostajemy <span class="math display">\[
+\mathbb{E}[X]=M_X'(0)=\lambda,
+\qquad
+\mathbb{E}[X^2]=M_X''(0)=\lambda+\lambda^2.
+\]</span> W szczególności <span class="math display">\[
+\mathbb{V}ar[X]=\mathbb{E}[X^2]-(\mathbb{E}[X])^2
+=\lambda+\lambda^2-\lambda^2=\lambda.
+\]</span></p>
+</div>
+<div id="exm-mgf-geometryczny" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.4 (Rozkład geometryczny)</strong></span> Niech <span class="math inline">\(X\)</span> ma rozkład geometryczny z parametrem <span class="math inline">\(p\in(0,1)\)</span>. Zgodnie z przyjętą wcześniej konwencją liczymy próby do pierwszego sukcesu, wliczając próbę zakończoną sukcesem. Oznaczając <span class="math inline">\(q=1-p\)</span>, mamy <span class="math display">\[
+\mathbb{P}[X=k]=pq^{k-1},\qquad k=1,2,\ldots.
+\]</span> Z sumy szeregu geometrycznego otrzymujemy <span class="math display">\[
+\begin{aligned}
+M_X(\beta)
+&amp;=\sum_{k=1}^{\infty}e^{\beta k}pq^{k-1}
+=pe^\beta\sum_{j=0}^{\infty}(qe^\beta)^j\\
+&amp;=\frac{pe^\beta}{1-qe^\beta},\qquad \beta&lt;-\log q.
+\end{aligned}
+\]</span> Warunek na <span class="math inline">\(\beta\)</span> jest istotny: szereg jest zbieżny dokładnie wtedy, gdy <span class="math inline">\(qe^\beta&lt;1\)</span>. Dla <span class="math inline">\(\beta\geq-\log q\)</span> mamy <span class="math inline">\(M_X(\beta)=\infty\)</span>.</p>
+<p>Różniczkując wyrażenie w przedziale <span class="math inline">\(\beta&lt;-\log q\)</span>, dostajemy <span class="math display">\[
+\begin{aligned}
+M_X'(\beta)&amp;=\frac{pe^\beta}{(1-qe^\beta)^2},\\
+M_X''(\beta)&amp;=\frac{pe^\beta(1+qe^\beta)}{(1-qe^\beta)^3}.
+\end{aligned}
+\]</span> W zerze otrzymujemy <span class="math display">\[
+\mathbb{E}[X]=M_X'(0)=\frac1p,
+\qquad
+\mathbb{E}[X^2]=M_X''(0)=\frac{1+q}{p^2}=\frac{2-p}{p^2}.
+\]</span> Stąd <span class="math display">\[
+\mathbb{V}ar[X]=\frac{2-p}{p^2}-\frac1{p^2}
+=\frac{1-p}{p^2}.
+\]</span></p>
+<p>Dla <span class="math inline">\(p=1/2\)</span> zmienna <span class="math inline">\(X\)</span> opisuje liczbę rzutów symetryczną monetą do pierwszego orła. W tym przypadku <span class="math display">\[
+M_X(\beta)=\frac{e^\beta}{2-e^\beta},\qquad\beta&lt;\log2,
+\]</span> a otrzymane wzory dają <span class="math inline">\(\mathbb{E}[X]=2\)</span>, <span class="math inline">\(\mathbb{E}[X^2]=6\)</span> i <span class="math inline">\(\mathbb{V}ar[X]=2\)</span>.</p>
+</div>
+<p>W przypadku niezależnych zmiennych funkcja generująca momenty sumy rozkłada się na iloczyn. Jeżeli <span class="math inline">\(X_1,\ldots,X_n\)</span> są niezależne i <span class="math inline">\(M_{X_j}(\beta)&lt;\infty\)</span> dla każdego <span class="math inline">\(j\)</span>, to z faktoryzacji wartości oczekiwanej (<a href="niezaleznosc2.html#prp-niezaleznosc-faktoryzacja" class="quarto-xref">Fakt&nbsp;<span>8.1</span></a>) wynika <span class="math display">\[
+\begin{aligned}
+M_{X_1+\cdots+X_n}(\beta)
+&amp;=\mathbb{E}\left[\prod_{j=1}^n e^{\beta X_j}\right]
+=\prod_{j=1}^n M_{X_j}(\beta).
+\end{aligned}
+\]</span></p>
+</section>
+<section id="nierówność-chernoffa" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="nierówność-chernoffa"><span class="header-section-number">11.5</span> Nierówność Chernoffa</h2>
+<div id="thm-nierownosc-chernoffa" class="theorem">
+<p><span class="theorem-title"><strong>Twierdzenie 11.4 (Nierówność Chernoffa)</strong></span> Dla dowolnej zmiennej losowej <span class="math inline">\(X\)</span> i każdej <span class="math inline">\(\lambda\in\mathbb{R}\)</span> zachodzi <span id="eq-nierownosc-chernoffa"><span class="math display">\[
+\mathbb{P}[X\geq\lambda]
+\leq\inf_{\beta&gt;0} e^{-\beta\lambda}M_X(\beta).
+\tag{11.5}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Ustalmy <span class="math inline">\(\beta&gt;0\)</span>. Funkcja wykładnicza jest rosnąca, zatem <span class="math inline">\(\{X\geq\lambda\}=\{e^{\beta X}\geq e^{\beta\lambda}\}\)</span>. Stosując nierówność Markowa do nieujemnej zmiennej <span class="math inline">\(e^{\beta X}\)</span>, otrzymujemy <span class="math display">\[
+\mathbb{P}[X\geq\lambda]
+\leq\frac{\mathbb{E}[e^{\beta X}]}{e^{\beta\lambda}}
+=e^{-\beta\lambda}M_X(\beta).
+\]</span> Nierówność zachodzi dla każdego <span class="math inline">\(\beta&gt;0\)</span>, możemy więc wziąć kres dolny po tych parametrach.</p>
+</div>
+<div id="fig-chernoff-portret" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Herman Chernoff przemawiający podczas wykładu w 2015 roku." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chernoff-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/Herman_Chernoff.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%" data-fig-pos="H" alt="Herman Chernoff przemawiający podczas wykładu w 2015 roku.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chernoff-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.5: Herman Chernoff (ur. 1 lipca 1923, zm. 6 lipca 2026). Fot. Pburka, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Źródło: <a href="https://en.wikipedia.org/wiki/Herman_Chernoff">Wikipedia</a>, <a href="https://commons.wikimedia.org/wiki/File:Herman_Chernoff_October_2015.jpg">Wikimedia Commons</a>.
+</figcaption>
+</figure>
+</div>
+<p>Istota metody polega na dobraniu parametru <span class="math inline">\(\beta\)</span>: każdy dodatni parametr daje oszacowanie, a wybieramy najmniejsze z nich. Do oszacowania dolnego ogona stosujemy tę samą nierówność do <span class="math inline">\(-X\)</span>.</p>
+<div id="exm-chernoff-liczba-orlow" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.5</strong></span> Wróćmy do liczby orłów <span class="math inline">\(X=X_1+\cdots+X_n\)</span> z przykładu o rzutach monetą (<a href="#exm-nierownosci-liczba-orlow" class="quarto-xref">Przykład&nbsp;<span>11.2</span></a>). Dla każdej zmiennej <span class="math inline">\(X_j\)</span> mamy <span class="math display">\[
+M_{X_j}(\beta)=\frac{1+e^\beta}{2}.
+\]</span> Z niezależności wynika <span class="math inline">\(M_X(\beta)=((1+e^\beta)/2)^n\)</span>. Nierówność Chernoffa daje więc <span class="math display">\[
+\mathbb{P}[X\geq3n/4]
+\leq\left(\inf_{\beta&gt;0}
+e^{-3\beta/4}\frac{1+e^\beta}{2}\right)^n.
+\]</span> Oznaczmy funkcję pod kresem przez <span class="math inline">\(g(\beta)\)</span>. Wygodnie jest zróżniczkować jej logarytm: <span class="math display">\[
+\frac{\mathrm{d}}{\mathrm{d}\beta}\log g(\beta)
+=-\frac34+\frac{e^\beta}{1+e^\beta}.
+\]</span> Pochodna jest ujemna dla <span class="math inline">\(\beta&lt;\log3\)</span> i dodatnia dla <span class="math inline">\(\beta&gt;\log3\)</span>. Minimum jest zatem przyjęte w <span class="math inline">\(\beta=\log3\)</span> i wynosi <span class="math display">\[
+g(\log3)=\frac{2}{3^{3/4}}\approx0.8774.
+\]</span> Ostatecznie <span id="eq-chernoff-trzy-czwarte"><span class="math display">\[
+\mathbb{P}[X\geq3n/4]
+\leq\left(\frac{2}{3^{3/4}}\right)^n.
+\tag{11.6}\]</span></span> Otrzymaliśmy oszacowanie malejące wykładniczo z <span class="math inline">\(n\)</span>. Na przykład dla <span class="math inline">\(n=100\)</span> Markow daje <span class="math inline">\(2/3\)</span>, Czebyszew <span class="math inline">\(0.04\)</span>, a Chernoff około <span class="math inline">\(2.08\cdot10^{-6}\)</span>.</p>
+</div>
+<div id="exm-chernoff-male-odchylenia" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.6</strong></span> Ustalmy teraz <span class="math inline">\(0&lt;\varepsilon&lt;1/2\)</span>. W ten sam sposób otrzymujemy <span class="math display">\[
+\mathbb{P}[X\geq(1/2+\varepsilon)n]
+\leq\gamma_\varepsilon^n,
+\qquad
+\gamma_\varepsilon
+=\inf_{\beta&gt;0}e^{-\beta\varepsilon}
+\frac{e^{\beta/2}+e^{-\beta/2}}{2}.
+\]</span> Funkcja pod kresem ma w zerze wartość <span class="math inline">\(1\)</span> i pochodną <span class="math inline">\(-\varepsilon&lt;0\)</span>. Dla pewnych dodatnich <span class="math inline">\(\beta\)</span> jej wartość jest więc mniejsza od <span class="math inline">\(1\)</span>. Ponadto minimum jest dodatnie: różniczkując logarytm, znajdujemy punkt <span class="math display">\[
+\beta_\varepsilon
+=\log\frac{1+2\varepsilon}{1-2\varepsilon}&gt;0.
+\]</span> W szczególności <span class="math inline">\(0&lt;\gamma_\varepsilon&lt;1\)</span>. Im mniejsze <span class="math inline">\(\varepsilon\)</span>, tym bliżej zera leży parametr minimalizujący.</p>
+<p>Przez symetrię rozkładu liczby orłów i liczby reszek <span class="math display">\[
+\mathbb{P}[X\leq(1/2-\varepsilon)n]\leq\gamma_\varepsilon^n.
+\]</span> Dodając oszacowania obu ogonów, dostajemy <span class="math display">\[
+\mathbb{P}[|X/n-1/2|\geq\varepsilon]
+\leq2\gamma_\varepsilon^n.
+\]</span></p>
+</div>
+<p>Poniższy wykres pokazuje wybór parametru w metodzie Chernoffa oraz porównuje otrzymane oszacowanie z nierównościami Markowa i Czebyszewa. Dla porównania obliczamy także dokładne prawdopodobieństwo z rozkładu dwumianowego.</p>
+<div id="cell-fig-nierownosci-chernoff-porownanie" class="cell" data-fig-height="4.2" data-fig-width="10" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-nierownosci-chernoff-porownanie" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lewy panel przedstawia funkcje minimalizowane dla odchyleń 0.25, 0.1 i 0.05, z zaznaczonymi minimami. Prawy panel porównuje stałe oszacowanie Markowa, malejące jak 1/n oszacowanie Czebyszewa oraz wykładniczo malejące oszacowanie Chernoffa z dokładnym prawdopodobieństwem." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nierownosci-chernoff-porownanie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nierownosci_files/figure-html/fig-nierownosci-chernoff-porownanie-output-1.png" class="quarto-figure quarto-figure-center figure-img" alt="Lewy panel przedstawia funkcje minimalizowane dla odchyleń 0.25, 0.1 i 0.05, z zaznaczonymi minimami. Prawy panel porównuje stałe oszacowanie Markowa, malejące jak 1/n oszacowanie Czebyszewa oraz wykładniczo malejące oszacowanie Chernoffa z dokładnym prawdopodobieństwem." width="1485" height="615">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nierownosci-chernoff-porownanie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.6: Po lewej: wybór parametru w metodzie Chernoffa. Po prawej: oszacowania prawdopodobieństwa co najmniej 3n/4 orłów i jego dokładna wartość.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="nierówność-hoeffdinga" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="nierówność-hoeffdinga"><span class="header-section-number">11.6</span> Nierówność Hoeffdinga</h2>
+<p>W ostatnim oszacowaniu występuje stała <span class="math inline">\(\gamma_\varepsilon\)</span>, którą trzeba wyznaczyć przez minimalizację. Na koniec podamy jawną nierówność działającą również dla monety niesymetrycznej. Otrzymamy ją metodą Chernoffa, szacując funkcję generującą momenty wycentrowanej próby Bernoulliego przez <span class="math inline">\(e^{\beta^2/8}\)</span>. To ograniczenie pozwoli wyznaczyć jawny kres niezależny od <span class="math inline">\(p\)</span>.</p>
+<div id="thm-hoeffding-bernoulli" class="theorem">
+<p><span class="theorem-title"><strong>Twierdzenie 11.5 (Nierówność Hoeffdinga dla prób Bernoulliego)</strong></span> Niech <span class="math inline">\(X_1,\ldots,X_n\)</span> będą niezależnymi zmiennymi losowymi takimi, że <span class="math inline">\(\mathbb{P}[X_j=1]=p\)</span> i <span class="math inline">\(\mathbb{P}[X_j=0]=1-p\)</span>, gdzie <span class="math inline">\(p\in(0,1)\)</span>. Oznaczmy <span class="math inline">\(\overline{X}_n=(X_1+\cdots+X_n)/n\)</span>. Dla każdej <span class="math inline">\(\varepsilon&gt;0\)</span> zachodzi <span id="eq-hoeffding-bernoulli"><span class="math display">\[
+\mathbb{P}[|\overline{X}_n-p|\geq\varepsilon]
+\leq2e^{-2n\varepsilon^2}.
+\tag{11.7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Najpierw oszacujemy funkcję generującą momenty jednej wycentrowanej próby. Niech <span class="math display">\[
+h(\beta)=\log\mathbb{E}[e^{\beta(X_1-p)}]
+=\log(1-p+pe^\beta)-p\beta.
+\]</span> Mamy <span class="math inline">\(h(0)=h'(0)=0\)</span> oraz <span class="math display">\[
+h''(\beta)
+=\frac{p(1-p)e^\beta}{(1-p+pe^\beta)^2}
+=q_\beta(1-q_\beta)\leq\frac14,
+\qquad
+q_\beta=\frac{pe^\beta}{1-p+pe^\beta}.
+\]</span> Całkując dwukrotnie na przedziale <span class="math inline">\([0,\beta]\)</span>, dla <span class="math inline">\(\beta\geq0\)</span> otrzymujemy <span class="math display">\[
+h(\beta)\leq\frac{\beta^2}{8},\qquad
+\mathbb{E}[e^{\beta(X_1-p)}]\leq e^{\beta^2/8}.
+\]</span> Z niezależności oraz nierówności Chernoffa wynika dla <span class="math inline">\(\beta&gt;0\)</span> <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[\overline{X}_n-p\geq\varepsilon]
+&amp;\leq e^{-\beta n\varepsilon}
+\prod_{j=1}^n\mathbb{E}[e^{\beta(X_j-p)}]\\
+&amp;\leq\exp\left(-\beta n\varepsilon+\frac{n\beta^2}{8}\right).
+\end{aligned}
+\]</span> Podstawiając <span class="math inline">\(\beta=4\varepsilon\)</span>, dostajemy <span class="math inline">\(e^{-2n\varepsilon^2}\)</span>. To samo rozumowanie dla zmiennych <span class="math inline">\(1-X_j\)</span>, które mają parametr <span class="math inline">\(1-p\)</span>, daje <span class="math display">\[
+\mathbb{P}[\overline{X}_n-p\leq-\varepsilon]
+\leq e^{-2n\varepsilon^2}.
+\]</span> Dodajemy oszacowania obu ogonów i otrzymujemy tezę.</p>
+</div>
+<div id="fig-hoeffding-portret" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Fotograficzny portret Wassily'ego Hoeffdinga." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hoeffding-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Fig/Wassily_Hoeffding.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%" data-fig-pos="H" alt="Fotograficzny portret Wassily'ego Hoeffdinga.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hoeffding-portret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Rysunek&nbsp;11.7: Wassily Hoeffding (ur. 12 czerwca 1914, zm. 28 lutego 1991). Źródło fotografii: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hoeffding/pictdisplay/">MacTutor History of Mathematics, University of St Andrews</a>; daty: <a href="https://en.wikipedia.org/wiki/Wassily_Hoeffding">Wikipedia</a>.
+</figcaption>
+</figure>
+</div>
+<div id="rem-hoeffding-a-chernoff" class="proof remark">
+<p><span class="proof-title"><em>Komentarz 11.1</em> (Związek z nierównością Chernoffa). </span>Nierówność Hoeffdinga jest wnioskiem z nierówności Chernoffa po zastosowaniu odpowiedniego oszacowania funkcji generującej momenty. W rozpatrywanym przypadku <span class="math inline">\(S_n=\sum_{j=1}^n(X_j-p)\)</span> mamy dokładnie <span class="math display">\[
+M_{S_n}(\beta)
+=\left((1-p)e^{-\beta p}+pe^{\beta(1-p)}\right)^n.
+\]</span> Możemy wstawić tę funkcję do nierówności Chernoffa (<a href="#eq-nierownosc-chernoffa" class="quarto-xref">Równanie&nbsp;<span>11.5</span></a>) i minimalizować <span class="math inline">\(e^{-\beta n\varepsilon}M_{S_n}(\beta)\)</span>. W dowodzie nierówności Hoeffdinga zastąpiliśmy ją prostszym ograniczeniem <span class="math inline">\(M_{S_n}(\beta)\leq e^{n\beta^2/8}\)</span>, a następnie wybraliśmy <span class="math inline">\(\beta=4\varepsilon\)</span>. Dzięki temu dostaliśmy jawny kres <span class="math inline">\(e^{-2n\varepsilon^2}\)</span> dla prawego ogona, prawdziwy dla każdego <span class="math inline">\(p\)</span>. Czynnik <span class="math inline">\(2\)</span> w nierówności (<a href="#eq-hoeffding-bernoulli" class="quarto-xref">Równanie&nbsp;<span>11.7</span></a>) pochodzi z dodania oszacowań prawego i lewego ogona.</p>
+<p>Dokładna minimalizacja w metodzie Chernoffa daje kres nie większy od otrzymanego w ten sposób kresu Hoeffdinga i może dawać wynik ostrzejszy. Na przykład dla <span class="math inline">\(100\)</span> rzutów symetryczną monetą porównujemy oszacowania tego samego zdarzenia, czyli co najmniej <span class="math inline">\(75\)</span> orłów. Z oszacowania (<a href="#eq-chernoff-trzy-czwarte" class="quarto-xref">Równanie&nbsp;<span>11.6</span></a>) dostaliśmy około <span class="math inline">\(2.08\cdot10^{-6}\)</span>, natomiast jednostronne oszacowanie Hoeffdinga daje <span class="math display">\[
+\mathbb{P}[\overline{X}_{100}-1/2\geq1/4]
+\leq e^{-2\cdot100\cdot(1/4)^2}
+=e^{-12.5}\approx3.73\cdot10^{-6}.
+\]</span></p>
+</div>
+<p>Nierówność opisuje <strong>koncentrację</strong> średniej wokół jej wartości oczekiwanej: dla ustalonego <span class="math inline">\(\varepsilon&gt;0\)</span> prawdopodobieństwo odchylenia o co najmniej <span class="math inline">\(\varepsilon\)</span> maleje wykładniczo z liczbą prób. Gdy prawa strona przekracza <span class="math inline">\(1\)</span>, można zastąpić ją przez <span class="math inline">\(1\)</span>.</p>
+</section>
+<section id="zastosowanie-stopnie-grafu-losowego" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="zastosowanie-stopnie-grafu-losowego"><span class="header-section-number">11.7</span> Zastosowanie: stopnie grafu losowego</h2>
+<p>Graf opisuje zbiór wierzchołków i połączenia między nimi, nazywane krawędziami. W modelu <strong>Erdősa-Rényiego</strong> <span class="math inline">\(G(n,p)\)</span> mamy <span class="math inline">\(n\geq2\)</span> wierzchołków oznaczonych liczbami <span class="math inline">\(1,\ldots,n\)</span>. Dla każdej pary różnych wierzchołków losujemy, czy połączyć je krawędzią: krawędź pojawia się z prawdopodobieństwem <span class="math inline">\(p\in(0,1)\)</span>, niezależnie od wszystkich pozostałych krawędzi. Krawędzie są nieskierowane, a wierzchołka nie łączymy z nim samym.</p>
+<p>Poniżej można zmieniać parametr <span class="math inline">\(p\)</span> suwakiem i obserwować graf na <span class="math inline">\(500\)</span> wierzchołkach. Zwiększanie <span class="math inline">\(p\)</span> dodaje kolejne krawędzie, a położenia wierzchołków pozostają stałe.</p>
+<div id="random-graph-demo" class="graph-demo">
+  <div class="graph-sidebar">
+    <div class="graph-control">
+      <label for="graph-p">Prawdopodobieństwo krawędzi <i>p</i></label>
+      <output id="graph-p-value" for="graph-p">0,0040</output>
+      <input id="graph-p" type="range" min="0" max="1000" step="1" value="159" aria-describedby="graph-scale-note">
+      <div class="graph-ticks" aria-hidden="true">
+        <span style="left:0%">0</span>
+        <span style="left:21.5443%">0,01</span>
+        <span style="left:46.4159%">0,1</span>
+        <span style="left:100%">1</span>
+      </div>
+      <p id="graph-scale-note" class="graph-note">Dokładniejsza regulacja dla małych <i>p</i>.</p>
+    </div>
+    <dl class="graph-metrics" role="status" aria-live="polite" aria-atomic="true">
+      <div><dt>Wierzchołki</dt><dd>500</dd></div>
+      <div><dt>Krawędzie</dt><dd id="graph-edges">—</dd></div>
+      <div><dt>Średni stopień</dt><dd id="graph-degree">—</dd></div>
+    </dl>
+  </div>
+  <canvas id="graph-canvas" role="img" aria-label="Graf losowy na 500 wierzchołkach. Suwak zmienia prawdopodobieństwo wystąpienia każdej krawędzi.">Graf losowy na 500 wierzchołkach. Liczba krawędzi i średni stopień są podane obok.</canvas>
+</div>
+<script src="prezentacje/grafy-losowe.js"></script>
+<p><strong>Stopniem</strong> wierzchołka <span class="math inline">\(i\)</span> nazywamy liczbę jego sąsiadów i oznaczamy ją przez <span class="math inline">\(D_i\)</span>. Niech <span class="math inline">\(A_{ij}\)</span> będzie wskaźnikiem istnienia krawędzi między <span class="math inline">\(i\)</span> i <span class="math inline">\(j\)</span>. Wówczas <span class="math inline">\(A_{ij}=A_{ji}\)</span> oraz <span class="math display">\[
+D_i=\sum_{j\ne i}A_{ij}.
+\]</span> Dla ustalonego <span class="math inline">\(i\)</span> jest to suma <span class="math inline">\(n-1\)</span> niezależnych zmiennych Bernoulliego z parametrem <span class="math inline">\(p\)</span>. Zatem <span class="math inline">\(D_i\)</span> ma rozkład dwumianowy i wszystkie wierzchołki mają ten sam oczekiwany stopień <span class="math display">\[
+d=\mathbb{E}[D_i]=(n-1)p.
+\]</span> Czy w wylosowanym grafie wszystkie stopnie będą bliskie <span class="math inline">\(d\)</span>?</p>
+<div id="prp-graf-losowy-stopnie-hoeffding" class="theorem proposition">
+<p><span class="theorem-title"><strong>Fakt 11.1 (Gęste grafy losowe są prawie regularne)</strong></span> Niech <span class="math inline">\(G\)</span> ma rozkład <span class="math inline">\(G(n,p)\)</span>, a <span class="math inline">\(d=(n-1)p\)</span> będzie oczekiwanym stopniem jego wierzchołków. Załóżmy, że <span id="eq-graf-warunek-hoeffding"><span class="math display">\[
+d\geq\sqrt{50(n-1)\log(200n)}.
+\tag{11.8}\]</span></span> Wtedy z prawdopodobieństwem co najmniej <span class="math inline">\(0.99\)</span> wszystkie wierzchołki mają stopnie różniące się od <span class="math inline">\(d\)</span> o nie więcej niż <span class="math inline">\(10\%\)</span>, czyli <span class="math display">\[
+0.9d\leq D_i\leq1.1d\qquad\text{dla każdego }i\in\{1,\ldots,n\}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Dowód</em>. </span>Najpierw ustalmy jeden wierzchołek <span class="math inline">\(i\)</span>. Stosujemy nierówność Hoeffdinga (<a href="#eq-hoeffding-bernoulli" class="quarto-xref">Równanie&nbsp;<span>11.7</span></a>) do średniej <span class="math inline">\(D_i/(n-1)\)</span>, przyjmując jako dopuszczalne odchylenie <span class="math inline">\(0.1p\)</span>: <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[|D_i-d|\geq0.1d]
+&amp;=\mathbb{P}\left[\left|\frac{D_i}{n-1}-p\right|
+                  \geq0.1p\right]\\
+&amp;\leq2e^{-2(n-1)(0.1p)^2}
+=2e^{-(n-1)p^2/50}.
+\end{aligned}
+\]</span> Zdarzenie, że choć jeden stopień zbyt mocno odbiega od <span class="math inline">\(d\)</span>, jest sumą zdarzeń odpowiadających poszczególnym wierzchołkom. Stąd <span id="eq-graf-stopnie-hoeffding"><span class="math display">\[
+\begin{aligned}
+\mathbb{P}\left[\max_{1\leq i\leq n}|D_i-d|\geq0.1d\right]
+&amp;\leq\sum_{i=1}^n\mathbb{P}[|D_i-d|\geq0.1d]\\
+&amp;\leq2n e^{-(n-1)p^2/50}.
+\end{aligned}
+\tag{11.9}\]</span></span> Stopnie różnych wierzchołków nie są niezależne: <span class="math inline">\(D_i\)</span> i <span class="math inline">\(D_j\)</span> uwzględniają wspólną krawędź między <span class="math inline">\(i\)</span> i <span class="math inline">\(j\)</span>. Przy szacowaniu prawdopodobieństwa sumy zdarzeń niezależność nie jest jednak potrzebna.</p>
+<p>Ponieważ <span class="math inline">\(d=(n-1)p\)</span>, z założenia (<a href="#eq-graf-warunek-hoeffding" class="quarto-xref">Równanie&nbsp;<span>11.8</span></a>) wynika <span class="math display">\[
+(n-1)p^2=\frac{d^2}{n-1}\geq50\log(200n).
+\]</span> Otrzymany kres jest więc nie większy niż <span class="math display">\[
+2n e^{-(n-1)p^2/50}\leq2n e^{-\log(200n)}=0.01.
+\]</span> Z prawdopodobieństwem co najmniej <span class="math inline">\(0.99\)</span> wszystkie stopnie należą zatem do przedziału <span class="math inline">\([0.9d,1.1d]\)</span>.</p>
+</div>
+<div id="exm-graf-prawie-regularny" class="theorem example">
+<p><span class="theorem-title"><strong>Przykład 11.7 (Graf prawie regularny)</strong></span> Dla <span class="math inline">\(n=2000\)</span> i <span class="math inline">\(p=0.6\)</span> mamy <span class="math inline">\(d=1199.4\)</span> i warunek (<a href="#eq-graf-warunek-hoeffding" class="quarto-xref">Równanie&nbsp;<span>11.8</span></a>) jest spełniony. Oszacowanie z dowodu daje dokładniej <span class="math display">\[
+\mathbb{P}\left[\max_i|D_i-d|\geq0.1d\right]
+\leq4000e^{-14.3928}\approx0.00225&lt;0.01.
+\]</span> Zatem z prawdopodobieństwem większym niż <span class="math inline">\(0.99\)</span> każdy wierzchołek ma liczbę sąsiadów bliską <span class="math inline">\(1199.4\)</span>, z odchyleniem nie większym niż <span class="math inline">\(10\%\)</span> tej wartości.</p>
+</div>
+<p>Graf nazywamy <strong>regularnym</strong>, gdy wszystkie jego wierzchołki mają dokładnie taki sam stopień. Otrzymaliśmy słabszą, przybliżoną własność: wszystkie stopnie są bliskie wspólnej wartości <span class="math inline">\(d\)</span>. Dla ustalonego <span class="math inline">\(p\in(0,1)\)</span> kres <span class="math inline">\(2n e^{-(n-1)p^2/50}\)</span> z oszacowania (<a href="#eq-graf-stopnie-hoeffding" class="quarto-xref">Równanie&nbsp;<span>11.9</span></a>) dąży do zera przy <span class="math inline">\(n\to\infty\)</span>. W tym sensie duży, gęsty graf losowy jest z dużym prawdopodobieństwem prawie regularny.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Skopiowano!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Skopiowano!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./regresja.html" class="pagination-link" aria-label="Regresja liniowa">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regresja liniowa</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Piotr Dyszewski</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

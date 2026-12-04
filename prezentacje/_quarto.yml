@@ -4,5 +4,6 @@ project:
   execute-dir: project
   render:
     - regresja-liniowa.qmd
+    - grafy-losowe.qmd
 
 lang: pl

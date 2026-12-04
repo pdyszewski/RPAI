@@ -13,74 +13,261 @@ Na ćwiczenia 3.12.2026
    c. $\mathbb{E}[X_1\mid X=9]$.
    d. $\mathbb{E}[X_1-X_2\mid X=k]$ dla $k\in\{2,3,\ldots,12\}$.
 
-2. Rzucamy $8$ razy kostką sześcienną. Niech $X$ oznacza sumę wyrzuconych
-   oczek, a $Y$ sumę oczek w pierwszych trzech rzutach.
-   Znajdź $\mathbb{E}[X\mid Y]$.
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
 
-3. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładzie
+   **a.** Pod warunkiem, że $X_1$ jest parzyste, przyjmuje ono wartości
+   $2,4,6$ z jednakowymi prawdopodobieństwami. Druga kostka jest niezależna
+   od tego zdarzenia, zatem
+   $$
+   \mathbb{E}[X\mid X_1\text{ jest parzyste}]
+   =\frac{2+4+6}{3}+\frac72=\frac{15}{2}.
+   $$
+
+   **b.** Pod warunkiem $X_1=X_2$ każda z par $(j,j)$, gdzie
+   $j\in\{1,\ldots,6\}$, ma prawdopodobieństwo $1/6$. Stąd
+   $$
+   \mathbb{E}[X\mid X_1=X_2]=\frac16\sum_{j=1}^6 2j=7.
+   $$
+
+   **c.** Sumę $9$ dają cztery jednakowo prawdopodobne pary:
+   $(3,6),(4,5),(5,4),(6,3)$. Wobec tego
+   $$
+   \mathbb{E}[X_1\mid X=9]=\frac{3+4+5+6}{4}=\frac92.
+   $$
+
+   **d.** Zamiana miejscami wyników kostek nie zmienia rozkładu
+   warunkowego przy ustalonej sumie. Dlatego
+   $\mathbb{E}[X_1\mid X=k]=\mathbb{E}[X_2\mid X=k]$.
+   Ponieważ suma tych dwóch wartości oczekiwanych wynosi $k$, każda
+   jest równa $k/2$. Zatem dla każdego dopuszczalnego $k$
+   $$
+   \mathbb{E}[X_1-X_2\mid X=k]=0.
+   $$
+
+   :::
+
+2. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładzie
    jednostajnym na zbiorze $\{1,2,\ldots,n\}$. Oblicz
    $$
    \mathbb{E}[\min\{X,Y\}\mid Y].
    $$
 
-4. Niech $a_1,a_2,\ldots,a_n$ będzie listą $n$ różnych liczb.
-   Parę $(i,j)$ nazywamy inwersją, jeśli $i<j$, ale $a_i>a_j$.
-   Algorytm sortowania bąbelkowego (Bubblesort) zamienia miejscami
-   sąsiednie elementy ustawione w niewłaściwej kolejności, aż lista
-   będzie posortowana i nie będzie już żadnych inwersji.
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
 
-   Załóżmy, że lista wejściowa jest losową permutacją: każde z $n!$
-   ustawień $n$ różnych liczb jest jednakowo prawdopodobne.
-   Wyznacz oczekiwaną liczbę inwersji, które musi usunąć algorytm
-   sortowania bąbelkowego.
-
-5. Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi
-   o rozkładzie geometrycznym z parametrem $p\in(0,1)$.
-   Znajdź rozkład zmiennej
+   Ustalmy $y\in\{1,\ldots,n\}$. Z niezależności wynika, że pod
+   warunkiem $Y=y$ zmienna $X$ nadal ma rozkład jednostajny.
+   Dla $x\leq y$ minimum wynosi $x$, a dla $x>y$ wynosi $y$. Stąd
    $$
-   Y=\min_{1\leq i\leq n}X_i.
+   \begin{aligned}
+   \mathbb{E}[\min\{X,Y\}\mid Y=y]
+   &=\frac1n\left(\sum_{x=1}^{y}x+\sum_{x=y+1}^{n}y\right)\\
+   &=\frac1n\left(\frac{y(y+1)}2+y(n-y)\right)
+   =\frac{y(2n-y+1)}{2n}.
+   \end{aligned}
    $$
-   Czy $X_n$ i $Y$ są niezależne?
+   Ostatecznie warunkowa wartość oczekiwana jest zmienną losową
+   $$
+   \mathbb{E}[\min\{X,Y\}\mid Y]=\frac{Y(2n-Y+1)}{2n}.
+   $$
 
-6. Zmienne losowe $X_1$ i $X_2$ są niezależne i mają rozkłady Poissona
+   :::
+
+3. Rzucamy niezależnie $n$ razy monetą, na której orzeł wypada
+   z prawdopodobieństwem $p\in(0,1)$. Dla $j\in\{1,\ldots,n\}$
+   niech $X_j=1$, jeśli w $j$-tym rzucie wypadł orzeł, oraz $X_j=0$
+   w przeciwnym razie. Niech
+   $$
+   Y=X_1+\cdots+X_n,\qquad Z=\sum_{k=1}^n 2^kX_k.
+   $$
+   Wyznacz
+
+   a. $\mathbb{E}[Y\mid X_1]$.
+   b. $\mathbb{E}[Z\mid X_1]$.
+   c. $\mathbb{E}[X_1\mid Y]$.
+   d. $\mathbb{E}[X_1\mid Z]$.
+   e. rozkład warunkowy $X_1$ pod warunkiem $Y=5$ (dla $n\geq 5$).
+
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   **a.** Zmienna $X_1$ jest znana po uwarunkowaniu względem niej,
+   a pozostałe zmienne są od niej niezależne i mają wartość oczekiwaną $p$.
+   Z liniowości otrzymujemy
+   $$
+   \mathbb{E}[Y\mid X_1]=X_1+(n-1)p.
+   $$
+
+   **b.** Analogicznie, korzystając z sumy ciągu geometrycznego,
+   $$
+   \mathbb{E}[Z\mid X_1]
+   =2X_1+p\sum_{k=2}^n2^k
+   =2X_1+p(2^{n+1}-4).
+   $$
+   Dla $n=1$ suma po $k$ jest pusta, a wzór nadal jest poprawny.
+
+   **c.** Warunek $Y=j$ oznacza, że wypadło dokładnie $j$ orłów.
+   Każde ustawienie tych orłów ma to samo prawdopodobieństwo
+   $p^j(1-p)^{n-j}$ przed uwarunkowaniem. Z symetrii rzutów
+   prawdopodobieństwo orła na pierwszym miejscu wynosi więc $j/n$.
+   Ponieważ $X_1$ jest wskaźnikiem, dostajemy
+   $$
+   \mathbb{E}[X_1\mid Y]=\frac Yn.
+   $$
+
+   **d.** Wszystkie składniki $2^kX_k$ dla $k\geq2$ są podzielne
+   przez $4$, więc $Z\equiv2X_1\pmod4$. Wartość $Z$ jednoznacznie
+   wyznacza zatem $X_1$: jest ono równe $1$, gdy reszta z dzielenia
+   $Z$ przez $4$ wynosi $2$, i równe $0$ w przeciwnym razie. Stąd
+   $$
+   \mathbb{E}[X_1\mid Z]
+   =\mathbf{1}_{\{Z\equiv2\!\!\pmod4\}}.
+   $$
+
+   **e.** Z punktu **c** wynika
+   $$
+   \mathbb{P}[X_1=1\mid Y=5]=\frac5n,\qquad
+   \mathbb{P}[X_1=0\mid Y=5]=1-\frac5n.
+   $$
+   Jest to rozkład Bernoulliego z parametrem $5/n$.
+   Dla $n=5$ jest skupiony w punkcie $1$.
+
+   :::
+
+4. Zmienne losowe $X_1$ i $X_2$ są niezależne i mają rozkłady Poissona
    z parametrami odpowiednio $\lambda_1>0$ i $\lambda_2>0$.
    Niech $X=X_1+X_2$.
 
    a. Wyznacz rozkład zmiennej $X$.
    b. Wyznacz rozkład warunkowy $X_1$ pod warunkiem $X=n$,
       gdzie $n\in\{0,1,2,\ldots\}$.
+   c. Oblicz $\mathbb{E}[X_1\mid X]$.
 
-7. Załóżmy, że $\xi_1,\ldots,\xi_n$ są niezależnymi i identycznie
-   rozłożonymi zmiennymi losowymi, dla których
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   **a.** Dla $n\geq0$, z niezależności i wzoru dwumianowego,
    $$
-   \mathbb{P}[\xi_j=1]=p,\qquad
-   \mathbb{P}[\xi_j=0]=1-p,
+   \begin{aligned}
+   \mathbb{P}[X=n]
+   &=\sum_{k=0}^n\mathbb{P}[X_1=k]\mathbb{P}[X_2=n-k]\\
+   &=e^{-(\lambda_1+\lambda_2)}
+   \sum_{k=0}^n\frac{\lambda_1^k\lambda_2^{n-k}}{k!(n-k)!}\\
+   &=e^{-(\lambda_1+\lambda_2)}
+   \frac{(\lambda_1+\lambda_2)^n}{n!}.
+   \end{aligned}
    $$
-   dla pewnego $0<p<1$. Niech $S_k=\xi_1+\cdots+\xi_k$, gdzie
-   $1\leq k\leq n$. Udowodnij, że dla $1\leq m\leq n$ zachodzi
+   Zatem $X$ ma rozkład Poissona z parametrem $\lambda_1+\lambda_2$.
+
+   **b.** Oznaczmy $\theta=\lambda_1/(\lambda_1+\lambda_2)$.
+   Dla $k\in\{0,\ldots,n\}$ mamy
    $$
-   \mathbb{P}[S_m=k\mid S_n=\ell]
-   =\frac{\binom{m}{k}\binom{n-m}{\ell-k}}{\binom{n}{\ell}}.
+   \begin{aligned}
+   \mathbb{P}[X_1=k\mid X=n]
+   &=\frac{\mathbb{P}[X_1=k,X_2=n-k]}{\mathbb{P}[X=n]}\\
+   &=\binom nk\theta^k(1-\theta)^{n-k}.
+   \end{aligned}
+   $$
+   Poza tym zbiorem prawdopodobieństwa wynoszą $0$. Rozkład warunkowy
+   jest więc dwumianowy $\mathrm{Bin}(n,\theta)$, także dla $n=0$.
+
+   **c.** Wartość oczekiwana rozkładu z punktu **b** wynosi $n\theta$,
+   zatem
+   $$
+   \mathbb{E}[X_1\mid X]
+   =\frac{\lambda_1}{\lambda_1+\lambda_2}\,X.
    $$
 
-8. Elementy pewnego ciągu napływają kolejno, jeden po drugim. Chcemy
-   w każdym kroku przechowywać jeden element, wybrany jednostajnie
-   spośród wszystkich dotychczas otrzymanych. Nie znamy z góry długości
-   ciągu i nie możemy przechowywać wszystkich jego elementów.
+   :::
 
-   Rozważ następujący algorytm, który przechowuje w pamięci tylko jeden
-   element. Pierwszy otrzymany element zapisujemy w pamięci. Gdy pojawia
-   się $k$-ty element, gdzie $k\geq 2$, zastępujemy nim element zapisany
-   w pamięci z prawdopodobieństwem $1/k$, a w przeciwnym razie pozostawiamy
-   poprzedni. Decyzje w kolejnych krokach podejmujemy niezależnie.
-
-   Wyjaśnij, dlaczego po każdym $k$ krokach element przechowywany
-   w pamięci jest wybrany jednostajnie spośród pierwszych $k$ elementów
-   ciągu.
-
-9. Rzucamy wielokrotnie symetryczną sześcienną kostką. Jaka jest
+5. Rzucamy wielokrotnie symetryczną sześcienną kostką. Jaka jest
    oczekiwana liczba rzutów do chwili, gdy po raz pierwszy otrzymamy
    dwie szóstki w kolejnych rzutach?
+
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   Niech $a$ oznacza oczekiwaną liczbę pozostałych rzutów, gdy nie mamy
+   jeszcze szóstki bezpośrednio przed następnym rzutem. Niech $b$
+   oznacza oczekiwaną liczbę pozostałych rzutów, gdy ostatni wynik był
+   szóstką, ale nie otrzymaliśmy jeszcze dwóch kolejnych szóstek.
+   Szukamy $a$.
+
+   Obie wartości są skończone: gdyby sprawdzać jedynie rozłączne pary
+   rzutów, każda para dawałaby dwie szóstki z prawdopodobieństwem $1/36$,
+   więc oczekiwany czas takiego czekania wynosiłby $2\cdot36=72$ rzutów.
+   Dopuszczenie wszystkich kolejnych par może ten czas tylko skrócić.
+
+   Warunkując względem następnego rzutu, otrzymujemy
+   $$
+   a=1+\frac56a+\frac16b,\qquad
+   b=1+\frac56a.
+   $$
+   W pierwszym równaniu szóstka przenosi nas do stanu $b$,
+   a inny wynik pozostawia w stanie $a$. W drugim równaniu szóstka
+   kończy oczekiwanie, a inny wynik przenosi do stanu $a$.
+
+   Pierwsze równanie daje $a=6+b$. Po podstawieniu drugiego
+   $$
+   a=7+\frac56a,
+   \qquad a=42.
+   $$
+   Oczekiwana liczba rzutów wynosi **42**.
+
+   :::
+
+6. Niech $X$ będzie zmienną losową o rozkładzie symetrycznym,
+   tzn. $\mathbb{P}[X=x]=\mathbb{P}[X=-x]$ dla każdego $x \in \mathbb{R}$. 
+   Niech $\varphi\colon\mathbb{R}\to\mathbb{R}$
+   będzie funkcją taką, że $\mathbb{E}[|\varphi(X)|]<\infty$.
+   Udowodnij, że
+   $$
+   \mathbb{E}[\varphi(X)\mid |X|]
+   =\frac12\bigl[\varphi(|X|)+\varphi(-|X|)\bigr]
+   $$
+
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   Korzystamy z definicji warunkowej wartości oczekiwanej z notatek
+   (@def-wartosc-oczekiwana-warunkowa-zmienna). Najpierw dla każdej
+   wartości $r$ takiej, że $\mathbb{P}[|X|=r]>0$, obliczamy
+   $$
+   m(r)=\mathbb{E}[\varphi(X)\mid |X|=r],
+   $$
+   a następnie podstawiamy zmienną $|X|$ do funkcji $m$.
+
+   Niech $r>0$. Zdarzenie $\{|X|=r\}$ jest sumą rozłącznych zdarzeń
+   $\{X=r\}$ i $\{X=-r\}$. Z definicji prawdopodobieństwa warunkowego
+   i z założonej symetrii otrzymujemy
+   $$
+   \mathbb{P}[X=r\mid |X|=r]
+   =\frac{\mathbb{P}[X=r]}{\mathbb{P}[X=r]+\mathbb{P}[X=-r]}
+   =\frac12.
+   $$
+   Tak samo $\mathbb{P}[X=-r\mid |X|=r]=1/2$. Zatem
+   $$
+   \begin{aligned}
+   m(r)
+   &=\mathbb{E}[\varphi(X)\mid |X|=r]\\
+   &=\sum_{x\in\{r,-r\}}\varphi(x)\,\mathbb{P}[X=x\mid |X|=r]\\
+   &=\varphi(r)\,\mathbb{P}[X=r\mid |X|=r]
+   +\varphi(-r)\,\mathbb{P}[X=-r\mid |X|=r]\\
+   &=\varphi(r)\cdot\frac12+\varphi(-r)\cdot\frac12\\
+   &=\frac12\bigl[\varphi(r)+\varphi(-r)\bigr].
+   \end{aligned}
+   $$
+
+   Jeżeli $\mathbb{P}[|X|=0]>0$, to pod warunkiem $|X|=0$ mamy
+   $X=0$ z prawdopodobieństwem $1$. Wtedy
+   $$
+   m(0)=\varphi(0)
+   =\frac12\bigl[\varphi(0)+\varphi(-0)\bigr],
+   $$
+   więc ten sam wzór obejmuje również $r=0$.
+
+   Na koniec, zgodnie z definicją, otrzymujemy z prawdopodobieństwem $1$
+   $$
+   \mathbb{E}[\varphi(X)\mid |X|]
+   =m(|X|)=\frac12\bigl[\varphi(|X|)+\varphi(-|X|)\bigr].
+   $$
+
+   :::
 
 ## Zadania kartkówkowe {-}
 
@@ -91,6 +278,36 @@ Na ćwiczenia 3.12.2026
 
    a. $\mathbb{E}[X\mid X\geq 1]$.
    b. $\mathbb{E}[X\mid Y]$.
+
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   **a.** Dwie wylosowane kule tworzą każdą z $\binom52=10$
+   nieuporządkowanych par z takim samym prawdopodobieństwem. Zatem
+   $$
+   \mathbb{P}[X=0]=\frac1{10},\qquad
+   \mathbb{P}[X=1]=\frac{3\cdot2}{10}=\frac35,\qquad
+   \mathbb{P}[X=2]=\frac{\binom32}{10}=\frac3{10}.
+   $$
+   Wobec tego
+   $$
+   \mathbb{E}[X\mid X\geq1]
+   =\frac{1\cdot\frac35+2\cdot\frac3{10}}{\frac9{10}}
+   =\frac43.
+   $$
+
+   **b.** Jeżeli $Y=1$, po pierwszej czerwonej kuli zostają dwie
+   czerwone wśród czterech kul. Jeżeli $Y=0$, zostają trzy czerwone
+   wśród czterech kul. Stąd
+   $$
+   \mathbb{E}[X\mid Y=1]=1+\frac24=\frac32,\qquad
+   \mathbb{E}[X\mid Y=0]=\frac34.
+   $$
+   Oba przypadki zapisujemy jako
+   $$
+   \mathbb{E}[X\mid Y]=\frac34+\frac34Y.
+   $$
+
+   :::
 
 2. Wektor losowy $(X,Y)$ ma rozkład łączny podany w tabeli.
 
@@ -104,9 +321,68 @@ Na ćwiczenia 3.12.2026
    a. $\mathbb{E}[X\mid X+Y=2]$.
    b. $\mathbb{E}[X\mid Y]$.
 
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   **a.** Zdarzenie $X+Y=2$ składa się z par $(X,Y)=(2,0)$
+   oraz $(1,1)$, których prawdopodobieństwa wynoszą $3/12$ i $2/12$.
+   Zatem
+   $$
+   \mathbb{E}[X\mid X+Y=2]
+   =\frac{2\cdot\frac3{12}+1\cdot\frac2{12}}{\frac3{12}+\frac2{12}}
+   =\frac85.
+   $$
+
+   **b.** Suma każdego wiersza tabeli wynosi $1/2$, więc
+   $\mathbb{P}[Y=0]=\mathbb{P}[Y=1]=1/2$. Stąd
+   $$
+   \mathbb{E}[X\mid Y=0]
+   =\frac{0\cdot\frac1{12}+1\cdot\frac2{12}+2\cdot\frac3{12}}{1/2}
+   =\frac43,
+   $$
+   $$
+   \mathbb{E}[X\mid Y=1]
+   =\frac{0\cdot\frac3{12}+1\cdot\frac2{12}+2\cdot\frac1{12}}{1/2}
+   =\frac23.
+   $$
+   Ostatecznie
+   $$
+   \mathbb{E}[X\mid Y]=\frac43-\frac23Y.
+   $$
+
+   :::
+
 3. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładzie
    jednostajnym na zbiorze $\{1,2,3,4\}$. Niech $Z=|X-Y|$.
    Oblicz
 
    a. $\mathbb{E}[Z\mid X+Y=5]$.
    b. $\mathbb{E}[Z\mid Y]$.
+
+   ::: {.callout-note collapse="true" icon="false" title="Rozwiązanie"}
+
+   **a.** Pod warunkiem $X+Y=5$ możliwe są cztery jednakowo
+   prawdopodobne pary $(1,4),(2,3),(3,2),(4,1)$.
+   Wartości $Z$ wynoszą odpowiednio $3,1,1,3$, zatem
+   $$
+   \mathbb{E}[Z\mid X+Y=5]=\frac{3+1+1+3}{4}=2.
+   $$
+
+   **b.** Z niezależności dla każdego $y\in\{1,2,3,4\}$ mamy
+   $$
+   \begin{aligned}
+   \mathbb{E}[Z\mid Y=y]
+   &=\frac14\sum_{x=1}^4|x-y|\\
+   &=\frac14\left(\frac{y(y-1)}2+\frac{(4-y)(5-y)}2\right)
+   =\frac{y^2-5y+10}{4}.
+   \end{aligned}
+   $$
+   Zatem
+   $$
+   \mathbb{E}[Z\mid Y]=\frac{Y^2-5Y+10}{4}
+   =\begin{cases}
+   \frac32,&Y\in\{1,4\},\\
+   1,&Y\in\{2,3\}.
+   \end{cases}
+   $$
+
+   :::

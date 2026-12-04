@@ -1,0 +1,39 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[unicode,pdftitle={Kartkówka do listy 6},pdfauthor={Piotr Dyszewski}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=1.5em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=1.7em,itemsep=0.5em,topsep=0.5em}
+
+\begin{document}
+\begin{center}
+  {\large Rachunek prawdopodobieństwa}\par
+  \vspace{0.25em}
+  {\Large\bfseries Kartkówka do listy 6}
+\end{center}
+\vspace{1em}
+
+\begin{enumerate}
+  \item W urnie znajduje się dziewięć kul: dwie czerwone, trzy białe i cztery zielone.
+  Losujemy z niej bez zwracania trzy kule. Niech $X_1$ oznacza liczbę wylosowanych kul
+  czerwonych, a $X_2$ liczbę wylosowanych kul białych.
+  \begin{enumerate}
+    \item Oblicz $\mathbb{P}[X_1=1,\,X_2=2\mid X_1+X_2=3]$.
+    \item Oblicz $\operatorname{Cov}[X_1,X_2]$.
+  \end{enumerate}
+
+  \item Losujemy jednostajnie punkt $(X,Y)$ ze zbioru
+  $\{0,1,2\}^2\setminus\{(2,2)\}$.
+  \begin{enumerate}
+    \item Wyznacz rozkład zmiennej losowej $X$.
+    \item Oblicz $\operatorname{Cov}[X,Y]$.
+  \end{enumerate}
+\end{enumerate}
+\end{document}

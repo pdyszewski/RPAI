@@ -1,0 +1,969 @@
+---
+jupyter: python3
+resources:
+  - prezentacje/grafy-losowe.js
+format:
+  html:
+    css: grafy-losowe.css
+---
+
+# Nierówności {#sec-nierownosci}
+
+Pokażemy teraz jak wartości średnie i wariancje można wykorzystać
+do szacowania prawdopodobieństw.
+Będzie nas interesowało między innymi,
+jak często zmienna losowa może znacznie odbiegać od swojej średniej.
+Takie oszacowania można otrzymać nawet wtedy, gdy nie znamy całego
+rozkładu zmiennej.
+
+## Nierówność Schwarza
+
+::: {#thm-nierownosc-schwarza name="Nierówność Cauchy'ego-Schwarza"}
+
+Niech $X$ i $Y$ będą zmiennymi losowymi takimi, że
+$\mathbb{E}[X^2]<\infty$ i $\mathbb{E}[Y^2]<\infty$. Wówczas
+$$
+\mathbb{E}[|XY|]
+\leq \sqrt{\mathbb{E}[X^2]\,\mathbb{E}[Y^2]}.
+$$
+
+:::
+
+::: {.proof}
+
+Z nierówności $2|XY|\leq X^2+Y^2$ wynika najpierw, że
+$\mathbb{E}[|XY|]<\infty$.
+Jeżeli $\mathbb{E}[Y^2]=0$, to $Y=0$ z prawdopodobieństwem $1$
+i teza jest oczywista. Załóżmy więc, że $\mathbb{E}[Y^2]>0$.
+Dla każdej liczby $a\in\mathbb{R}$ mamy
+$$
+0\leq\mathbb{E}[(|X|-a|Y|)^2]
+=\mathbb{E}[X^2]-2a\mathbb{E}[|XY|]+a^2\mathbb{E}[Y^2].
+$$
+Podstawiając $a=\mathbb{E}[|XY|]/\mathbb{E}[Y^2]$, otrzymujemy
+$$
+0\leq\mathbb{E}[X^2]
+-\frac{\mathbb{E}[|XY|]^2}{\mathbb{E}[Y^2]}.
+$$
+Po pomnożeniu przez $\mathbb{E}[Y^2]$ i wyciągnięciu pierwiastka
+dostajemy pierwszą nierówność.
+
+:::
+
+![Hermann Amandus Schwarz (ur. 25 stycznia 1843, zm. 30 listopada 1921). Fot. Louis Zipfel; renowacja: Adam Cuerden. Domena publiczna. Źródło: [Wikipedia](https://pl.wikipedia.org/wiki/Hermann_Schwarz), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hermann_Amand_Schwarz_%281843-1921%29_by_Louis_Zipfel.jpg).](Fig/Hermann_Schwarz.jpg){#fig-schwarz-portret width=35% fig-align="center" fig-pos="H" fig-alt="Fotograficzny portret Hermanna Amandusa Schwarza z brodą, autorstwa Louisa Zipfela."}
+
+Dla $Y=1$ otrzymujemy
+$$
+\mathbb{E}[|X|]\leq\sqrt{\mathbb{E}[X^2]}.
+$$
+Skończoność drugiego momentu pociąga więc za sobą całkowalność.
+Stosując nierówność Schwarza do zmiennych wycentrowanych czyli do $X = \mathbb{E}[X]$ zamiast $X$ oraz
+$Y-\mathbb{E}[Y]$ zamiast $Y$, dostajemy
+także
+$$
+|\operatorname{Cov}[X,Y]|
+\leq\sqrt{\mathbb{V}ar[X]\,\mathbb{V}ar[Y]}.
+$$
+
+## Nierówność Jensena
+
+::: {#def-funkcja-wypukla}
+
+Funkcja $\varphi\colon I\to\mathbb{R}$ określona na przedziale $I$
+jest **wypukła**, jeżeli dla dowolnych $x,y\in I$ oraz $t\in[0,1]$
+zachodzi
+$$
+\varphi(tx+(1-t)y)
+\leq t\varphi(x)+(1-t)\varphi(y).
+$$
+
+:::
+
+```{python}
+#| label: fig-wypuklosc-odcinek
+#| fig-cap: 'Wypukłość: odcinek łączący punkty $(x,\varphi(x))$ i $(y,\varphi(y))$ leży nad wykresem funkcji. Dla $z=tx+(1-t)y$ mamy $\varphi(z)\leq t\varphi(x)+(1-t)\varphi(y)$.'
+#| fig-alt: "Niebieski wykres funkcji wypukłej i czerwony odcinek łączący dwa jego punkty. Odcinek znajduje się nad wykresem. Dla pośredniego argumentu z zaznaczono niższą wartość funkcji i wyższą średnią ważoną wartości na końcach odcinka."
+#| fig-align: center
+#| fig-width: 7.5
+#| fig-height: 4.2
+#| fig-pos: H
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+phi = lambda u: 0.55 * (u - 1.6) ** 2 + 0.55
+x, y, t = 0.4, 3.3, 0.4
+z = t * x + (1 - t) * y
+chord_z = t * phi(x) + (1 - t) * phi(y)
+u = np.linspace(0.08, 3.72, 400)
+between = np.linspace(x, y, 200)
+chord = phi(x) + (between - x) * (phi(y) - phi(x)) / (y - x)
+blue, red, gray = "#0d6efd", "#dc3545", "#6c757d"
+
+with plt.rc_context({"font.size": 12, "savefig.transparent": True}):
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    fig.patch.set_alpha(0)
+    ax.set_facecolor("none")
+    ax.plot(u, phi(u), color=blue, linewidth=2.4,
+            label="Wykres funkcji wypukłej")
+    ax.plot([x, y], [phi(x), phi(y)], color=red, linewidth=2.2,
+            label="Odcinek łączący punkty wykresu")
+    ax.fill_between(between, phi(between), chord, color=red, alpha=0.08)
+    for argument, height in [(x, phi(x)), (y, phi(y)), (z, chord_z)]:
+        ax.plot([argument, argument], [0, height], color=gray,
+                linestyle=(0, (3, 3)), linewidth=0.9, zorder=0)
+    ax.scatter([x, y], [phi(x), phi(y)], color=red, s=35, zorder=3)
+    ax.scatter([z, z], [phi(z), chord_z], color=[blue, red], s=40, zorder=4)
+    ax.annotate(r"$\varphi(z)$", (z, phi(z)), xytext=(12, -18),
+                textcoords="offset points", color=blue)
+    ax.annotate(r"$t\varphi(x)+(1-t)\varphi(y)$", (z, chord_z),
+                xytext=(0, 20), textcoords="offset points",
+                ha="center", color=red)
+    ax.annotate("", (z + 0.06, chord_z - 0.05),
+                (z + 0.06, phi(z) + 0.05),
+                arrowprops={"arrowstyle": "<->", "color": gray, "lw": 1})
+    for argument, label in [(x, r"$x$"), (z, r"$z=tx+(1-t)y$"), (y, r"$y$")]:
+        ax.text(argument, -0.13, label, ha="center", va="top")
+    ax.annotate("", (4.05, 0), (0, 0),
+                arrowprops={"arrowstyle": "->", "color": gray})
+    ax.annotate("", (0, 3.25), (0, 0),
+                arrowprops={"arrowstyle": "->", "color": gray})
+    ax.text(4.05, -0.12, r"$u$", ha="center", va="top")
+    ax.text(-0.08, 3.2, r"$\varphi(u)$", ha="right", va="center")
+    ax.set(xlim=(-0.4, 4.2), ylim=(-0.36, 3.4))
+    ax.axis("off")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02),
+              frameon=False, fontsize=10)
+    fig.tight_layout()
+    plt.show()
+```
+
+Wykres funkcji wypukłej leży zatem poniżej odcinka łączącego dowolne
+dwa jego punkty. Przykładami funkcji wypukłych są $x\mapsto x^2$,
+$x\mapsto |x|$ i $x\mapsto e^x$.
+
+Jeżeli $\varphi\colon I\to\mathbb{R}$ jest dwukrotnie różniczkowalna
+na otwartym przedziale $I$, to jest wypukła wtedy i tylko wtedy,
+gdy jej druga pochodna jest wszędzie nieujemna:
+$$
+\varphi\text{ jest wypukła na }I
+\quad\Longleftrightarrow\quad
+\varphi''(x)\geq0\quad\text{dla każdego }x\in I.
+$$
+
+Nierówność Jensena pozwala zastąpić
+średnią dwóch argumentów przez wartość oczekiwaną zmiennej losowej.
+
+::: {#thm-nierownosc-jensena name="Nierówność Jensena"}
+
+Niech $(\Omega,\mathbb{P})$ będzie dyskretną przestrzenią
+probabilistyczną, a $X$ całkowalną zmienną losową o wartościach
+w otwartym przedziale $I$. Jeśli $\varphi\colon I\to\mathbb{R}$
+jest wypukła i $\mathbb{E}[|\varphi(X)|]<\infty$, to
+$$
+\varphi(\mathbb{E}[X])\leq\mathbb{E}[\varphi(X)].
+$$ {#eq-jensen}
+
+:::
+
+::: {.proof}
+
+Najpierw pokażemy, że dla dowolnych $x_1,\ldots,x_m\in I$
+oraz wag $p_1,\ldots,p_m>0$ o sumie $1$ zachodzi
+$$
+\varphi\left(\sum_{k=1}^m p_kx_k\right)
+\leq\sum_{k=1}^m p_k\varphi(x_k).
+$$ {#eq-jensen-skonczone-wagi}
+Dla $m=1$ mamy równość, a dla $m=2$ jest to definicja wypukłości.
+Załóżmy, że nierówność jest prawdziwa dla $m-1$ argumentów.
+Oznaczmy $q=p_1+\cdots+p_{m-1}=1-p_m$. Wtedy $0<q<1$ i
+$$
+\begin{aligned}
+\varphi\left(\sum_{k=1}^m p_kx_k\right)
+&=\varphi\left(q\sum_{k=1}^{m-1}\frac{p_k}{q}x_k+p_mx_m\right)\\
+&\leq q\varphi\left(\sum_{k=1}^{m-1}\frac{p_k}{q}x_k\right)
+  +p_m\varphi(x_m)\\
+&\leq q\sum_{k=1}^{m-1}\frac{p_k}{q}\varphi(x_k)
+  +p_m\varphi(x_m)
+=\sum_{k=1}^m p_k\varphi(x_k).
+\end{aligned}
+$$
+Pierwsza nierówność wynika z wypukłości, a druga z założenia
+indukcyjnego. To kończy dowód nierówności (@eq-jensen-skonczone-wagi).
+
+Pomijamy wyniki elementarne o prawdopodobieństwie $0$.
+Jeżeli pozostało ich skończenie wiele, podstawiamy
+$p_k=\mathbb{P}[\{\omega_k\}]$ oraz $x_k=X(\omega_k)$.
+Obie strony nierówności (@eq-jensen-skonczone-wagi) są wtedy odpowiednimi
+wartościami oczekiwanymi.
+
+Jeżeli wyników o dodatnim prawdopodobieństwie jest nieskończenie wiele,
+zapiszmy
+$\Omega=\{\omega_1,\omega_2,\ldots\}$ i ponownie oznaczmy
+$p_k=\mathbb{P}[\{\omega_k\}]$, $x_k=X(\omega_k)$.
+Niech $s_N=\sum_{k=1}^N p_k$. Wagi $p_1/s_N,\ldots,p_N/s_N$
+sumują się do $1$, więc z udowodnionej części skończonej
+$$
+\varphi\left(\frac{1}{s_N}\sum_{k=1}^N p_kx_k\right)
+\leq\frac{1}{s_N}\sum_{k=1}^N p_k\varphi(x_k).
+$$
+Mamy $s_N\to1$. Dzięki założeniom o całkowalności szeregi
+$\sum_k p_kx_k$ i $\sum_k p_k\varphi(x_k)$ są bezwzględnie zbieżne.
+Ponadto $\mathbb{E}[X]\in I$, a funkcja wypukła jest ciągła
+we wnętrzu swojego przedziału określenia. Przechodząc do granicy
+przy $N\to\infty$, otrzymujemy
+$\varphi(\mathbb{E}[X])\leq\mathbb{E}[\varphi(X)]$.
+
+:::
+
+![Johan Jensen (ur. 8 maja 1859, zm. 5 marca 1925). Fot. Theodor Vilhelm Rieger, domena publiczna. Źródło: [Wikipedia](https://en.wikipedia.org/wiki/Johan_Jensen_%28mathematician%29), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johan_Ludvig_William_Valdemar_Jensen_by_Vilhelm_Rieger.jpg).](Fig/Johan_Jensen.jpg){#fig-jensen-portret width=35% fig-align="center" fig-pos="H" fig-alt="Fotograficzny portret Johana Jensena z wąsami, autorstwa Theodora Vilhelma Riegera."}
+
+::: {#exm-jensen-momenty}
+
+Dla $\varphi(x)=x^2$ nierówność Jensena daje
+$$
+(\mathbb{E}[X])^2\leq\mathbb{E}[X^2].
+$$
+Znamy już tę zależność z nieujemności wariancji. Ogólniej,
+stosując nierówność do nieujemnej zmiennej $|X|^r$ i wypukłej funkcji
+$\varphi(u)=|u|^{s/r}$ na $\mathbb{R}$, otrzymujemy dla $0<r<s$
+i $\mathbb{E}[|X|^s]<\infty$
+$$
+\left(\mathbb{E}[|X|^r]\right)^{1/r}
+\leq\left(\mathbb{E}[|X|^s]\right)^{1/s}.
+$$
+Potrzebna do tego całkowalność $|X|^r$ wynika z nierówności
+$|X|^r\leq1+|X|^s$.
+
+:::
+
+## Nierówność Czebyszewa
+
+Nierówności dotyczące momentów pozwalają także kontrolować ogony
+rozkładu, czyli prawdopodobieństwa przyjmowania dużych wartości.
+Zaczniemy od ogólnej postaci nierówności Czebyszewa.
+
+::: {#thm-czebyszew-ogolna name="Ogólna nierówność Czebyszewa"}
+
+Niech $X$ będzie zmienną losową, a
+$f\colon[0,\infty)\to[0,\infty)$ niemalejącą funkcją taką, że
+$f(x)>0$ dla każdego $x>0$. Wówczas dla każdej $\lambda>0$
+$$
+\mathbb{P}[|X|\geq\lambda]
+\leq\frac{\mathbb{E}[f(|X|)]}{f(\lambda)}.
+$$
+
+:::
+
+::: {.proof}
+
+Na zdarzeniu $\{|X|\geq\lambda\}$ mamy $f(|X|)\geq f(\lambda)$.
+Poza tym zdarzeniem funkcja $f(|X|)$ pozostaje nieujemna. Zatem
+$$
+f(\lambda)\mathbf{1}_{\{|X|\geq\lambda\}}\leq f(|X|).
+$$
+Biorąc wartości oczekiwane i dzieląc przez $f(\lambda)>0$,
+dostajemy tezę.
+
+:::
+
+![Pafnutij Czebyszew (ur. 16 maja 1821, zm. 8 grudnia 1894). Fot. Atelier Nadar, domena publiczna. Źródło: [Wikipedia](https://pl.wikipedia.org/wiki/Pafnutij_Czebyszew), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:M._Tchebycheef_-_btv1b53181332k_%28cropped%29.jpg).](Fig/Pafnutij_Czebyszew.jpg){#fig-czebyszew-portret width=35% fig-align="center" fig-pos="H" fig-alt="Fotograficzny portret Pafnutija Czebyszewa w ciemnym garniturze, autorstwa Atelier Nadar."}
+
+Gdy wartość oczekiwana w liczniku jest nieskończona, nierówność
+pozostaje prawdziwa, ale nie daje użytecznego oszacowania.
+Najczęściej będziemy korzystać z dwóch szczególnych przypadków.
+
+::: {#cor-nierownosc-markowa}
+
+Jeżeli $X\geq0$, to dla każdej $\lambda>0$
+$$
+\mathbb{P}[X\geq\lambda]\leq\frac{\mathbb{E}[X]}{\lambda}.
+$$ {#eq-nierownosc-markowa}
+
+:::
+
+Wystarczy przyjąć $f(x)=x$. Dla dowolnej zmiennej $X$ i $r>0$
+możemy także zastosować $f(x)=x^r$, co daje
+$$
+\mathbb{P}[|X|\geq\lambda]
+\leq\frac{\mathbb{E}[|X|^r]}{\lambda^r}.
+$$
+
+::: {#cor-nierownosc-czebyszewa}
+
+Jeżeli $\mathbb{E}[X^2]<\infty$, to dla każdej $\lambda>0$
+$$
+\mathbb{P}[|X-\mathbb{E}[X]|\geq\lambda]
+\leq\frac{\mathbb{V}ar[X]}{\lambda^2}.
+$$ {#eq-nierownosc-czebyszewa}
+
+:::
+
+Tym razem zastępujemy $X$ przez $X-\mathbb{E}[X]$ i przyjmujemy
+$f(x)=x^2$. Jeśli $\sigma^2=\mathbb{V}ar[X]>0$, to dla $k>0$
+otrzymujemy w szczególności
+$$
+\mathbb{P}[|X-\mathbb{E}[X]|\geq k\sigma]\leq\frac{1}{k^2}.
+$$
+Na przykład prawdopodobieństwo odchylenia od średniej o co najmniej
+trzy odchylenia standardowe jest nie większe niż $1/9$.
+Nie wymaga to żadnego założenia o kształcie rozkładu $X$.
+
+::: {#exm-nierownosci-liczba-orlow}
+
+Rzucamy $n$ razy symetryczną monetą, niezależnie w kolejnych rzutach.
+Niech $X$ oznacza liczbę orłów. Chcemy oszacować
+$\mathbb{P}[X\geq3n/4]$.
+
+Zapisujemy $X=X_1+\cdots+X_n$, gdzie $X_j=1$, gdy w $j$-tym rzucie
+wypada orzeł, i $X_j=0$ w przeciwnym razie. Ponieważ
+$$
+\mathbb{P}[X_j=0]=\mathbb{P}[X_j=1]=\frac12,
+$$
+mamy
+$$
+\mathbb{E}[X_j]=\frac12,\qquad
+\mathbb{V}ar[X_j]=\mathbb{E}[X_j^2]-(\mathbb{E}[X_j])^2
+=\frac12-\frac14=\frac14.
+$$
+Z liniowości wartości oczekiwanej i niezależności rzutów
+(@cor-niezaleznosc-wariancja-sumy) wynika
+$$
+\mathbb{E}[X]=\frac n2,\qquad \mathbb{V}ar[X]=\frac n4.
+$$
+
+Nierówność Markowa (@eq-nierownosc-markowa) daje
+$$
+\mathbb{P}[X\geq3n/4]
+\leq\frac{4}{3n}\mathbb{E}[X]=\frac23.
+$$
+Natomiast z nierówności Czebyszewa (@eq-nierownosc-czebyszewa)
+otrzymujemy
+$$
+\begin{aligned}
+\mathbb{P}[X\geq3n/4]
+&=\mathbb{P}[X-n/2\geq n/4]\\
+&\leq\mathbb{P}[|X-n/2|\geq n/4]
+\leq\frac{n/4}{(n/4)^2}=\frac4n.
+\end{aligned}
+$$
+Pierwsze oszacowanie jest stałe. Drugie dąży do zera wraz ze wzrostem
+$n$ i jest lepsze od pierwszego dla $n>6$.
+Czy można otrzymać oszacowanie, które maleje jeszcze szybciej?
+
+:::
+
+## Funkcja generująca momenty
+
+::: {#def-funkcja-generujaca-momenty}
+
+**Funkcją generującą momenty** zmiennej losowej $X$ nazywamy funkcję
+$M_X\colon\mathbb{R}\to(0,\infty]$ zadaną przez
+$$
+M_X(\beta)=\mathbb{E}[e^{\beta X}].
+$$
+
+:::
+
+Zawsze $M_X(0)=1$. Dla innych argumentów wartość może być nieskończona.
+Wyjaśnijmy nazwę tej funkcji w rozpatrywanym przez nas przypadku
+dyskretnym.
+
+Załóżmy, że dla pewnego $\beta_0>0$ obie liczby
+$M_X(\beta_0)$ i $M_X(-\beta_0)$ są skończone. Wtedy
+$$
+\mathbb{E}[e^{\beta_0|X|}]
+\leq M_X(\beta_0)+M_X(-\beta_0)<\infty.
+$$
+W szczególności wszystkie momenty bezwzględne są skończone, bo
+$|x|^j\leq j!\,\beta_0^{-j}e^{\beta_0|x|}$. Ponadto dla
+$|\beta|<\beta_0$
+$$
+\sum_{j=0}^{\infty}\frac{|\beta|^j}{j!}\mathbb{E}[|X|^j]
+=\mathbb{E}[e^{|\beta||X|}]<\infty.
+$$
+Pierwsza równość wynika z zamiany kolejności sumowania szeregów
+o nieujemnych wyrazach: po wartościach zmiennej $X$ oraz po $j$.
+Bezwzględna zbieżność pozwala teraz zamienić kolejność sumowania
+także w rozwinięciu $e^{\beta X}$ i otrzymać
+$$
+M_X(\beta)=\sum_{j=0}^{\infty}\frac{\beta^j}{j!}\mathbb{E}[X^j].
+$$
+Różniczkując szereg potęgowy we wnętrzu jego przedziału zbieżności,
+dostajemy
+$$
+M_X^{(j)}(0)=\mathbb{E}[X^j],\qquad j\geq1.
+$$
+Kolejne pochodne w zerze wyznaczają więc kolejne momenty zmiennej.
+
+::: {#exm-mgf-poisson name="Rozkład Poissona"}
+
+Niech $X$ ma rozkład Poissona z parametrem $\lambda>0$, czyli
+$$
+\mathbb{P}[X=k]=e^{-\lambda}\frac{\lambda^k}{k!},
+\qquad k=0,1,2,\ldots.
+$$
+Korzystając z rozwinięcia funkcji wykładniczej w szereg, otrzymujemy
+$$
+\begin{aligned}
+M_X(\beta)
+&=\sum_{k=0}^{\infty}e^{\beta k}e^{-\lambda}\frac{\lambda^k}{k!}\\
+&=e^{-\lambda}\sum_{k=0}^{\infty}\frac{(\lambda e^\beta)^k}{k!}
+=e^{-\lambda}e^{\lambda e^\beta}
+=\exp\bigl(\lambda(e^\beta-1)\bigr).
+\end{aligned}
+$$
+Funkcja generująca momenty jest więc skończona dla każdego
+$\beta\in\mathbb{R}$. Jej dwie pierwsze pochodne to
+$$
+\begin{aligned}
+M_X'(\beta)&=\lambda e^\beta M_X(\beta),\\
+M_X''(\beta)&=(\lambda e^\beta+\lambda^2e^{2\beta})M_X(\beta).
+\end{aligned}
+$$
+Ponieważ $M_X(0)=1$, dostajemy
+$$
+\mathbb{E}[X]=M_X'(0)=\lambda,
+\qquad
+\mathbb{E}[X^2]=M_X''(0)=\lambda+\lambda^2.
+$$
+W szczególności
+$$
+\mathbb{V}ar[X]=\mathbb{E}[X^2]-(\mathbb{E}[X])^2
+=\lambda+\lambda^2-\lambda^2=\lambda.
+$$
+
+:::
+
+::: {#exm-mgf-geometryczny name="Rozkład geometryczny"}
+
+Niech $X$ ma rozkład geometryczny z parametrem $p\in(0,1)$.
+Zgodnie z przyjętą wcześniej konwencją liczymy próby do pierwszego
+sukcesu, wliczając próbę zakończoną sukcesem. Oznaczając $q=1-p$,
+mamy
+$$
+\mathbb{P}[X=k]=pq^{k-1},\qquad k=1,2,\ldots.
+$$
+Z sumy szeregu geometrycznego otrzymujemy
+$$
+\begin{aligned}
+M_X(\beta)
+&=\sum_{k=1}^{\infty}e^{\beta k}pq^{k-1}
+=pe^\beta\sum_{j=0}^{\infty}(qe^\beta)^j\\
+&=\frac{pe^\beta}{1-qe^\beta},\qquad \beta<-\log q.
+\end{aligned}
+$$
+Warunek na $\beta$ jest istotny: szereg jest zbieżny dokładnie wtedy,
+gdy $qe^\beta<1$. Dla $\beta\geq-\log q$ mamy $M_X(\beta)=\infty$.
+
+Różniczkując wyrażenie w przedziale $\beta<-\log q$, dostajemy
+$$
+\begin{aligned}
+M_X'(\beta)&=\frac{pe^\beta}{(1-qe^\beta)^2},\\
+M_X''(\beta)&=\frac{pe^\beta(1+qe^\beta)}{(1-qe^\beta)^3}.
+\end{aligned}
+$$
+W zerze otrzymujemy
+$$
+\mathbb{E}[X]=M_X'(0)=\frac1p,
+\qquad
+\mathbb{E}[X^2]=M_X''(0)=\frac{1+q}{p^2}=\frac{2-p}{p^2}.
+$$
+Stąd
+$$
+\mathbb{V}ar[X]=\frac{2-p}{p^2}-\frac1{p^2}
+=\frac{1-p}{p^2}.
+$$
+
+Dla $p=1/2$ zmienna $X$ opisuje liczbę rzutów symetryczną monetą
+do pierwszego orła. W tym przypadku
+$$
+M_X(\beta)=\frac{e^\beta}{2-e^\beta},\qquad\beta<\log2,
+$$
+a otrzymane wzory dają $\mathbb{E}[X]=2$,
+$\mathbb{E}[X^2]=6$ i $\mathbb{V}ar[X]=2$.
+
+:::
+
+W przypadku niezależnych zmiennych funkcja generująca momenty sumy
+rozkłada się na iloczyn. Jeżeli $X_1,\ldots,X_n$ są niezależne
+i $M_{X_j}(\beta)<\infty$ dla każdego $j$, to
+z faktoryzacji wartości oczekiwanej (@prp-niezaleznosc-faktoryzacja) wynika
+$$
+\begin{aligned}
+M_{X_1+\cdots+X_n}(\beta)
+&=\mathbb{E}\left[\prod_{j=1}^n e^{\beta X_j}\right]
+=\prod_{j=1}^n M_{X_j}(\beta).
+\end{aligned}
+$$
+
+## Nierówność Chernoffa
+
+::: {#thm-nierownosc-chernoffa name="Nierówność Chernoffa"}
+
+Dla dowolnej zmiennej losowej $X$ i każdej $\lambda\in\mathbb{R}$
+zachodzi
+$$
+\mathbb{P}[X\geq\lambda]
+\leq\inf_{\beta>0} e^{-\beta\lambda}M_X(\beta).
+$$ {#eq-nierownosc-chernoffa}
+
+:::
+
+::: {.proof}
+
+Ustalmy $\beta>0$. Funkcja wykładnicza jest rosnąca, zatem
+$\{X\geq\lambda\}=\{e^{\beta X}\geq e^{\beta\lambda}\}$.
+Stosując nierówność Markowa do nieujemnej zmiennej $e^{\beta X}$,
+otrzymujemy
+$$
+\mathbb{P}[X\geq\lambda]
+\leq\frac{\mathbb{E}[e^{\beta X}]}{e^{\beta\lambda}}
+=e^{-\beta\lambda}M_X(\beta).
+$$
+Nierówność zachodzi dla każdego $\beta>0$, możemy więc wziąć
+kres dolny po tych parametrach.
+
+:::
+
+![Herman Chernoff (ur. 1 lipca 1923, zm. 6 lipca 2026). Fot. Pburka, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Źródło: [Wikipedia](https://en.wikipedia.org/wiki/Herman_Chernoff), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herman_Chernoff_October_2015.jpg).](Fig/Herman_Chernoff.jpg){#fig-chernoff-portret width=35% fig-align="center" fig-pos="H" fig-alt="Herman Chernoff przemawiający podczas wykładu w 2015 roku."}
+
+Istota metody polega na dobraniu parametru $\beta$: każdy dodatni
+parametr daje oszacowanie, a wybieramy najmniejsze z nich.
+Do oszacowania dolnego ogona stosujemy tę samą nierówność do $-X$.
+
+::: {#exm-chernoff-liczba-orlow}
+
+Wróćmy do liczby orłów $X=X_1+\cdots+X_n$ z przykładu
+o rzutach monetą (@exm-nierownosci-liczba-orlow).
+Dla każdej zmiennej $X_j$ mamy
+$$
+M_{X_j}(\beta)=\frac{1+e^\beta}{2}.
+$$
+Z niezależności wynika $M_X(\beta)=((1+e^\beta)/2)^n$.
+Nierówność Chernoffa daje więc
+$$
+\mathbb{P}[X\geq3n/4]
+\leq\left(\inf_{\beta>0}
+e^{-3\beta/4}\frac{1+e^\beta}{2}\right)^n.
+$$
+Oznaczmy funkcję pod kresem przez $g(\beta)$. Wygodnie jest
+zróżniczkować jej logarytm:
+$$
+\frac{\mathrm{d}}{\mathrm{d}\beta}\log g(\beta)
+=-\frac34+\frac{e^\beta}{1+e^\beta}.
+$$
+Pochodna jest ujemna dla $\beta<\log3$ i dodatnia dla
+$\beta>\log3$. Minimum jest zatem przyjęte w $\beta=\log3$ i wynosi
+$$
+g(\log3)=\frac{2}{3^{3/4}}\approx0.8774.
+$$
+Ostatecznie
+$$
+\mathbb{P}[X\geq3n/4]
+\leq\left(\frac{2}{3^{3/4}}\right)^n.
+$$ {#eq-chernoff-trzy-czwarte}
+Otrzymaliśmy oszacowanie malejące wykładniczo z $n$.
+Na przykład dla $n=100$ Markow daje $2/3$, Czebyszew $0.04$,
+a Chernoff około $2.08\cdot10^{-6}$.
+
+:::
+
+::: {#exm-chernoff-male-odchylenia}
+
+Ustalmy teraz $0<\varepsilon<1/2$. W ten sam sposób otrzymujemy
+$$
+\mathbb{P}[X\geq(1/2+\varepsilon)n]
+\leq\gamma_\varepsilon^n,
+\qquad
+\gamma_\varepsilon
+=\inf_{\beta>0}e^{-\beta\varepsilon}
+\frac{e^{\beta/2}+e^{-\beta/2}}{2}.
+$$
+Funkcja pod kresem ma w zerze wartość $1$ i pochodną
+$-\varepsilon<0$. Dla pewnych dodatnich $\beta$ jej wartość
+jest więc mniejsza od $1$. Ponadto minimum jest dodatnie:
+różniczkując logarytm, znajdujemy punkt
+$$
+\beta_\varepsilon
+=\log\frac{1+2\varepsilon}{1-2\varepsilon}>0.
+$$
+W szczególności $0<\gamma_\varepsilon<1$. Im mniejsze
+$\varepsilon$, tym bliżej zera leży parametr minimalizujący.
+
+Przez symetrię rozkładu liczby orłów i liczby reszek
+$$
+\mathbb{P}[X\leq(1/2-\varepsilon)n]\leq\gamma_\varepsilon^n.
+$$
+Dodając oszacowania obu ogonów, dostajemy
+$$
+\mathbb{P}[|X/n-1/2|\geq\varepsilon]
+\leq2\gamma_\varepsilon^n.
+$$
+
+:::
+
+Poniższy wykres pokazuje wybór parametru w metodzie Chernoffa
+oraz porównuje otrzymane oszacowanie z nierównościami Markowa
+i Czebyszewa. Dla porównania obliczamy także dokładne
+prawdopodobieństwo z rozkładu dwumianowego.
+
+```{python}
+#| label: fig-nierownosci-chernoff-porownanie
+#| fig-cap: "Po lewej: wybór parametru w metodzie Chernoffa. Po prawej: oszacowania prawdopodobieństwa co najmniej 3n/4 orłów i jego dokładna wartość."
+#| fig-alt: "Lewy panel przedstawia funkcje minimalizowane dla odchyleń 0.25, 0.1 i 0.05, z zaznaczonymi minimami. Prawy panel porównuje stałe oszacowanie Markowa, malejące jak 1/n oszacowanie Czebyszewa oraz wykładniczo malejące oszacowanie Chernoffa z dokładnym prawdopodobieństwem."
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 4.2
+#| echo: false
+
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+colors = {"text": "#212529", "border": "#dee2e6",
+          "blue": "#0d6efd", "red": "#dc3545",
+          "green": "#198754", "gray": "#495057"}
+plt.rcParams.update({
+    "figure.facecolor": "none", "axes.facecolor": "none",
+    "savefig.transparent": True, "axes.edgecolor": colors["border"],
+    "axes.labelcolor": colors["text"], "text.color": colors["text"],
+    "xtick.color": colors["text"], "ytick.color": colors["text"],
+    "font.size": 10, "figure.dpi": 150,
+})
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
+beta = np.linspace(0, 1.8, 400)
+for eps, color in [(0.25, colors["blue"]), (0.1, colors["red"]),
+                   (0.05, colors["green"])]:
+    g = np.exp(-beta * eps) * np.cosh(beta / 2)
+    axes[0].plot(beta, g, color=color, label=fr"$\varepsilon={eps}$")
+    optimum = np.log((1 + 2 * eps) / (1 - 2 * eps))
+    minimum = np.exp(-optimum * eps) * np.cosh(optimum / 2)
+    axes[0].scatter([optimum], [minimum], color=color, s=22, zorder=3)
+axes[0].axhline(1, color=colors["gray"], linestyle=":", linewidth=1)
+axes[0].set(xlabel=r"$\beta$",
+            ylabel=r"$e^{-\beta\varepsilon}\cosh(\beta/2)$",
+            title="Wybór parametru")
+axes[0].legend()
+
+# Wybieramy n podzielne przez 4, aby próg 3n/4 był całkowity.
+ns = np.arange(4, 201, 4)
+exact = np.array([
+    sum(math.comb(int(n), k) for k in range(3 * int(n) // 4, int(n) + 1))
+    / 2 ** int(n)
+    for n in ns
+])
+axes[1].semilogy(ns, np.full(ns.size, 2 / 3), color=colors["gray"],
+                 linestyle=":", label="Markow")
+axes[1].semilogy(ns, np.minimum(1, 4 / ns), color=colors["red"],
+                 linestyle="--", label="Czebyszew")
+axes[1].semilogy(ns, (2 / 3 ** 0.75) ** ns, color=colors["blue"],
+                 label="Chernoff")
+axes[1].semilogy(ns, exact, color=colors["green"], label="Dokładnie")
+axes[1].set(xlabel="Liczba rzutów n", ylabel="Prawdopodobieństwo / kres górny",
+            title="Co najmniej 3n/4 orłów")
+axes[1].legend()
+for ax in axes:
+    ax.grid(alpha=0.25, linewidth=0.6)
+fig.tight_layout()
+plt.show()
+```
+
+## Nierówność Hoeffdinga
+
+W ostatnim oszacowaniu występuje stała $\gamma_\varepsilon$, którą
+trzeba wyznaczyć przez minimalizację. Na koniec podamy jawną
+nierówność działającą również dla monety niesymetrycznej.
+Otrzymamy ją metodą Chernoffa, szacując funkcję generującą momenty
+wycentrowanej próby Bernoulliego przez $e^{\beta^2/8}$.
+To ograniczenie pozwoli wyznaczyć jawny kres niezależny od $p$.
+
+::: {#thm-hoeffding-bernoulli name="Nierówność Hoeffdinga dla prób Bernoulliego"}
+
+Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi takimi, że
+$\mathbb{P}[X_j=1]=p$ i $\mathbb{P}[X_j=0]=1-p$, gdzie $p\in(0,1)$.
+Oznaczmy $\overline{X}_n=(X_1+\cdots+X_n)/n$. Dla każdej
+$\varepsilon>0$ zachodzi
+$$
+\mathbb{P}[|\overline{X}_n-p|\geq\varepsilon]
+\leq2e^{-2n\varepsilon^2}.
+$$ {#eq-hoeffding-bernoulli}
+
+:::
+
+::: {.proof}
+
+Najpierw oszacujemy funkcję generującą momenty jednej wycentrowanej
+próby. Niech
+$$
+h(\beta)=\log\mathbb{E}[e^{\beta(X_1-p)}]
+=\log(1-p+pe^\beta)-p\beta.
+$$
+Mamy $h(0)=h'(0)=0$ oraz
+$$
+h''(\beta)
+=\frac{p(1-p)e^\beta}{(1-p+pe^\beta)^2}
+=q_\beta(1-q_\beta)\leq\frac14,
+\qquad
+q_\beta=\frac{pe^\beta}{1-p+pe^\beta}.
+$$
+Całkując dwukrotnie na przedziale $[0,\beta]$, dla $\beta\geq0$
+otrzymujemy
+$$
+h(\beta)\leq\frac{\beta^2}{8},\qquad
+\mathbb{E}[e^{\beta(X_1-p)}]\leq e^{\beta^2/8}.
+$$
+Z niezależności oraz nierówności Chernoffa wynika dla $\beta>0$
+$$
+\begin{aligned}
+\mathbb{P}[\overline{X}_n-p\geq\varepsilon]
+&\leq e^{-\beta n\varepsilon}
+\prod_{j=1}^n\mathbb{E}[e^{\beta(X_j-p)}]\\
+&\leq\exp\left(-\beta n\varepsilon+\frac{n\beta^2}{8}\right).
+\end{aligned}
+$$
+Podstawiając $\beta=4\varepsilon$, dostajemy $e^{-2n\varepsilon^2}$.
+To samo rozumowanie dla zmiennych $1-X_j$, które mają parametr $1-p$,
+daje
+$$
+\mathbb{P}[\overline{X}_n-p\leq-\varepsilon]
+\leq e^{-2n\varepsilon^2}.
+$$
+Dodajemy oszacowania obu ogonów i otrzymujemy tezę.
+
+:::
+
+![Wassily Hoeffding (ur. 12 czerwca 1914, zm. 28 lutego 1991). Źródło fotografii: [MacTutor History of Mathematics, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Hoeffding/pictdisplay/); daty: [Wikipedia](https://en.wikipedia.org/wiki/Wassily_Hoeffding).](Fig/Wassily_Hoeffding.jpg){#fig-hoeffding-portret width=35% fig-align="center" fig-pos="H" fig-alt="Fotograficzny portret Wassily'ego Hoeffdinga."}
+
+::: {#rem-hoeffding-a-chernoff name="Związek z nierównością Chernoffa"}
+
+Nierówność Hoeffdinga jest wnioskiem z nierówności Chernoffa
+po zastosowaniu odpowiedniego oszacowania funkcji generującej momenty.
+W rozpatrywanym przypadku $S_n=\sum_{j=1}^n(X_j-p)$ mamy dokładnie
+$$
+M_{S_n}(\beta)
+=\left((1-p)e^{-\beta p}+pe^{\beta(1-p)}\right)^n.
+$$
+Możemy wstawić tę funkcję do nierówności Chernoffa
+(@eq-nierownosc-chernoffa) i minimalizować
+$e^{-\beta n\varepsilon}M_{S_n}(\beta)$.
+W dowodzie nierówności Hoeffdinga zastąpiliśmy ją prostszym
+ograniczeniem $M_{S_n}(\beta)\leq e^{n\beta^2/8}$, a następnie
+wybraliśmy $\beta=4\varepsilon$. Dzięki temu dostaliśmy jawny
+kres $e^{-2n\varepsilon^2}$ dla prawego ogona, prawdziwy dla każdego $p$.
+Czynnik $2$ w nierówności (@eq-hoeffding-bernoulli) pochodzi z dodania oszacowań
+prawego i lewego ogona.
+
+Dokładna minimalizacja w metodzie Chernoffa daje kres nie większy
+od otrzymanego w ten sposób kresu Hoeffdinga i może dawać wynik ostrzejszy.
+Na przykład dla $100$ rzutów symetryczną monetą porównujemy
+oszacowania tego samego zdarzenia, czyli co najmniej $75$ orłów.
+Z oszacowania (@eq-chernoff-trzy-czwarte) dostaliśmy około $2.08\cdot10^{-6}$,
+natomiast jednostronne oszacowanie Hoeffdinga daje
+$$
+\mathbb{P}[\overline{X}_{100}-1/2\geq1/4]
+\leq e^{-2\cdot100\cdot(1/4)^2}
+=e^{-12.5}\approx3.73\cdot10^{-6}.
+$$
+
+:::
+
+Nierówność opisuje **koncentrację** średniej wokół jej wartości
+oczekiwanej: dla ustalonego $\varepsilon>0$ prawdopodobieństwo
+odchylenia o co najmniej $\varepsilon$ maleje wykładniczo z liczbą
+prób. Gdy prawa strona przekracza $1$, można zastąpić ją przez $1$.
+
+
+## Zastosowanie: stopnie grafu losowego
+
+Graf opisuje zbiór wierzchołków i połączenia między nimi, nazywane
+krawędziami. W modelu **Erdősa-Rényiego** $G(n,p)$ mamy $n\geq2$
+wierzchołków oznaczonych liczbami $1,\ldots,n$. Dla każdej pary
+różnych wierzchołków losujemy, czy połączyć je krawędzią:
+krawędź pojawia się z prawdopodobieństwem $p\in(0,1)$,
+niezależnie od wszystkich pozostałych krawędzi. Krawędzie są
+nieskierowane, a wierzchołka nie łączymy z nim samym.
+
+::: {.content-visible when-format="html"}
+
+Poniżej można zmieniać parametr $p$ suwakiem i obserwować graf
+na $500$ wierzchołkach. Zwiększanie $p$ dodaje kolejne krawędzie,
+a położenia wierzchołków pozostają stałe.
+
+```{=html}
+<div id="random-graph-demo" class="graph-demo">
+  <div class="graph-sidebar">
+    <div class="graph-control">
+      <label for="graph-p">Prawdopodobieństwo krawędzi <i>p</i></label>
+      <output id="graph-p-value" for="graph-p">0,0040</output>
+      <input id="graph-p" type="range" min="0" max="1000" step="1" value="159" aria-describedby="graph-scale-note">
+      <div class="graph-ticks" aria-hidden="true">
+        <span style="left:0%">0</span>
+        <span style="left:21.5443%">0,01</span>
+        <span style="left:46.4159%">0,1</span>
+        <span style="left:100%">1</span>
+      </div>
+      <p id="graph-scale-note" class="graph-note">Dokładniejsza regulacja dla małych <i>p</i>.</p>
+    </div>
+    <dl class="graph-metrics" role="status" aria-live="polite" aria-atomic="true">
+      <div><dt>Wierzchołki</dt><dd>500</dd></div>
+      <div><dt>Krawędzie</dt><dd id="graph-edges">—</dd></div>
+      <div><dt>Średni stopień</dt><dd id="graph-degree">—</dd></div>
+    </dl>
+  </div>
+  <canvas id="graph-canvas" role="img" aria-label="Graf losowy na 500 wierzchołkach. Suwak zmienia prawdopodobieństwo wystąpienia każdej krawędzi.">Graf losowy na 500 wierzchołkach. Liczba krawędzi i średni stopień są podane obok.</canvas>
+</div>
+<script src="prezentacje/grafy-losowe.js"></script>
+```
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+```{python}
+#| label: fig-erdos-renyi-grafy
+#| fig-cap: 'Dwie realizacje modelu Erdősa-Rényiego $G(n,p)$ dla $n=200$. Po lewej $p=0.1$, a po prawej $p=0.01$.'
+#| fig-alt: "Dwa grafy losowe na 200 wierzchołkach. Graf po lewej ma wiele krawędzi. W grafie po prawej widać mniej połączeń, oddzielne składowe i izolowane wierzchołki."
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 4.2
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
+
+def random_graph_layout(n, p, seed):
+    rng = np.random.default_rng(seed)
+    edges = np.column_stack(np.where(np.triu(rng.random((n, n)) < p, k=1)))
+    positions = rng.uniform(-1, 1, (n, 2))
+    scale = 1 / np.sqrt(n)
+    temperature = 0.12
+    for _ in range(250):
+        delta = positions[:, None, :] - positions[None, :, :]
+        distances = np.maximum(np.linalg.norm(delta, axis=2), 1e-6)
+        np.fill_diagonal(distances, np.inf)
+        forces = (delta * (scale ** 2 / distances ** 2)[:, :, None]).sum(axis=1)
+        edge_vectors = positions[edges[:, 0]] - positions[edges[:, 1]]
+        attraction = edge_vectors * np.linalg.norm(edge_vectors, axis=1)[:, None] / scale
+        np.add.at(forces, edges[:, 0], -attraction)
+        np.add.at(forces, edges[:, 1], attraction)
+        forces -= 0.08 * positions
+        norms = np.maximum(np.linalg.norm(forces, axis=1), 1e-8)
+        positions += forces / norms[:, None] * np.minimum(norms, temperature)[:, None]
+        positions -= positions.mean(axis=0)
+        temperature *= 0.98
+    return edges, positions
+
+with plt.rc_context({"font.size": 11, "savefig.transparent": True}):
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.2))
+    for ax, p, seed in zip(axes, [0.1, 0.01], [42, 43]):
+        edges, positions = random_graph_layout(200, p, seed)
+        ax.add_collection(LineCollection(positions[edges], colors="#adb5bd",
+                                         linewidths=0.45, alpha=0.7))
+        ax.scatter(positions[:, 0], positions[:, 1], s=9,
+                   color="#495057", linewidths=0, zorder=3)
+        ax.set_title(fr"$G(200,{p})$" + f"\n{len(edges)} krawędzi")
+        ax.set_aspect("equal")
+        ax.margins(0.08)
+        ax.axis("off")
+    fig.patch.set_alpha(0)
+    fig.tight_layout()
+    plt.show()
+```
+
+:::
+
+**Stopniem** wierzchołka $i$ nazywamy liczbę jego sąsiadów
+i oznaczamy ją przez $D_i$. Niech $A_{ij}$ będzie wskaźnikiem
+istnienia krawędzi między $i$ i $j$. Wówczas $A_{ij}=A_{ji}$ oraz
+$$
+D_i=\sum_{j\ne i}A_{ij}.
+$$
+Dla ustalonego $i$ jest to suma $n-1$ niezależnych zmiennych
+Bernoulliego z parametrem $p$. Zatem $D_i$ ma rozkład dwumianowy
+i wszystkie wierzchołki mają ten sam oczekiwany stopień
+$$
+d=\mathbb{E}[D_i]=(n-1)p.
+$$
+Czy w wylosowanym grafie wszystkie stopnie będą bliskie $d$?
+
+::: {#prp-graf-losowy-stopnie-hoeffding name="Gęste grafy losowe są prawie regularne"}
+
+Niech $G$ ma rozkład $G(n,p)$, a $d=(n-1)p$ będzie oczekiwanym
+stopniem jego wierzchołków. Załóżmy, że
+$$
+d\geq\sqrt{50(n-1)\log(200n)}.
+$$ {#eq-graf-warunek-hoeffding}
+Wtedy z prawdopodobieństwem co najmniej $0.99$ wszystkie wierzchołki
+mają stopnie różniące się od $d$ o nie więcej niż $10\%$, czyli
+$$
+0.9d\leq D_i\leq1.1d\qquad\text{dla każdego }i\in\{1,\ldots,n\}.
+$$
+
+:::
+
+::: {.proof}
+
+Najpierw ustalmy jeden wierzchołek $i$. Stosujemy nierówność
+Hoeffdinga (@eq-hoeffding-bernoulli) do średniej $D_i/(n-1)$,
+przyjmując jako dopuszczalne odchylenie $0.1p$:
+$$
+\begin{aligned}
+\mathbb{P}[|D_i-d|\geq0.1d]
+&=\mathbb{P}\left[\left|\frac{D_i}{n-1}-p\right|
+                  \geq0.1p\right]\\
+&\leq2e^{-2(n-1)(0.1p)^2}
+=2e^{-(n-1)p^2/50}.
+\end{aligned}
+$$
+Zdarzenie, że choć jeden stopień zbyt mocno odbiega od $d$, jest sumą
+zdarzeń odpowiadających poszczególnym wierzchołkom. Stąd
+$$
+\begin{aligned}
+\mathbb{P}\left[\max_{1\leq i\leq n}|D_i-d|\geq0.1d\right]
+&\leq\sum_{i=1}^n\mathbb{P}[|D_i-d|\geq0.1d]\\
+&\leq2n e^{-(n-1)p^2/50}.
+\end{aligned}
+$$ {#eq-graf-stopnie-hoeffding}
+Stopnie różnych wierzchołków nie są niezależne: $D_i$ i $D_j$
+uwzględniają wspólną krawędź między $i$ i $j$. Przy szacowaniu
+prawdopodobieństwa sumy zdarzeń niezależność nie jest jednak potrzebna.
+
+Ponieważ $d=(n-1)p$, z założenia (@eq-graf-warunek-hoeffding) wynika
+$$
+(n-1)p^2=\frac{d^2}{n-1}\geq50\log(200n).
+$$
+Otrzymany kres jest więc nie większy niż
+$$
+2n e^{-(n-1)p^2/50}\leq2n e^{-\log(200n)}=0.01.
+$$
+Z prawdopodobieństwem co najmniej $0.99$ wszystkie stopnie należą
+zatem do przedziału $[0.9d,1.1d]$.
+
+:::
+
+::: {#exm-graf-prawie-regularny name="Graf prawie regularny"}
+
+Dla $n=2000$ i $p=0.6$ mamy $d=1199.4$ i warunek
+(@eq-graf-warunek-hoeffding) jest spełniony. Oszacowanie
+z dowodu daje dokładniej
+$$
+\mathbb{P}\left[\max_i|D_i-d|\geq0.1d\right]
+\leq4000e^{-14.3928}\approx0.00225<0.01.
+$$
+Zatem z prawdopodobieństwem większym niż $0.99$ każdy wierzchołek
+ma liczbę sąsiadów bliską $1199.4$, z odchyleniem nie większym
+niż $10\%$ tej wartości.
+
+:::
+
+Graf nazywamy **regularnym**, gdy wszystkie jego wierzchołki mają
+dokładnie taki sam stopień. Otrzymaliśmy słabszą, przybliżoną własność:
+wszystkie stopnie są bliskie wspólnej wartości $d$. Dla ustalonego
+$p\in(0,1)$ kres $2n e^{-(n-1)p^2/50}$ z oszacowania
+(@eq-graf-stopnie-hoeffding) dąży do zera przy $n\to\infty$.
+W tym sensie duży, gęsty graf losowy jest z dużym prawdopodobieństwem
+prawie regularny.

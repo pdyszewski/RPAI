@@ -29,6 +29,8 @@ book:
         - niezaleznosc2.qmd
         - rozklady-warunkowe.qmd
         - regresja.qmd
+        - nierownosci.qmd
+        # - slabe-prawo-wielkich-liczb.qmd
         #- summary.qmd
         - references.qmd
     - part: "Listy zadań"
@@ -41,6 +43,7 @@ book:
         - lista6.qmd
         - lista7.qmd
         - lista8.qmd
+        - lista9.qmd
 
 bibliography: references.bib
 

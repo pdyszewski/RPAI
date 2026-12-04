@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./lista9.html" rel="next">
 <link href="./lista7.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -226,6 +227,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./nierownosci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Nierówności</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
@@ -289,6 +296,12 @@ window.Quarto = {
  <span class="menu-text">Lista 8. Rozkłady warunkowe</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lista9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lista 9. Nierówności</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -338,32 +351,220 @@ window.Quarto = {
 <li><span class="math inline">\(\mathbb{E}[X\mid X_1=X_2]\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X_1\mid X=9]\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X_1-X_2\mid X=k]\)</span> dla <span class="math inline">\(k\in\{2,3,\ldots,12\}\)</span>.</li>
-</ol></li>
-<li><p>Rzucamy <span class="math inline">\(8\)</span> razy kostką sześcienną. Niech <span class="math inline">\(X\)</span> oznacza sumę wyrzuconych oczek, a <span class="math inline">\(Y\)</span> sumę oczek w pierwszych trzech rzutach. Znajdź <span class="math inline">\(\mathbb{E}[X\mid Y]\)</span>.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Pod warunkiem, że <span class="math inline">\(X_1\)</span> jest parzyste, przyjmuje ono wartości <span class="math inline">\(2,4,6\)</span> z jednakowymi prawdopodobieństwami. Druga kostka jest niezależna od tego zdarzenia, zatem <span class="math display">\[
+\mathbb{E}[X\mid X_1\text{ jest parzyste}]
+=\frac{2+4+6}{3}+\frac72=\frac{15}{2}.
+\]</span></p>
+<p><strong>b.</strong> Pod warunkiem <span class="math inline">\(X_1=X_2\)</span> każda z par <span class="math inline">\((j,j)\)</span>, gdzie <span class="math inline">\(j\in\{1,\ldots,6\}\)</span>, ma prawdopodobieństwo <span class="math inline">\(1/6\)</span>. Stąd <span class="math display">\[
+\mathbb{E}[X\mid X_1=X_2]=\frac16\sum_{j=1}^6 2j=7.
+\]</span></p>
+<p><strong>c.</strong> Sumę <span class="math inline">\(9\)</span> dają cztery jednakowo prawdopodobne pary: <span class="math inline">\((3,6),(4,5),(5,4),(6,3)\)</span>. Wobec tego <span class="math display">\[
+\mathbb{E}[X_1\mid X=9]=\frac{3+4+5+6}{4}=\frac92.
+\]</span></p>
+<p><strong>d.</strong> Zamiana miejscami wyników kostek nie zmienia rozkładu warunkowego przy ustalonej sumie. Dlatego <span class="math inline">\(\mathbb{E}[X_1\mid X=k]=\mathbb{E}[X_2\mid X=k]\)</span>. Ponieważ suma tych dwóch wartości oczekiwanych wynosi <span class="math inline">\(k\)</span>, każda jest równa <span class="math inline">\(k/2\)</span>. Zatem dla każdego dopuszczalnego <span class="math inline">\(k\)</span> <span class="math display">\[
+\mathbb{E}[X_1-X_2\mid X=k]=0.
+\]</span></p>
+</div>
+</div>
+</div></li>
 <li><p>Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą niezależnymi zmiennymi losowymi o rozkładzie jednostajnym na zbiorze <span class="math inline">\(\{1,2,\ldots,n\}\)</span>. Oblicz <span class="math display">\[
 \mathbb{E}[\min\{X,Y\}\mid Y].
-\]</span></p></li>
-<li><p>Niech <span class="math inline">\(a_1,a_2,\ldots,a_n\)</span> będzie listą <span class="math inline">\(n\)</span> różnych liczb. Parę <span class="math inline">\((i,j)\)</span> nazywamy inwersją, jeśli <span class="math inline">\(i&lt;j\)</span>, ale <span class="math inline">\(a_i&gt;a_j\)</span>. Algorytm sortowania bąbelkowego (Bubblesort) zamienia miejscami sąsiednie elementy ustawione w niewłaściwej kolejności, aż lista będzie posortowana i nie będzie już żadnych inwersji.</p>
-<p>Załóżmy, że lista wejściowa jest losową permutacją: każde z <span class="math inline">\(n!\)</span> ustawień <span class="math inline">\(n\)</span> różnych liczb jest jednakowo prawdopodobne. Wyznacz oczekiwaną liczbę inwersji, które musi usunąć algorytm sortowania bąbelkowego.</p></li>
-<li><p>Niech <span class="math inline">\(X_1,\ldots,X_n\)</span> będą niezależnymi zmiennymi losowymi o rozkładzie geometrycznym z parametrem <span class="math inline">\(p\in(0,1)\)</span>. Znajdź rozkład zmiennej <span class="math display">\[
-Y=\min_{1\leq i\leq n}X_i.
-\]</span> Czy <span class="math inline">\(X_n\)</span> i <span class="math inline">\(Y\)</span> są niezależne?</p></li>
+\]</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ustalmy <span class="math inline">\(y\in\{1,\ldots,n\}\)</span>. Z niezależności wynika, że pod warunkiem <span class="math inline">\(Y=y\)</span> zmienna <span class="math inline">\(X\)</span> nadal ma rozkład jednostajny. Dla <span class="math inline">\(x\leq y\)</span> minimum wynosi <span class="math inline">\(x\)</span>, a dla <span class="math inline">\(x&gt;y\)</span> wynosi <span class="math inline">\(y\)</span>. Stąd <span class="math display">\[
+\begin{aligned}
+\mathbb{E}[\min\{X,Y\}\mid Y=y]
+&amp;=\frac1n\left(\sum_{x=1}^{y}x+\sum_{x=y+1}^{n}y\right)\\
+&amp;=\frac1n\left(\frac{y(y+1)}2+y(n-y)\right)
+=\frac{y(2n-y+1)}{2n}.
+\end{aligned}
+\]</span> Ostatecznie warunkowa wartość oczekiwana jest zmienną losową <span class="math display">\[
+\mathbb{E}[\min\{X,Y\}\mid Y]=\frac{Y(2n-Y+1)}{2n}.
+\]</span></p>
+</div>
+</div>
+</div></li>
+<li><p>Rzucamy niezależnie <span class="math inline">\(n\)</span> razy monetą, na której orzeł wypada z prawdopodobieństwem <span class="math inline">\(p\in(0,1)\)</span>. Dla <span class="math inline">\(j\in\{1,\ldots,n\}\)</span> niech <span class="math inline">\(X_j=1\)</span>, jeśli w <span class="math inline">\(j\)</span>-tym rzucie wypadł orzeł, oraz <span class="math inline">\(X_j=0\)</span> w przeciwnym razie. Niech <span class="math display">\[
+Y=X_1+\cdots+X_n,\qquad Z=\sum_{k=1}^n 2^kX_k.
+\]</span> Wyznacz</p>
+<ol type="a">
+<li><span class="math inline">\(\mathbb{E}[Y\mid X_1]\)</span>.</li>
+<li><span class="math inline">\(\mathbb{E}[Z\mid X_1]\)</span>.</li>
+<li><span class="math inline">\(\mathbb{E}[X_1\mid Y]\)</span>.</li>
+<li><span class="math inline">\(\mathbb{E}[X_1\mid Z]\)</span>.</li>
+<li>rozkład warunkowy <span class="math inline">\(X_1\)</span> pod warunkiem <span class="math inline">\(Y=5\)</span> (dla <span class="math inline">\(n\geq 5\)</span>).</li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Zmienna <span class="math inline">\(X_1\)</span> jest znana po uwarunkowaniu względem niej, a pozostałe zmienne są od niej niezależne i mają wartość oczekiwaną <span class="math inline">\(p\)</span>. Z liniowości otrzymujemy <span class="math display">\[
+\mathbb{E}[Y\mid X_1]=X_1+(n-1)p.
+\]</span></p>
+<p><strong>b.</strong> Analogicznie, korzystając z sumy ciągu geometrycznego, <span class="math display">\[
+\mathbb{E}[Z\mid X_1]
+=2X_1+p\sum_{k=2}^n2^k
+=2X_1+p(2^{n+1}-4).
+\]</span> Dla <span class="math inline">\(n=1\)</span> suma po <span class="math inline">\(k\)</span> jest pusta, a wzór nadal jest poprawny.</p>
+<p><strong>c.</strong> Warunek <span class="math inline">\(Y=j\)</span> oznacza, że wypadło dokładnie <span class="math inline">\(j\)</span> orłów. Każde ustawienie tych orłów ma to samo prawdopodobieństwo <span class="math inline">\(p^j(1-p)^{n-j}\)</span> przed uwarunkowaniem. Z symetrii rzutów prawdopodobieństwo orła na pierwszym miejscu wynosi więc <span class="math inline">\(j/n\)</span>. Ponieważ <span class="math inline">\(X_1\)</span> jest wskaźnikiem, dostajemy <span class="math display">\[
+\mathbb{E}[X_1\mid Y]=\frac Yn.
+\]</span></p>
+<p><strong>d.</strong> Wszystkie składniki <span class="math inline">\(2^kX_k\)</span> dla <span class="math inline">\(k\geq2\)</span> są podzielne przez <span class="math inline">\(4\)</span>, więc <span class="math inline">\(Z\equiv2X_1\pmod4\)</span>. Wartość <span class="math inline">\(Z\)</span> jednoznacznie wyznacza zatem <span class="math inline">\(X_1\)</span>: jest ono równe <span class="math inline">\(1\)</span>, gdy reszta z dzielenia <span class="math inline">\(Z\)</span> przez <span class="math inline">\(4\)</span> wynosi <span class="math inline">\(2\)</span>, i równe <span class="math inline">\(0\)</span> w przeciwnym razie. Stąd <span class="math display">\[
+\mathbb{E}[X_1\mid Z]
+=\mathbf{1}_{\{Z\equiv2\!\!\pmod4\}}.
+\]</span></p>
+<p><strong>e.</strong> Z punktu <strong>c</strong> wynika <span class="math display">\[
+\mathbb{P}[X_1=1\mid Y=5]=\frac5n,\qquad
+\mathbb{P}[X_1=0\mid Y=5]=1-\frac5n.
+\]</span> Jest to rozkład Bernoulliego z parametrem <span class="math inline">\(5/n\)</span>. Dla <span class="math inline">\(n=5\)</span> jest skupiony w punkcie <span class="math inline">\(1\)</span>.</p>
+</div>
+</div>
+</div></li>
 <li><p>Zmienne losowe <span class="math inline">\(X_1\)</span> i <span class="math inline">\(X_2\)</span> są niezależne i mają rozkłady Poissona z parametrami odpowiednio <span class="math inline">\(\lambda_1&gt;0\)</span> i <span class="math inline">\(\lambda_2&gt;0\)</span>. Niech <span class="math inline">\(X=X_1+X_2\)</span>.</p>
 <ol type="a">
 <li>Wyznacz rozkład zmiennej <span class="math inline">\(X\)</span>.</li>
 <li>Wyznacz rozkład warunkowy <span class="math inline">\(X_1\)</span> pod warunkiem <span class="math inline">\(X=n\)</span>, gdzie <span class="math inline">\(n\in\{0,1,2,\ldots\}\)</span>.</li>
-</ol></li>
-<li><p>Załóżmy, że <span class="math inline">\(\xi_1,\ldots,\xi_n\)</span> są niezależnymi i identycznie rozłożonymi zmiennymi losowymi, dla których <span class="math display">\[
-\mathbb{P}[\xi_j=1]=p,\qquad
-\mathbb{P}[\xi_j=0]=1-p,
-\]</span> dla pewnego <span class="math inline">\(0&lt;p&lt;1\)</span>. Niech <span class="math inline">\(S_k=\xi_1+\cdots+\xi_k\)</span>, gdzie <span class="math inline">\(1\leq k\leq n\)</span>. Udowodnij, że dla <span class="math inline">\(1\leq m\leq n\)</span> zachodzi <span class="math display">\[
-\mathbb{P}[S_m=k\mid S_n=\ell]
-=\frac{\binom{m}{k}\binom{n-m}{\ell-k}}{\binom{n}{\ell}}.
-\]</span></p></li>
-<li><p>Elementy pewnego ciągu napływają kolejno, jeden po drugim. Chcemy w każdym kroku przechowywać jeden element, wybrany jednostajnie spośród wszystkich dotychczas otrzymanych. Nie znamy z góry długości ciągu i nie możemy przechowywać wszystkich jego elementów.</p>
-<p>Rozważ następujący algorytm, który przechowuje w pamięci tylko jeden element. Pierwszy otrzymany element zapisujemy w pamięci. Gdy pojawia się <span class="math inline">\(k\)</span>-ty element, gdzie <span class="math inline">\(k\geq 2\)</span>, zastępujemy nim element zapisany w pamięci z prawdopodobieństwem <span class="math inline">\(1/k\)</span>, a w przeciwnym razie pozostawiamy poprzedni. Decyzje w kolejnych krokach podejmujemy niezależnie.</p>
-<p>Wyjaśnij, dlaczego po każdym <span class="math inline">\(k\)</span> krokach element przechowywany w pamięci jest wybrany jednostajnie spośród pierwszych <span class="math inline">\(k\)</span> elementów ciągu.</p></li>
-<li><p>Rzucamy wielokrotnie symetryczną sześcienną kostką. Jaka jest oczekiwana liczba rzutów do chwili, gdy po raz pierwszy otrzymamy dwie szóstki w kolejnych rzutach?</p></li>
+<li>Oblicz <span class="math inline">\(\mathbb{E}[X_1\mid X]\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Dla <span class="math inline">\(n\geq0\)</span>, z niezależności i wzoru dwumianowego, <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[X=n]
+&amp;=\sum_{k=0}^n\mathbb{P}[X_1=k]\mathbb{P}[X_2=n-k]\\
+&amp;=e^{-(\lambda_1+\lambda_2)}
+\sum_{k=0}^n\frac{\lambda_1^k\lambda_2^{n-k}}{k!(n-k)!}\\
+&amp;=e^{-(\lambda_1+\lambda_2)}
+\frac{(\lambda_1+\lambda_2)^n}{n!}.
+\end{aligned}
+\]</span> Zatem <span class="math inline">\(X\)</span> ma rozkład Poissona z parametrem <span class="math inline">\(\lambda_1+\lambda_2\)</span>.</p>
+<p><strong>b.</strong> Oznaczmy <span class="math inline">\(\theta=\lambda_1/(\lambda_1+\lambda_2)\)</span>. Dla <span class="math inline">\(k\in\{0,\ldots,n\}\)</span> mamy <span class="math display">\[
+\begin{aligned}
+\mathbb{P}[X_1=k\mid X=n]
+&amp;=\frac{\mathbb{P}[X_1=k,X_2=n-k]}{\mathbb{P}[X=n]}\\
+&amp;=\binom nk\theta^k(1-\theta)^{n-k}.
+\end{aligned}
+\]</span> Poza tym zbiorem prawdopodobieństwa wynoszą <span class="math inline">\(0\)</span>. Rozkład warunkowy jest więc dwumianowy <span class="math inline">\(\mathrm{Bin}(n,\theta)\)</span>, także dla <span class="math inline">\(n=0\)</span>.</p>
+<p><strong>c.</strong> Wartość oczekiwana rozkładu z punktu <strong>b</strong> wynosi <span class="math inline">\(n\theta\)</span>, zatem <span class="math display">\[
+\mathbb{E}[X_1\mid X]
+=\frac{\lambda_1}{\lambda_1+\lambda_2}\,X.
+\]</span></p>
+</div>
+</div>
+</div></li>
+<li><p>Rzucamy wielokrotnie symetryczną sześcienną kostką. Jaka jest oczekiwana liczba rzutów do chwili, gdy po raz pierwszy otrzymamy dwie szóstki w kolejnych rzutach?</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Niech <span class="math inline">\(a\)</span> oznacza oczekiwaną liczbę pozostałych rzutów, gdy nie mamy jeszcze szóstki bezpośrednio przed następnym rzutem. Niech <span class="math inline">\(b\)</span> oznacza oczekiwaną liczbę pozostałych rzutów, gdy ostatni wynik był szóstką, ale nie otrzymaliśmy jeszcze dwóch kolejnych szóstek. Szukamy <span class="math inline">\(a\)</span>.</p>
+<p>Obie wartości są skończone: gdyby sprawdzać jedynie rozłączne pary rzutów, każda para dawałaby dwie szóstki z prawdopodobieństwem <span class="math inline">\(1/36\)</span>, więc oczekiwany czas takiego czekania wynosiłby <span class="math inline">\(2\cdot36=72\)</span> rzutów. Dopuszczenie wszystkich kolejnych par może ten czas tylko skrócić.</p>
+<p>Warunkując względem następnego rzutu, otrzymujemy <span class="math display">\[
+a=1+\frac56a+\frac16b,\qquad
+b=1+\frac56a.
+\]</span> W pierwszym równaniu szóstka przenosi nas do stanu <span class="math inline">\(b\)</span>, a inny wynik pozostawia w stanie <span class="math inline">\(a\)</span>. W drugim równaniu szóstka kończy oczekiwanie, a inny wynik przenosi do stanu <span class="math inline">\(a\)</span>.</p>
+<p>Pierwsze równanie daje <span class="math inline">\(a=6+b\)</span>. Po podstawieniu drugiego <span class="math display">\[
+a=7+\frac56a,
+\qquad a=42.
+\]</span> Oczekiwana liczba rzutów wynosi <strong>42</strong>.</p>
+</div>
+</div>
+</div></li>
+<li><p>Niech <span class="math inline">\(X\)</span> będzie zmienną losową o rozkładzie symetrycznym, tzn. <span class="math inline">\(\mathbb{P}[X=x]=\mathbb{P}[X=-x]\)</span> dla każdego <span class="math inline">\(x \in \mathbb{R}\)</span>. Niech <span class="math inline">\(\varphi\colon\mathbb{R}\to\mathbb{R}\)</span> będzie funkcją taką, że <span class="math inline">\(\mathbb{E}[|\varphi(X)|]&lt;\infty\)</span>. Udowodnij, że <span class="math display">\[
+\mathbb{E}[\varphi(X)\mid |X|]
+=\frac12\bigl[\varphi(|X|)+\varphi(-|X|)\bigr]
+\]</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Korzystamy z definicji warunkowej wartości oczekiwanej z notatek (<a href="rozklady-warunkowe.html#def-wartosc-oczekiwana-warunkowa-zmienna" class="quarto-xref">Definicja&nbsp;<span>9.4</span></a>). Najpierw dla każdej wartości <span class="math inline">\(r\)</span> takiej, że <span class="math inline">\(\mathbb{P}[|X|=r]&gt;0\)</span>, obliczamy <span class="math display">\[
+m(r)=\mathbb{E}[\varphi(X)\mid |X|=r],
+\]</span> a następnie podstawiamy zmienną <span class="math inline">\(|X|\)</span> do funkcji <span class="math inline">\(m\)</span>.</p>
+<p>Niech <span class="math inline">\(r&gt;0\)</span>. Zdarzenie <span class="math inline">\(\{|X|=r\}\)</span> jest sumą rozłącznych zdarzeń <span class="math inline">\(\{X=r\}\)</span> i <span class="math inline">\(\{X=-r\}\)</span>. Z definicji prawdopodobieństwa warunkowego i z założonej symetrii otrzymujemy <span class="math display">\[
+\mathbb{P}[X=r\mid |X|=r]
+=\frac{\mathbb{P}[X=r]}{\mathbb{P}[X=r]+\mathbb{P}[X=-r]}
+=\frac12.
+\]</span> Tak samo <span class="math inline">\(\mathbb{P}[X=-r\mid |X|=r]=1/2\)</span>. Zatem <span class="math display">\[
+\begin{aligned}
+m(r)
+&amp;=\mathbb{E}[\varphi(X)\mid |X|=r]\\
+&amp;=\sum_{x\in\{r,-r\}}\varphi(x)\,\mathbb{P}[X=x\mid |X|=r]\\
+&amp;=\varphi(r)\,\mathbb{P}[X=r\mid |X|=r]
++\varphi(-r)\,\mathbb{P}[X=-r\mid |X|=r]\\
+&amp;=\varphi(r)\cdot\frac12+\varphi(-r)\cdot\frac12\\
+&amp;=\frac12\bigl[\varphi(r)+\varphi(-r)\bigr].
+\end{aligned}
+\]</span></p>
+<p>Jeżeli <span class="math inline">\(\mathbb{P}[|X|=0]&gt;0\)</span>, to pod warunkiem <span class="math inline">\(|X|=0\)</span> mamy <span class="math inline">\(X=0\)</span> z prawdopodobieństwem <span class="math inline">\(1\)</span>. Wtedy <span class="math display">\[
+m(0)=\varphi(0)
+=\frac12\bigl[\varphi(0)+\varphi(-0)\bigr],
+\]</span> więc ten sam wzór obejmuje również <span class="math inline">\(r=0\)</span>.</p>
+<p>Na koniec, zgodnie z definicją, otrzymujemy z prawdopodobieństwem <span class="math inline">\(1\)</span> <span class="math display">\[
+\mathbb{E}[\varphi(X)\mid |X|]
+=m(|X|)=\frac12\bigl[\varphi(|X|)+\varphi(-|X|)\bigr].
+\]</span></p>
+</div>
+</div>
+</div></li>
 </ol>
 </section>
 <section id="zadania-kartkówkowe" class="level2 unnumbered">
@@ -373,7 +574,37 @@ Y=\min_{1\leq i\leq n}X_i.
 <ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X\mid X\geq 1]\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X\mid Y]\)</span>.</li>
-</ol></li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Dwie wylosowane kule tworzą każdą z <span class="math inline">\(\binom52=10\)</span> nieuporządkowanych par z takim samym prawdopodobieństwem. Zatem <span class="math display">\[
+\mathbb{P}[X=0]=\frac1{10},\qquad
+\mathbb{P}[X=1]=\frac{3\cdot2}{10}=\frac35,\qquad
+\mathbb{P}[X=2]=\frac{\binom32}{10}=\frac3{10}.
+\]</span> Wobec tego <span class="math display">\[
+\mathbb{E}[X\mid X\geq1]
+=\frac{1\cdot\frac35+2\cdot\frac3{10}}{\frac9{10}}
+=\frac43.
+\]</span></p>
+<p><strong>b.</strong> Jeżeli <span class="math inline">\(Y=1\)</span>, po pierwszej czerwonej kuli zostają dwie czerwone wśród czterech kul. Jeżeli <span class="math inline">\(Y=0\)</span>, zostają trzy czerwone wśród czterech kul. Stąd <span class="math display">\[
+\mathbb{E}[X\mid Y=1]=1+\frac24=\frac32,\qquad
+\mathbb{E}[X\mid Y=0]=\frac34.
+\]</span> Oba przypadki zapisujemy jako <span class="math display">\[
+\mathbb{E}[X\mid Y]=\frac34+\frac34Y.
+\]</span></p>
+</div>
+</div>
+</div></li>
 <li><p>Wektor losowy <span class="math inline">\((X,Y)\)</span> ma rozkład łączny podany w tabeli.</p>
 <table class="caption-top table">
 <thead>
@@ -403,12 +634,75 @@ Y=\min_{1\leq i\leq n}X_i.
 <ol type="a">
 <li><span class="math inline">\(\mathbb{E}[X\mid X+Y=2]\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[X\mid Y]\)</span>.</li>
-</ol></li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Zdarzenie <span class="math inline">\(X+Y=2\)</span> składa się z par <span class="math inline">\((X,Y)=(2,0)\)</span> oraz <span class="math inline">\((1,1)\)</span>, których prawdopodobieństwa wynoszą <span class="math inline">\(3/12\)</span> i <span class="math inline">\(2/12\)</span>. Zatem <span class="math display">\[
+\mathbb{E}[X\mid X+Y=2]
+=\frac{2\cdot\frac3{12}+1\cdot\frac2{12}}{\frac3{12}+\frac2{12}}
+=\frac85.
+\]</span></p>
+<p><strong>b.</strong> Suma każdego wiersza tabeli wynosi <span class="math inline">\(1/2\)</span>, więc <span class="math inline">\(\mathbb{P}[Y=0]=\mathbb{P}[Y=1]=1/2\)</span>. Stąd <span class="math display">\[
+\mathbb{E}[X\mid Y=0]
+=\frac{0\cdot\frac1{12}+1\cdot\frac2{12}+2\cdot\frac3{12}}{1/2}
+=\frac43,
+\]</span> <span class="math display">\[
+\mathbb{E}[X\mid Y=1]
+=\frac{0\cdot\frac3{12}+1\cdot\frac2{12}+2\cdot\frac1{12}}{1/2}
+=\frac23.
+\]</span> Ostatecznie <span class="math display">\[
+\mathbb{E}[X\mid Y]=\frac43-\frac23Y.
+\]</span></p>
+</div>
+</div>
+</div></li>
 <li><p>Niech <span class="math inline">\(X\)</span> i <span class="math inline">\(Y\)</span> będą niezależnymi zmiennymi losowymi o rozkładzie jednostajnym na zbiorze <span class="math inline">\(\{1,2,3,4\}\)</span>. Niech <span class="math inline">\(Z=|X-Y|\)</span>. Oblicz</p>
 <ol type="a">
 <li><span class="math inline">\(\mathbb{E}[Z\mid X+Y=5]\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}[Z\mid Y]\)</span>.</li>
-</ol></li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Rozwiązanie">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Rozwiązanie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>a.</strong> Pod warunkiem <span class="math inline">\(X+Y=5\)</span> możliwe są cztery jednakowo prawdopodobne pary <span class="math inline">\((1,4),(2,3),(3,2),(4,1)\)</span>. Wartości <span class="math inline">\(Z\)</span> wynoszą odpowiednio <span class="math inline">\(3,1,1,3\)</span>, zatem <span class="math display">\[
+\mathbb{E}[Z\mid X+Y=5]=\frac{3+1+1+3}{4}=2.
+\]</span></p>
+<p><strong>b.</strong> Z niezależności dla każdego <span class="math inline">\(y\in\{1,2,3,4\}\)</span> mamy <span class="math display">\[
+\begin{aligned}
+\mathbb{E}[Z\mid Y=y]
+&amp;=\frac14\sum_{x=1}^4|x-y|\\
+&amp;=\frac14\left(\frac{y(y-1)}2+\frac{(4-y)(5-y)}2\right)
+=\frac{y^2-5y+10}{4}.
+\end{aligned}
+\]</span> Zatem <span class="math display">\[
+\mathbb{E}[Z\mid Y]=\frac{Y^2-5Y+10}{4}
+=\begin{cases}
+\frac32,&amp;Y\in\{1,4\},\\
+1,&amp;Y\in\{2,3\}.
+\end{cases}
+\]</span></p>
+</div>
+</div>
+</div></li>
 </ol>
 
 
@@ -822,6 +1116,9 @@ Y=\min_{1\leq i\leq n}X_i.
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./lista9.html" class="pagination-link" aria-label="Lista 9. Nierówności">
+        <span class="nav-page-text">Lista 9. Nierówności</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

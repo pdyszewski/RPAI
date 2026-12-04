@@ -1,0 +1,233 @@
+<div id="grafy-losowe-demo">
+  <h2>Graf losowy Erdősa–Rényiego</h2>
+  <div class="viz-controls">
+    <label class="form-label" for="grafy-losowe-p">
+      <span>Prawdopodobieństwo krawędzi <i>p</i></span>
+      <output id="grafy-losowe-p-value" class="tabular-nums" for="grafy-losowe-p">0,0040</output>
+      <input id="grafy-losowe-p" class="form-range" type="range" min="0" max="1000" step="1" value="159" aria-describedby="grafy-losowe-scale">
+      <span class="graph-ticks text-small text-muted" aria-hidden="true">
+        <span style="left:0%">0</span>
+        <span style="left:21.5443%">0,01</span>
+        <span style="left:46.4159%">0,1</span>
+        <span style="left:100%">1</span>
+      </span>
+      <span id="grafy-losowe-scale" class="sr-only">Skala nieliniowa ułatwia dokładne ustawianie małych prawdopodobieństw. Strzałki zmieniają wartość, Home ustawia zero, a End jeden.</span>
+    </label>
+  </div>
+  <div class="graph-readout text-small" role="status" aria-live="polite" aria-atomic="true">
+    <span>Wierzchołki: <span class="tabular-nums">500</span></span>
+    <span>Krawędzie: <span id="grafy-losowe-edges" class="tabular-nums">—</span></span>
+    <span>Średni stopień: <span id="grafy-losowe-degree" class="tabular-nums">—</span></span>
+  </div>
+  <canvas id="grafy-losowe-canvas" role="img" aria-label="Graf losowy na 500 wierzchołkach. Suwak zmienia prawdopodobieństwo wystąpienia każdej krawędzi.">Graf losowy na 500 wierzchołkach. Liczba krawędzi i średni stopień są podane powyżej.</canvas>
+</div>
+<style>
+  #grafy-losowe-demo { display: flex; flex-direction: column; gap: calc(var(--font-size-base) * 0.75); }
+  #grafy-losowe-demo h2 { margin-right: 90px; }
+  #grafy-losowe-demo .graph-ticks { grid-column: 1 / -1; position: relative; display: block; height: calc(var(--font-size-base) * 1.25); margin-inline: 8px; }
+  #grafy-losowe-demo .graph-ticks span { position: absolute; transform: translateX(-50%); }
+  #grafy-losowe-demo .graph-ticks span:first-child { transform: none; }
+  #grafy-losowe-demo .graph-ticks span:last-child { transform: translateX(-100%); }
+  #grafy-losowe-demo .graph-readout { display: flex; flex-wrap: wrap; column-gap: calc(var(--font-size-base) * 1.25); row-gap: calc(var(--font-size-base) * 0.25); }
+  #grafy-losowe-canvas { display: block; width: 100%; aspect-ratio: 1.5; }
+</style>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('grafy-losowe-demo');
+  const slider = root.querySelector('#grafy-losowe-p');
+  const output = root.querySelector('#grafy-losowe-p-value');
+  const edgeCount = root.querySelector('#grafy-losowe-edges');
+  const degree = root.querySelector('#grafy-losowe-degree');
+  const canvas = root.querySelector('#grafy-losowe-canvas');
+  const context = canvas.getContext('2d');
+  const N = 500;
+  const seed = 20261201;
+  let state = seed >>> 0;
+  function random() {
+    state += 0x6D2B79F5;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  const positions = [];
+  for (let i = 0; i < N; i++) {
+    let x, y, valid;
+    do {
+      x = 2 * random() - 1;
+      y = 2 * random() - 1;
+      valid = x * x + y * y < 1;
+      if (valid) {
+        for (const point of positions) {
+          if ((point.x - x) ** 2 + (point.y - y) ** 2 < 0.044 ** 2) {
+            valid = false;
+            break;
+          }
+        }
+      }
+    } while (!valid);
+    positions.push({ x, y });
+  }
+
+  // A fixed independent uniform threshold for every unordered pair couples all G(n,p).
+  // Moving the slider never resamples positions or thresholds.
+  const edges = [];
+  for (let i = 0; i < N; i++) {
+    for (let j = i + 1; j < N; j++) {
+      edges.push({ i, j, threshold: random() });
+    }
+  }
+  edges.sort((a, b) => a.threshold - b.threshold);
+
+  function pFromControl(value) { return (Number(value) / 1000) ** 3; }
+  function controlFromP(p) { return Math.round(1000 * Math.cbrt(p)); }
+  function countEdges(p) {
+    let lo = 0;
+    let hi = edges.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (edges[mid].threshold < p) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+  function restore(saved) {
+    const p = saved?.modelContent?.p;
+    if (typeof p === 'number' && Number.isFinite(p) && p >= 0 && p <= 1) {
+      slider.value = String(controlFromP(p));
+    }
+  }
+  restore(window.openai?.widgetState);
+
+  const number = new Intl.NumberFormat('pl-PL');
+  const decimal = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function formatP(p) {
+    if (p === 0 || p === 1) return String(p);
+    return new Intl.NumberFormat('pl-PL', {
+      minimumFractionDigits: p < 0.0001 ? 7 : 4,
+      maximumFractionDigits: p < 0.0001 ? 9 : 4
+    }).format(p);
+  }
+
+  const probe = document.createElement('span');
+  probe.hidden = true;
+  root.appendChild(probe);
+  function resolvedColor(token) {
+    probe.style.color = `var(${token})`;
+    return getComputedStyle(probe).color;
+  }
+  let palette;
+  function readPalette() {
+    palette = {
+      vertex: resolvedColor('--viz-series-1'),
+      edge: resolvedColor('--foreground')
+    };
+  }
+  readPalette();
+
+  let width = 0;
+  let height = 0;
+  let frame = null;
+  let announceTimer = null;
+  let pixelPositions = [];
+  function resize() {
+    width = Math.max(1, canvas.getBoundingClientRect().width);
+    height = width / 1.5;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const inset = Math.max(6, width * 0.015);
+    pixelPositions = positions.map(point => ({
+      x: width / 2 + point.x * (width / 2 - inset),
+      y: height / 2 + point.y * (height / 2 - inset)
+    }));
+    scheduleDraw();
+  }
+
+  function updateReadout(p, m, immediate) {
+    output.value = formatP(p);
+    slider.setAttribute('aria-valuetext', `p równe ${formatP(p)}`);
+    clearTimeout(announceTimer);
+    const announce = () => {
+      edgeCount.textContent = number.format(m);
+      degree.textContent = decimal.format(2 * m / N);
+      canvas.setAttribute('aria-label', `Graf losowy na ${N} wierzchołkach. p równe ${formatP(p)}. ${number.format(m)} krawędzi. Średni stopień ${decimal.format(2 * m / N)}.`);
+    };
+    if (immediate) announce();
+    else announceTimer = setTimeout(announce, 140);
+  }
+
+  function draw() {
+    frame = null;
+    const p = pFromControl(slider.value);
+    const m = countEdges(p);
+    context.clearRect(0, 0, width, height);
+    context.strokeStyle = palette.edge;
+    context.lineWidth = Math.max(0.45, Math.min(0.8, width / 900));
+    context.globalAlpha = Math.max(0.014, Math.min(0.17, 0.17 * Math.sqrt(1400 / Math.max(m, 1400))));
+    // Small batches keep intersecting edges visible even in dense graphs.
+    for (let start = 0; start < m; start += 192) {
+      context.beginPath();
+      const end = Math.min(m, start + 192);
+      for (let k = start; k < end; k++) {
+        const edge = edges[k];
+        const from = pixelPositions[edge.i];
+        const to = pixelPositions[edge.j];
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+      }
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+    context.fillStyle = palette.vertex;
+    const radius = Math.max(1.25, Math.min(2.45, width / 270));
+    context.beginPath();
+    for (const point of pixelPositions) {
+      context.moveTo(point.x + radius, point.y);
+      context.arc(point.x, point.y, radius, 0, Math.PI * 2);
+    }
+    context.fill();
+  }
+
+  function scheduleDraw() {
+    if (frame === null) frame = requestAnimationFrame(draw);
+  }
+  function update(immediate) {
+    const p = pFromControl(slider.value);
+    updateReadout(p, countEdges(p), immediate);
+    scheduleDraw();
+  }
+  function save() {
+    const p = pFromControl(slider.value);
+    const m = countEdges(p);
+    if (window.openai?.setWidgetState) {
+      window.openai.setWidgetState({
+        modelContent: { model: 'Erdos-Renyi G(n,p)', n: N, p, edges: m, averageDegree: 2 * m / N, seed },
+        privateContent: null
+      }).catch(() => {});
+    }
+  }
+  slider.addEventListener('input', () => update(false));
+  slider.addEventListener('change', () => { update(true); save(); });
+  window.addEventListener('openai:set_globals', event => {
+    const globals = event.detail?.globals;
+    if (globals && Object.prototype.hasOwnProperty.call(globals, 'widgetState')) {
+      restore(globals.widgetState);
+      update(true);
+    }
+    readPalette();
+    scheduleDraw();
+  });
+  new ResizeObserver(resize).observe(canvas);
+  new MutationObserver(() => { readPalette(); scheduleDraw(); }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class', 'style', 'data-theme', 'data-color-scheme']
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readPalette(); scheduleDraw(); });
+  update(true);
+  resize();
+})();
+</script>

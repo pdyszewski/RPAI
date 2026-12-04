@@ -1,0 +1,322 @@
+# Słabe prawo wielkich liczb {#sec-spwl}
+
+Przypomnijmy przykład niezależnych rzutów symetryczną monetą.
+Niech $X_j=1$, jeśli w $j$-tym rzucie wypada orzeł, oraz $X_j=0$
+w przeciwnym razie. Wówczas
+$$
+S_n=X_1+\cdots+X_n
+$$
+oznacza liczbę orłów w pierwszych $n$ rzutach, a $S_n/n$ jest
+częstością orłów.
+
+Mamy $\mathbb{E}[X_j]=1/2$ i $\mathbb{V}ar[X_j]=1/4$.
+Z niezależności rzutów wynika więc
+$$
+\mathbb{E}\left[\frac{S_n}{n}\right]=\frac12,
+\qquad
+\mathbb{V}ar\left[\frac{S_n}{n}\right]
+=\frac1{n^2}\sum_{j=1}^n\mathbb{V}ar[X_j]
+=\frac1{4n}.
+$$
+Z nierówności Czebyszewa (@eq-nierownosc-czebyszewa) otrzymujemy
+dla każdego ustalonego $\varepsilon>0$
+$$
+\mathbb{P}\left[\left|\frac{S_n}{n}-\frac12\right|>\varepsilon\right]
+\leq\frac{1}{4n\varepsilon^2}
+\longrightarrow0\qquad\text{przy }n\to\infty.
+$$
+
+Słownie: dla każdej ustalonej z góry dokładności $\varepsilon>0$,
+przy dużych $n$, z prawdopodobieństwem bliskim $1$, częstość orłów
+$S_n/n$ jest bliska $1/2$ z tą dokładnością, czyli różni się od $1/2$
+o nie więcej niż $\varepsilon$.
+
+::: {#thm-spwl name="Słabe prawo wielkich liczb (SPWL)"}
+
+Niech $X_1,X_2,\ldots$ będą zmiennymi losowymi takimi, że
+$\mathbb{E}[X_j^2]<\infty$ dla każdego $j$. Załóżmy, że zmienne
+są parami nieskorelowane, czyli $\operatorname{Cov}[X_i,X_j]=0$
+dla $i\ne j$, oraz mają wspólnie ograniczone wariancje:
+$$
+C=\sup_{j\geq1}\mathbb{V}ar[X_j]<\infty.
+$$
+Oznaczmy $S_n=X_1+\cdots+X_n$. Wtedy dla każdego ustalonego
+$\varepsilon>0$
+$$
+\lim_{n\to\infty}
+\mathbb{P}\left[
+\left|\frac{S_n-\mathbb{E}[S_n]}{n}\right|\geq\varepsilon
+\right]=0.
+$$
+W szczególności, jeżeli wszystkie zmienne mają tę samą wartość
+oczekiwaną $m=\mathbb{E}[X_1]$, to
+$$
+\lim_{n\to\infty}
+\mathbb{P}\left[\left|\frac{S_n}{n}-m\right|\geq\varepsilon\right]=0.
+$$
+
+:::
+
+::: {.proof}
+
+Oznaczmy $T_n=(S_n-\mathbb{E}[S_n])/n$. Mamy $\mathbb{E}[T_n]=0$.
+Ponieważ kowariancje różnych składników są równe zeru, ze wzoru
+na wariancję sumy (@thm-wariancja-sumy) otrzymujemy
+$$
+\begin{aligned}
+\mathbb{V}ar[T_n]
+&=\frac1{n^2}\mathbb{V}ar[S_n]
+=\frac1{n^2}\sum_{j=1}^n\mathbb{V}ar[X_j]\\
+&\leq\frac{nC}{n^2}=\frac Cn.
+\end{aligned}
+$$
+Z nierówności Czebyszewa wynika więc
+$$
+\mathbb{P}[|T_n|\geq\varepsilon]
+\leq\frac{\mathbb{V}ar[T_n]}{\varepsilon^2}
+\leq\frac{C}{n\varepsilon^2}\longrightarrow0.
+$$
+Jeżeli $\mathbb{E}[X_j]=m$ dla wszystkich $j$, to
+$\mathbb{E}[S_n]=nm$ i $T_n=S_n/n-m$, co daje ostatnie stwierdzenie.
+
+:::
+
+Równoważnie, dla każdej ustalonej z góry dokładności
+$\varepsilon>0$ prawdopodobieństwo, że odchylenie średniej
+$S_n/n$ od $\mathbb{E}[S_n]/n$ jest **mniejsze** niż $\varepsilon$,
+dąży do $1$.
+
+::: {#exm-spwl-kostka name="Niezależne rzuty symetryczną kostką"}
+
+Rzucamy niezależnie symetryczną sześcienną kostką. Niech $X_j$
+oznacza liczbę oczek w $j$-tym rzucie, a $S_n=X_1+\cdots+X_n$ ich
+sumę w pierwszych $n$ rzutach. Dla każdej zmiennej $X_j$ mamy
+$$
+\mathbb{E}[X_j]=\frac{1+2+3+4+5+6}{6}=\frac72
+$$
+oraz
+$$
+\mathbb{V}ar[X_j]
+=\frac{1^2+2^2+3^2+4^2+5^2+6^2}{6}-\left(\frac72\right)^2
+=\frac{35}{12}.
+$$
+Niezależność zapewnia brak korelacji między różnymi rzutami,
+a wariancje są ograniczone przez wspólną stałą $35/12$.
+Założenia słabego prawa wielkich liczb (@thm-spwl) są więc spełnione.
+Dla każdego ustalonego $\varepsilon>0$ otrzymujemy
+$$
+\mathbb{P}\left[\left|\frac{S_n}{n}-\frac72\right|\geq\varepsilon\right]
+\leq\frac{35}{12n\varepsilon^2}\longrightarrow0.
+$$
+Słownie: dla dużych $n$, z prawdopodobieństwem bliskim $1$, średnia
+liczba oczek jest bliska $3.5$ z dowolną ustaloną z góry dokładnością.
+
+:::
+
+## Zastosowanie: kompresja danych
+
+### Kodowanie pojedynczych symboli
+
+Załóżmy, że wiadomości są zbudowane z symboli należących do alfabetu
+$$
+\mathcal{A}=\{a,b,c,d,e,f,g,h\}.
+$$
+Każdy symbol możemy zakodować za pomocą trzech bitów:
+
+| $x$ | $a$ | $b$ | $c$ | $d$ | $e$ | $f$ | $g$ | $h$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $c(x)$ | `000` | `001` | `010` | `011` | `100` | `101` | `110` | `111` |
+
+W ten sposób wiadomość złożona z $N$ symboli zajmuje $3N$ bitów.
+Przypuśćmy jednak, że symbole nie pojawiają się jednakowo często,
+lecz mają następujące prawdopodobieństwa:
+
+| $x$ | $a$ | $b$ | $c$ | $d$ | $e$ | $f$ | $g$ | $h$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $p_x$ | $1/4$ | $1/4$ | $1/4$ | $3/16$ | $1/64$ | $1/64$ | $1/64$ | $1/64$ |
+
+Symbole $a,b,c,d$ występują łącznie z prawdopodobieństwem
+$$
+\frac14+\frac14+\frac14+\frac3{16}=\frac{15}{16}.
+$$
+Jeśli dopuszczamy możliwość niepowodzenia, możemy przeznaczyć
+dwa bity na symbol i kodować tylko te cztery najczęstsze symbole:
+
+| $x$ | $a$ | $b$ | $c$ | $d$ | $e$ | $f$ | $g$ | $h$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $c(x)$ | `00` | `01` | `10` | `11` | - | - | - | - |
+
+Dla wiadomości jednosymbolowej kodowanie powiedzie się
+z prawdopodobieństwem $15/16$. Jednak dla $N$ niezależnych symboli
+wszystkie musiałyby należeć do $\{a,b,c,d\}$, więc
+$$
+\mathbb{P}[\text{poprawne zakodowanie całej wiadomości}]
+=\left(\frac{15}{16}\right)^N\longrightarrow0.
+$$
+Przy długich wiadomościach zastosujemy inną metodę: będziemy
+kodować całe bloki symboli, wykorzystując ich typowe zachowanie.
+
+### Długie wiadomości i entropia
+
+Niech teraz $\mathcal{A}=\{1,\ldots,M\}$, gdzie $M\geq2$.
+Symbol w $j$-tym miejscu wiadomości oznaczmy przez $X_j$.
+Zakładamy, że $X_1,X_2,\ldots$ są niezależne i mają ten sam rozkład
+$$
+\mathbb{P}[X_j=k]=p_k,\qquad k=1,\ldots,M.
+$$
+Pomijamy symbole o prawdopodobieństwie $0$, zatem możemy przyjąć
+$p_k>0$ dla każdego $k$ oraz $\sum_{k=1}^M p_k=1$.
+
+Wiadomość długości $N$ jest wektorem
+$\vec X_N=(X_1,\ldots,X_N)$. Dla konkretnej wiadomości
+$\vec a=(a_1,\ldots,a_N)$ niezależność daje
+$$
+P(\vec a):=\mathbb{P}[\vec X_N=\vec a]
+=\prod_{j=1}^N p_{a_j}.
+$$
+Wszystkich możliwych wiadomości jest $M^N$. Aby każdą z nich
+zakodować innym ciągiem bitów o tej samej długości, potrzeba
+$\lceil N\log_2 M\rceil$ bitów. Zobaczymy, jak skrócić zapis,
+dopuszczając niepowodzenie na zbiorze wiadomości, którego
+prawdopodobieństwo dąży do zera.
+
+::: {#def-entropia-dyskretna}
+
+**Entropią** rozkładu $(p_1,\ldots,p_M)$ nazywamy liczbę
+$$
+H=\sum_{k=1}^M p_k\log_2\frac1{p_k}.
+$$
+Logarytm o podstawie $2$ odpowiada mierzeniu informacji w bitach.
+
+:::
+
+Wprowadźmy zmienne losowe
+$$
+Y_j=\log_2\frac1{p_{X_j}}.
+$$
+Są one niezależne i mają ten sam rozkład, a ich wartość oczekiwana
+wynosi
+$$
+\mathbb{E}[Y_j]
+=\sum_{k=1}^M p_k\log_2\frac1{p_k}=H.
+$$
+Każda zmienna $Y_j$ przyjmuje tylko skończenie wiele wartości,
+więc jej wariancja jest skończona. Możemy zatem zastosować SPWL
+(@thm-spwl). Dla każdego ustalonego $\varepsilon>0$ mamy
+$$
+\mathbb{P}\left[
+\left|\frac1N\sum_{j=1}^N Y_j-H\right|\geq\varepsilon
+\right]\longrightarrow0.
+$$
+Z drugiej strony
+$$
+\frac1N\sum_{j=1}^N Y_j
+=\frac1N\log_2\frac1{p_{X_1}\cdots p_{X_N}}
+=\frac1N\log_2\frac1{P(\vec X_N)}.
+$$
+Właśnie ta średnia pozwoli wyróżnić wiadomości typowe.
+
+### Wiadomości typowe
+
+Dla $\varepsilon>0$ definiujemy
+$$
+T_{N,\varepsilon}
+=\left\{\vec a\in\mathcal{A}^N:
+\left|\frac1N\log_2\frac1{P(\vec a)}-H\right|<\varepsilon\right\}.
+$$
+Wiadomość należy do tego zbioru wtedy i tylko wtedy, gdy
+$$
+2^{-N(H+\varepsilon)}<P(\vec a)<2^{-N(H-\varepsilon)}.
+$$
+Z zastosowanego przed chwilą SPWL wynika
+$$
+\mathbb{P}[\vec X_N\in T_{N,\varepsilon}]\longrightarrow1.
+$$ {#eq-spwl-wiadomosci-typowe}
+Dokładniej, oszacowanie z dowodu twierdzenia daje
+$$
+\mathbb{P}[\vec X_N\notin T_{N,\varepsilon}]
+\leq\frac{\mathbb{V}ar[Y_1]}{N\varepsilon^2}\longrightarrow0.
+$$
+Z prawdopodobieństwem bliskim $1$ długa wiadomość należy więc
+do zbioru $T_{N,\varepsilon}$.
+
+### Kodowanie wiadomości typowych
+
+Policzmy, jak duży może być zbiór wiadomości typowych. Każda z nich
+ma prawdopodobieństwo większe niż $2^{-N(H+\varepsilon)}$, zatem
+$$
+1\geq\sum_{\vec a\in T_{N,\varepsilon}}P(\vec a)
+\geq |T_{N,\varepsilon}|\,2^{-N(H+\varepsilon)}.
+$$
+Stąd
+$$
+|T_{N,\varepsilon}|\leq2^{N(H+\varepsilon)}.
+$$
+Możemy ponumerować wiadomości typowe i zapisywać ich numery
+za pomocą ciągów o wspólnej długości
+$$
+L_N=\left\lceil N(H+\varepsilon)\right\rceil
+$$
+bitów. Nadawca i odbiorca znają sposób numerowania, więc z numeru
+można jednoznacznie odtworzyć typową wiadomość. Wiadomości nietypowe
+traktujemy jako niepowodzenie kodowania. Jego prawdopodobieństwo
+dąży do zera na mocy (@eq-spwl-wiadomosci-typowe).
+
+### Entropia a długość kodu
+
+Funkcja $x\mapsto-\log_2 x$ jest ściśle wypukła na $(0,\infty)$.
+Z nierówności Jensena (@eq-jensen), zastosowanej do $1/p_{X_1}$,
+otrzymujemy
+$$
+\begin{aligned}
+H
+&=\mathbb{E}\left[\log_2\frac1{p_{X_1}}\right]\\
+&\leq\log_2\mathbb{E}\left[\frac1{p_{X_1}}\right]
+=\log_2\left(\sum_{k=1}^M p_k\frac1{p_k}\right)
+=\log_2 M.
+\end{aligned}
+$$
+Równość zachodzi dokładnie dla rozkładu jednostajnego,
+czyli gdy $p_k=1/M$ dla każdego $k$. Jeżeli rozkład nie jest
+jednostajny, możemy wybrać $\varepsilon>0$ tak, aby
+$H+\varepsilon<\log_2 M$. Wtedy dla dostatecznie dużego $N$
+$$
+\frac{L_N}{N}\leq H+\varepsilon+\frac1N<\log_2 M.
+$$
+Otrzymujemy zatem krótszy zapis niż przy kodowaniu wszystkich
+$M^N$ wiadomości, a prawdopodobieństwo niepowodzenia dąży do zera.
+
+Dla rozkładu z początkowej tabeli mamy
+$$
+H=\frac34\cdot2+\frac3{16}\log_2\frac{16}{3}
+  +4\cdot\frac1{64}\cdot6
+\approx2.328<3.
+$$
+Przy kodowaniu długich bloków możemy więc zejść z $3$ bitów na symbol
+do liczby dowolnie bliskiej $H$ od góry, zachowując prawdopodobieństwo
+poprawnego odczytania bliskie $1$.
+
+### Optymalność granicy wyznaczonej przez entropię
+
+Ustalmy $0<\varepsilon<H$ i spróbujmy kodować wiadomości długości $N$
+za pomocą co najwyżej $N(H-\varepsilon)$ bitów, używając dla każdej
+wiadomości tej samej liczby bitów. Taki kod może poprawnie odtworzyć
+co najwyżej $2^{N(H-\varepsilon)}$ różnych wiadomości: każdemu
+ciągowi bitów odbiorca może przypisać tylko jedną wiadomość.
+
+Niech $D_N$ będzie zbiorem wiadomości odczytywanych poprawnie.
+W zbiorze $T_{N,\varepsilon/2}$ każda wiadomość ma prawdopodobieństwo
+nie większe niż $2^{-N(H-\varepsilon/2)}$. Zatem
+$$
+\begin{aligned}
+\mathbb{P}[\vec X_N\in D_N]
+&\leq\mathbb{P}[\vec X_N\notin T_{N,\varepsilon/2}]
+ +\sum_{\vec a\in D_N\cap T_{N,\varepsilon/2}}P(\vec a)\\
+&\leq\mathbb{P}[\vec X_N\notin T_{N,\varepsilon/2}]
+ +2^{N(H-\varepsilon)}2^{-N(H-\varepsilon/2)}\\
+&=\mathbb{P}[\vec X_N\notin T_{N,\varepsilon/2}]
+ +2^{-N\varepsilon/2}\longrightarrow0.
+\end{aligned}
+$$
+Entropia $H$ wyznacza więc graniczną liczbę bitów na symbol
+dla kodowania długich bloków z prawdopodobieństwem błędu dążącym do zera.

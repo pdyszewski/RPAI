@@ -1,0 +1,130 @@
+# Lista 9. Nierówności {-}
+
+Na ćwiczenia 10.12.2026
+
+## Zadania na ćwiczenia
+
+1. Rzucamy niezależnie $100$ razy symetryczną sześcienną kostką.
+   Niech $X$ oznacza sumę oczek ze wszystkich $100$ rzutów.
+   Korzystając z nierówności Czebyszewa, oszacuj z góry prawdopodobieństwo
+   $$
+   \mathbb{P}[|X-350|\geq50].
+   $$
+
+2. Pokaż, że nierówność Czebyszewa jest ostra: dla dowolnej dodatniej
+   liczby całkowitej $k$ podaj przykład nieujemnej zmiennej losowej $X$
+   o skończonej dodatniej wartości oczekiwanej, takiej że
+   $$
+   \mathbb{P}[X\geq k\mathbb{E}[X]]=\frac1k.
+   $$
+
+3. Niech $n,m$ będą dodatnimi liczbami całkowitymi oraz $p\in(0,1)$.
+
+   a. Niech $X$ ma rozkład $\mathrm{Bin}(n,p)$. Wyznacz funkcję
+      generującą momenty $M_X(\beta)$ zmiennej $X$.
+   b. Niech $X$ ma rozkład $\mathrm{Bin}(n,p)$. Korzystając z funkcji
+      generującej momenty wyznaczonej w punkcie **a**, oblicz
+      $\mathbb{E}[X^3]$.
+   c. Niech $X$ i $Y$ będą niezależnymi zmiennymi losowymi o rozkładach
+      odpowiednio $\mathrm{Bin}(n,p)$ i $\mathrm{Bin}(m,p)$.
+      Korzystając z punktu **a**, wyznacz funkcję generującą momenty
+      zmiennej $X+Y$.
+   d. Co na podstawie postaci otrzymanej funkcji generującej momenty
+      można powiedzieć o rozkładzie zmiennej $X+Y$?
+
+4. Rozważmy deterministyczny algorytm, którego wejściem jest ciąg
+   $x\in\{0,1\}^n$. Niech $T(x)$ oznacza liczbę kroków wykonywanych
+   przez algorytm na wejściu $x$. Losujemy wejście $U$ jednostajnie
+   spośród wszystkich $2^n$ ciągów długości $n$. Wiadomo, że
+   $$
+   \mathbb{E}[T(U)]\leq Cn^2,
+   $$
+   gdzie $C>0$ jest stałą niezależną od $n$.
+
+   Czas działania w najgorszym przypadku to największy czas działania
+   spośród wszystkich wejść długości $n$:
+   $$
+   T_{\max}(n)=\max_{x\in\{0,1\}^n}T(x).
+   $$
+   Korzystając z nierówności Markowa, oszacuj z góry $T_{\max}(n)$
+   w zależności od $C$ i $n$.
+
+5. Niech $X$ będzie zmienną losową o rozkładzie Poissona z parametrem
+   $\lambda>0$. Uzasadnij, że dla każdego $a>\lambda$ zachodzi nierówność
+   $$
+   \mathbb{P}[X\geq a]
+   \leq\exp\left[-a\log\frac a\lambda+a-\lambda\right].
+   $$
+
+6. Włącz komputer. Oblicz bezpośrednio prawdopodobieństwo otrzymania
+   co najmniej $55$ orłów w $100$ niezależnych rzutach symetryczną monetą.
+   Wyznacz także górne oszacowania tego prawdopodobieństwa za pomocą
+   nierówności Chernoffa i Hoeffdinga. Porównaj numerycznie oba
+   oszacowania ze sobą oraz z dokładnym prawdopodobieństwem.
+   Wykonaj analogiczne obliczenia dla co najmniej $550$ orłów
+   w $1000$ rzutach.
+
+7. Włącz komputer. Planujemy przeprowadzić sondaż, aby ustalić odsetek
+   osób w danej społeczności, które chcą odwołania prezydenta. Zakładamy, że każda
+   osoba odpowiada „tak” lub „nie”. Niech $p\in(0,1)$ oznacza rzeczywisty
+   odsetek zwolenników odwołania prezydenta. Chcemy znaleźć oszacowanie
+   $X$ parametru $p$ takie, że
+   $$
+   \mathbb{P}[|X-p|\leq\varepsilon p]>1-\delta
+   $$
+   dla zadanych $\varepsilon,\delta\in(0,1)$.
+
+   Pytamy $N$ osób wybranych niezależnie i jednostajnie losowo z tej
+   społeczności, a za $X$ przyjmujemy odsetek odpowiedzi „tak” w próbie.
+   Jak duże powinno być $N$, aby powyższy warunek był spełniony?
+   Korzystając z nierówności Chernoffa oraz Hoeffdinga, wyznacz dwa
+   wystarczające warunki na $N$ w zależności od $p$, $\varepsilon$ i $\delta$.
+
+   Dla obu oszacowań oblicz wystarczającą liczebność próby dla $\varepsilon=0{,}1$
+   i $\delta=0{,}05$, jeżeli wiadomo jedynie, że $p\in[0{,}2,0{,}8]$.
+   Porównaj numerycznie otrzymane liczebności próby.
+
+8. Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi
+   o rozkładzie Bernoulliego z parametrem $1/2$ i niech
+   $S_n=X_1+\cdots+X_n$. Dla $t\in(0,1/2)$ porównamy oszacowania
+   prawdopodobieństwa
+   $$
+   \mathbb{P}\left[S_n-\frac n2\geq nt\right].
+   $$
+   Przez $C_n(t)$ oznaczmy górne oszacowanie otrzymane z nierówności
+   Chernoffa po dokładnej minimalizacji po parametrze $\beta>0$,
+   a przez $H_n(t)$ jednostronne oszacowanie Hoeffdinga wyprowadzone
+   w dowodzie w notatkach. Zauważ, że z dowodu nierówności Hoeffdinga $C_n(t) \leq H_n(t)$.
+
+   a. Udowodnij, że $C_n(t)=e^{-nI(t)}$, gdzie
+      $$
+      I(t)=2t^2+\frac43t^4+O(t^6).
+      $$
+   b. Przyjmij $t_n=n^{-1/3}$ i oblicz
+      $$
+      \lim_{n\to\infty}\frac{C_n(t_n)}{H_n(t_n)}.
+      $$
+   c. Uzasadnij, że $I(1/4)>1/8$, i oblicz
+      $$
+      \lim_{n\to\infty}\frac{C_n(1/4)}{H_n(1/4)}.
+      $$
+
+## Zadania kartkówkowe {-}
+
+1. Losujemy jednostajnie liczbę $X$ ze zbioru $\{1,2,\ldots,n\}$,
+   gdzie $n$ jest dodatnią liczbą całkowitą. Wyznacz funkcję generującą
+   momenty $M_X(\beta)$ zmiennej $X$.
+
+2. Alicja i Bob grają w warcaby. Alicja wygrywa każdą partię
+   z prawdopodobieństwem $0{,}6$, a Bob z prawdopodobieństwem $0{,}4$.
+   Wyniki kolejnych partii są niezależne. Postanawiają rozegrać turniej
+   składający się z $n$ partii. Korzystając z nierówności Hoeffdinga,
+   oszacuj z góry prawdopodobieństwo, że Alicja przegra turniej,
+   czyli wygra mniej partii niż Bob.
+
+3. Niech $X$ będzie zmienną losową taką, że $\mathbb{E}[X]=10$
+   oraz $\mathbb{E}[X^2]=104$. Korzystając z nierówności Czebyszewa,
+   oszacuj z góry prawdopodobieństwo
+   $$
+   \mathbb{P}[|X-10|\geq4].
+   $$

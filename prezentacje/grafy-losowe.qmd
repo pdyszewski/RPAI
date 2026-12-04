@@ -1,0 +1,71 @@
+---
+pagetitle: "Grafy losowe"
+lang: pl
+format:
+  revealjs:
+    theme: [default, grafy-losowe.scss]
+    width: 1280
+    height: 720
+    margin: 0.04
+    center: false
+    auto-stretch: false
+    slide-number: false
+    transition: none
+    controls: false
+    menu: false
+    progress: false
+    hash: true
+    slide-level: 2
+    embed-resources: true
+    html-math-method: mathml
+    toc: false
+---
+
+## Graf losowy Erdősa–Rényiego {#graf-losowy .graph-slide}
+
+```{=html}
+<div id="random-graph-demo" class="graph-demo">
+  <div class="graph-sidebar">
+    <div class="graph-control">
+      <label for="graph-p">Prawdopodobieństwo krawędzi <i>p</i></label>
+      <output id="graph-p-value" for="graph-p">0,0040</output>
+      <input id="graph-p" type="range" min="0" max="1000" step="1" value="159" aria-describedby="graph-scale-note">
+      <div class="graph-ticks" aria-hidden="true">
+        <span style="left:0%">0</span>
+        <span style="left:21.5443%">0,01</span>
+        <span style="left:46.4159%">0,1</span>
+        <span style="left:100%">1</span>
+      </div>
+      <p id="graph-scale-note" class="graph-note">Dokładniejsza regulacja dla małych <i>p</i>.</p>
+    </div>
+    <dl class="graph-metrics" role="status" aria-live="polite" aria-atomic="true">
+      <div><dt>Wierzchołki</dt><dd>500</dd></div>
+      <div><dt>Krawędzie</dt><dd id="graph-edges">—</dd></div>
+      <div><dt>Średni stopień</dt><dd id="graph-degree">—</dd></div>
+    </dl>
+  </div>
+  <canvas id="graph-canvas" role="img" aria-label="Graf losowy na 500 wierzchołkach. Suwak zmienia prawdopodobieństwo wystąpienia każdej krawędzi.">Graf losowy na 500 wierzchołkach. Liczba krawędzi i średni stopień są podane obok.</canvas>
+</div>
+<script src="grafy-losowe.js"></script>
+```
+
+::: {.notes}
+
+Każdą parę różnych wierzchołków łączymy niezależnie
+z prawdopodobieństwem $p$. Graf nie ma pętli ani krawędzi wielokrotnych.
+
+Zwiększając $p$, dodajemy krawędzie do tego samego grafu.
+Położenia wierzchołków pozostają stałe. Dla każdej pary $i<j$
+losujemy raz niezależny próg $U_{ij}$ z rozkładu jednostajnego na $[0,1)$;
+krawędź występuje wtedy, gdy $U_{ij}<p$.
+
+Dla $p=0$ graf nie ma krawędzi. Dla $p=1$ jest pełny i ma
+$\binom{500}{2}=124750$ krawędzi. Wartość oczekiwana stopnia
+każdego wierzchołka wynosi $499p$, a liczby krawędzi $124750p$.
+Wyświetlana średnia stopni to $2|E|/500$ dla bieżącego grafu.
+
+Suwak ma skalę sześcienną, aby łatwo obserwować rzadkie grafy.
+Strzałki zmieniają wartość suwaka, Home ustawia $p=0$, a End $p=1$.
+Klawisz F włącza tryb pełnoekranowy, gdy suwak nie ma fokusu.
+
+:::
